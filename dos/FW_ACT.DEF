@@ -1,0 +1,7 @@
+LIBRARY FW_ACT
+EXPORTS
+    _FW_ACT_FIND @3
+    _FW_ACT_TEXT @4
+    _FW_ACT_KEY @5
+    _FW_ACT_RESET @6
+    _FW_ACT_NEXT @7

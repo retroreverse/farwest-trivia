@@ -1,0 +1,393 @@
+{
+ "symbols": {
+  "_memory_report_failure": {
+   "segment": 1,
+   "offset": 3573
+  },
+  "_dos_file_exists": {
+   "segment": 1,
+   "offset": 3601
+  },
+  "_string_copy_zero_fill": {
+   "segment": 1,
+   "offset": 3635
+  },
+  "_log_initialize": {
+   "segment": 1,
+   "offset": 3702
+  },
+  "_log_append": {
+   "segment": 1,
+   "offset": 3761
+  },
+  "_log_shutdown": {
+   "segment": 1,
+   "offset": 4137
+  },
+  "_game_base_init": {
+   "segment": 1,
+   "offset": 4158
+  },
+  "_game_base_logon": {
+   "segment": 1,
+   "offset": 4217
+  },
+  "_game_base_enter": {
+   "segment": 1,
+   "offset": 4233
+  },
+  "_game_base_resume": {
+   "segment": 1,
+   "offset": 4245
+  },
+  "_game_base_input": {
+   "segment": 1,
+   "offset": 4262
+  },
+  "_game_base_post_input": {
+   "segment": 1,
+   "offset": 4279
+  },
+  "_game_base_status": {
+   "segment": 1,
+   "offset": 4296
+  },
+  "_game_base_poll": {
+   "segment": 1,
+   "offset": 4312
+  },
+  "_game_base_depart": {
+   "segment": 1,
+   "offset": 4328
+  },
+  "_game_base_hangup": {
+   "segment": 1,
+   "offset": 4340
+  },
+  "_game_base_midnight": {
+   "segment": 1,
+   "offset": 4352
+  },
+  "_game_base_inject": {
+   "segment": 1,
+   "offset": 4369
+  },
+  "_game_base_event": {
+   "segment": 1,
+   "offset": 4391
+  },
+  "_game_base_forget": {
+   "segment": 1,
+   "offset": 4407
+  },
+  "_game_base_update": {
+   "segment": 1,
+   "offset": 4419
+  },
+  "_game_base_cleanup": {
+   "segment": 1,
+   "offset": 4431
+  },
+  "_game_base_destroy": {
+   "segment": 1,
+   "offset": 4443
+  },
+  "_game_init": {
+   "segment": 2,
+   "offset": 0
+  },
+  "_game_select_category": {
+   "segment": 2,
+   "offset": 385
+  },
+  "_base_vtable": {
+   "segment": 1,
+   "offset": 4496
+  },
+  "_memory_allocate": {
+   "segment": 1,
+   "offset": 3526
+  },
+  "_memory_release": {
+   "segment": 1,
+   "offset": 3549
+  },
+  "_unknown_source": {
+   "segment": 7,
+   "offset": 0
+  },
+  "_unknown_topic": {
+   "segment": 7,
+   "offset": 8
+  },
+  "_pure_virtual_message": {
+   "segment": 7,
+   "offset": 12
+  },
+  "_log_name": {
+   "segment": 8,
+   "offset": 0
+  },
+  "_log_title": {
+   "segment": 8,
+   "offset": 80
+  },
+  "_log_initialized": {
+   "segment": 8,
+   "offset": 160
+  },
+  "_log_buffer": {
+   "segment": 8,
+   "offset": 162
+  },
+  "_mode_append": {
+   "segment": 8,
+   "offset": 674
+  },
+  "_log_prefix": {
+   "segment": 8,
+   "offset": 677
+  },
+  "_line_format": {
+   "segment": 8,
+   "offset": 692
+  },
+  "_mode_write": {
+   "segment": 8,
+   "offset": 696
+  },
+  "_header_rule": {
+   "segment": 8,
+   "offset": 699
+  },
+  "_header_file": {
+   "segment": 8,
+   "offset": 702
+  },
+  "_header_date": {
+   "segment": 8,
+   "offset": 714
+  },
+  "_header_comments": {
+   "segment": 8,
+   "offset": 726
+  },
+  "_header_support": {
+   "segment": 8,
+   "offset": 798
+  },
+  "_header_warning": {
+   "segment": 8,
+   "offset": 861
+  },
+  "_DFSTHN": {
+   "module": "MAJORBBS",
+   "ordinal": 167
+  },
+  "_DFTINJ": {
+   "module": "MAJORBBS",
+   "ordinal": 726
+  },
+  "_FOPEN": {
+   "module": "MAJORBBS",
+   "ordinal": 225
+  },
+  "_FPRINTF": {
+   "module": "MAJORBBS",
+   "ordinal": 226
+  },
+  "_FPRINTF_PTR": {
+   "module": "MAJORBBS",
+   "ordinal": 226
+  },
+  "_FCLOSE": {
+   "module": "MAJORBBS",
+   "ordinal": 205
+  },
+  "_NOW": {
+   "module": "MAJORBBS",
+   "ordinal": 435
+  },
+  "_TODAY": {
+   "module": "MAJORBBS",
+   "ordinal": 601
+  },
+  "_NCTIME": {
+   "module": "MAJORBBS",
+   "ordinal": 430
+  },
+  "_NCEDAT": {
+   "module": "MAJORBBS",
+   "ordinal": 429
+  },
+  "_VSPRINTF": {
+   "module": "MAJORBBS",
+   "ordinal": 643
+  },
+  "_service": {
+   "segment": 14,
+   "offset": 79
+  },
+  "_game_vtable": {
+   "segment": 2,
+   "offset": 12971
+  },
+  "_base_construct": {
+   "segment": 1,
+   "offset": 4158
+  },
+  "_scores_init": {
+   "segment": 3,
+   "offset": 3615
+  },
+  "_random_init_clock": {
+   "segment": 1,
+   "offset": 3314
+  },
+  "_init_title": {
+   "segment": 9,
+   "offset": 33
+  },
+  "_init_demo": {
+   "segment": 9,
+   "offset": 0
+  },
+  "_init_full": {
+   "segment": 9,
+   "offset": 47
+  },
+  "_high_file": {
+   "segment": 9,
+   "offset": 73
+  },
+  "_default_error_user": {
+   "segment": 9,
+   "offset": 86
+  },
+  "_error_format": {
+   "segment": 9,
+   "offset": 94
+  },
+  "_error_class": {
+   "segment": 9,
+   "offset": 100
+  },
+  "_error_file": {
+   "segment": 9,
+   "offset": 115
+  },
+  "_USRNUM": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_NTERMS": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_SHOCST": {
+   "module": "MAJORBBS",
+   "ordinal": 550
+  },
+  "_SETMEM": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_ALCZER": {
+   "module": "MAJORBBS",
+   "ordinal": 68
+  },
+  "_QSERV_TEST": {
+   "module": "FW_QSERV",
+   "ordinal": 8
+  },
+  "_STZCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_MSG_ERROR": {
+   "module": "FW_MSG",
+   "ordinal": 4
+  },
+  "_keys": {
+   "segment": 14,
+   "offset": 87
+  },
+  "_config": {
+   "segment": 14,
+   "offset": 194
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_game_base_init",
+   "size": 59
+  },
+  {
+   "symbol": "_game_base_logon",
+   "size": 16
+  },
+  {
+   "symbol": "_game_base_enter",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_resume",
+   "size": 17
+  },
+  {
+   "symbol": "_game_base_input",
+   "size": 17
+  },
+  {
+   "symbol": "_game_base_post_input",
+   "size": 17
+  },
+  {
+   "symbol": "_game_base_status",
+   "size": 16
+  },
+  {
+   "symbol": "_game_base_poll",
+   "size": 16
+  },
+  {
+   "symbol": "_game_base_depart",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_hangup",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_midnight",
+   "size": 17
+  },
+  {
+   "symbol": "_game_base_inject",
+   "size": 22
+  },
+  {
+   "symbol": "_game_base_event",
+   "size": 16
+  },
+  {
+   "symbol": "_game_base_forget",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_update",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_cleanup",
+   "size": 12
+  },
+  {
+   "symbol": "_game_base_destroy",
+   "size": 53
+  }
+ ],
+ "defines": {
+  "PART03_UNIT": 9
+ }
+}

@@ -1,0 +1,506 @@
+{
+ "symbols": {
+  "_game_logon": {
+   "segment": 2,
+   "offset": 10710
+  },
+  "_game_reset_round_score": {
+   "segment": 2,
+   "offset": 10782
+  },
+  "_game_pay_awards": {
+   "segment": 2,
+   "offset": 10826
+  },
+  "_game_write_score_report": {
+   "segment": 2,
+   "offset": 11186
+  },
+  "_game_midnight": {
+   "segment": 2,
+   "offset": 12397
+  },
+  "_game_delete_user_score": {
+   "segment": 2,
+   "offset": 12753
+  },
+  "_game_destroy": {
+   "segment": 2,
+   "offset": 12789
+  },
+  "_user_flags_init": {
+   "segment": 3,
+   "offset": 0
+  },
+  "_user_flags_destroy": {
+   "segment": 3,
+   "offset": 80
+  },
+  "_preferences_init": {
+   "segment": 3,
+   "offset": 137
+  },
+  "_preferences_load": {
+   "segment": 3,
+   "offset": 216
+  },
+  "_preferences_save": {
+   "segment": 3,
+   "offset": 336
+  },
+  "_preferences_set_entry": {
+   "segment": 3,
+   "offset": 436
+  },
+  "_preferences_set_exit": {
+   "segment": 3,
+   "offset": 550
+  },
+  "_preferences_set_name": {
+   "segment": 3,
+   "offset": 664
+  },
+  "_preferences_set_mode": {
+   "segment": 3,
+   "offset": 778
+  },
+  "_preferences_get_entry": {
+   "segment": 3,
+   "offset": 911
+  },
+  "_preferences_get_exit": {
+   "segment": 3,
+   "offset": 982
+  },
+  "_preferences_get_name": {
+   "segment": 3,
+   "offset": 1053
+  },
+  "_preferences_get_mode": {
+   "segment": 3,
+   "offset": 1124
+  },
+  "_preferences_delete": {
+   "segment": 3,
+   "offset": 1191
+  },
+  "_preferences_destroy": {
+   "segment": 3,
+   "offset": 1265
+  },
+  "_channel_init": {
+   "segment": 3,
+   "offset": 1339
+  },
+  "_channel_flush_room": {
+   "segment": 3,
+   "offset": 1395
+  },
+  "_channel_flush_heard": {
+   "segment": 3,
+   "offset": 1515
+  },
+  "_fw_alloc": {
+   "segment": 1,
+   "offset": 3526
+  },
+  "_fw_delete": {
+   "segment": 1,
+   "offset": 3549
+  },
+  "_base_ctor": {
+   "segment": 1,
+   "offset": 1288
+  },
+  "_base_find": {
+   "segment": 1,
+   "offset": 2171
+  },
+  "_base_update": {
+   "segment": 1,
+   "offset": 3166
+  },
+  "_base_insert": {
+   "segment": 1,
+   "offset": 1792
+  },
+  "_base_replace": {
+   "segment": 1,
+   "offset": 1939
+  },
+  "_base_remove": {
+   "segment": 1,
+   "offset": 2133
+  },
+  "_base_dtor": {
+   "segment": 1,
+   "offset": 3221
+  },
+  "_record_vtable": {
+   "segment": 3,
+   "offset": 1335
+  },
+  "_fw_error": {
+   "segment": 1,
+   "offset": 3761
+  },
+  "_ALCZER": {
+   "module": "MAJORBBS",
+   "ordinal": 68
+  },
+  "_GALFREE": {
+   "module": "MAJORBBS",
+   "ordinal": 230
+  },
+  "_NTERMS": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_USRNUM": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_SAMEAS": {
+   "module": "MAJORBBS",
+   "ordinal": 520
+  },
+  "_SETMEM": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_STZCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_OUTMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 785
+  },
+  "_CLRMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 783
+  },
+  "_err0": {
+   "segment": 10,
+   "offset": 0
+  },
+  "_err15": {
+   "segment": 10,
+   "offset": 15
+  },
+  "_err21": {
+   "segment": 10,
+   "offset": 21
+  },
+  "_config": {
+   "segment": 14,
+   "offset": 194
+  },
+  "_message_bank": {
+   "segment": 14,
+   "offset": 83
+  },
+  "_ranking": {
+   "segment": 14,
+   "offset": 380
+  },
+  "_report_strings": {
+   "segment": 9,
+   "offset": 0
+  },
+  "_shared_string": {
+   "segment": 14,
+   "offset": 2
+  },
+  "_scores_first": {
+   "segment": 3,
+   "offset": 3992
+  },
+  "_scores_next": {
+   "segment": 3,
+   "offset": 4162
+  },
+  "_rank_name": {
+   "segment": 3,
+   "offset": 5016
+  },
+  "_scores_find": {
+   "segment": 3,
+   "offset": 4455
+  },
+  "_scores_reset": {
+   "segment": 3,
+   "offset": 4529
+  },
+  "_close_file": {
+   "segment": 3,
+   "offset": 5235
+  },
+  "_service_dtor": {
+   "segment": 1,
+   "offset": 3487
+  },
+  "_game_base_dtor": {
+   "segment": 1,
+   "offset": 4443
+  },
+  "_game_vtable": {
+   "segment": 2,
+   "offset": 12971
+  },
+  "_SETMBK": {
+   "module": "MAJORBBS",
+   "ordinal": 543
+  },
+  "_RSTMBK": {
+   "module": "MAJORBBS",
+   "ordinal": 510
+  },
+  "_PRFMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 786
+  },
+  "_SHOCST": {
+   "module": "MAJORBBS",
+   "ordinal": 550
+  },
+  "_L2AS": {
+   "module": "MAJORBBS",
+   "ordinal": 377
+  },
+  "_ADDCRD": {
+   "module": "MAJORBBS",
+   "ordinal": 59
+  },
+  "_TODAY": {
+   "module": "MAJORBBS",
+   "ordinal": 601
+  },
+  "_DAYTODAY": {
+   "module": "MAJORBBS",
+   "ordinal": 155
+  },
+  "_NOW": {
+   "module": "MAJORBBS",
+   "ordinal": 435
+  },
+  "_NCEDAT": {
+   "module": "MAJORBBS",
+   "ordinal": 429
+  },
+  "_NCTIME": {
+   "module": "MAJORBBS",
+   "ordinal": 430
+  },
+  "_RENAME": {
+   "module": "MAJORBBS",
+   "ordinal": 496
+  },
+  "_FOPEN": {
+   "module": "MAJORBBS",
+   "ordinal": 225
+  },
+  "_FPRINTF": {
+   "module": "MAJORBBS",
+   "ordinal": 226
+  },
+  "_MEMCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 409
+  },
+  "_SPR": {
+   "module": "MAJORBBS",
+   "ordinal": 559
+  },
+  "_FGETS": {
+   "module": "MAJORBBS",
+   "ordinal": 210
+  },
+  "_UNLINK": {
+   "module": "MAJORBBS",
+   "ordinal": 617
+  },
+  "_send_award": {
+   "module": "FW_MSG",
+   "ordinal": 4
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_game_logon",
+   "size": 72,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_reset_round_score",
+   "size": 44,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_pay_awards",
+   "size": 360,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_write_score_report",
+   "size": 1211,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_midnight",
+   "size": 340,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_delete_user_score",
+   "size": 36,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_game_destroy",
+   "size": 182,
+   "groups": {
+    "DGROUP": 9
+   }
+  },
+  {
+   "symbol": "_user_flags_init",
+   "size": 80,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_user_flags_destroy",
+   "size": 57,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_init",
+   "size": 79,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_load",
+   "size": 120,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_save",
+   "size": 100,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_set_entry",
+   "size": 114,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_set_exit",
+   "size": 114,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_set_name",
+   "size": 114,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_set_mode",
+   "size": 133,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_get_entry",
+   "size": 71,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_get_exit",
+   "size": 71,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_get_name",
+   "size": 71,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_get_mode",
+   "size": 67,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_delete",
+   "size": 74,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_preferences_destroy",
+   "size": 70,
+   "groups": {
+    "DGROUP": 10
+   }
+  },
+  {
+   "symbol": "_channel_init",
+   "size": 56,
+   "groups": {
+    "DGROUP": 11
+   }
+  },
+  {
+   "symbol": "_channel_flush_room",
+   "size": 120,
+   "groups": {
+    "DGROUP": 11
+   }
+  },
+  {
+   "symbol": "_channel_flush_heard",
+   "size": 167,
+   "groups": {
+    "DGROUP": 11
+   }
+  }
+ ],
+ "defines": {}
+}

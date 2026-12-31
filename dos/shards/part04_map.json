@@ -1,0 +1,587 @@
+{
+ "symbols": {
+  "_game_flush_players": {
+   "segment": 2,
+   "offset": 504
+  },
+  "_game_clear_next_votes": {
+   "segment": 2,
+   "offset": 572
+  },
+  "_NTERMS": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_OUTMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 785
+  },
+  "_CLRMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 783
+  },
+  "_game_count_players": {
+   "segment": 2,
+   "offset": 2903
+  },
+  "_game_show_help": {
+   "segment": 2,
+   "offset": 3454
+  },
+  "_game_enter": {
+   "segment": 2,
+   "offset": 6353
+  },
+  "_game_resume": {
+   "segment": 2,
+   "offset": 6471
+  },
+  "_USER": {
+   "module": "MAJORBBS",
+   "ordinal": 625
+  },
+  "_USRPTR": {
+   "module": "MAJORBBS",
+   "ordinal": 629
+  },
+  "_USRNUM": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_PRFMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 786
+  },
+  "_HASKEY": {
+   "module": "MAJORBBS",
+   "ordinal": 334
+  },
+  "_config": {
+   "segment": 14,
+   "offset": 194
+  },
+  "_keys": {
+   "segment": 14,
+   "offset": 87
+  },
+  "_qserv_get": {
+   "module": "FW_QSERV",
+   "ordinal": 6
+  },
+  "_game_show_scores": {
+   "segment": 2,
+   "offset": 2232
+  },
+  "_game_fetch_question": {
+   "segment": 2,
+   "offset": 623
+  },
+  "_game_start_question": {
+   "segment": 2,
+   "offset": 839
+  },
+  "_game_reveal_hint": {
+   "segment": 2,
+   "offset": 1116
+  },
+  "_game_tick": {
+   "segment": 2,
+   "offset": 1524
+  },
+  "_settings": {
+   "segment": 14,
+   "offset": 79
+  },
+  "_message_book": {
+   "segment": 14,
+   "offset": 83
+  },
+  "_module_name": {
+   "segment": 14,
+   "offset": 2
+  },
+  "_game_separator_view": {
+   "segment": 9,
+   "offset": 67
+  },
+  "_game_default_error_view": {
+   "segment": 9,
+   "offset": 86
+  },
+  "_game_error_class_view": {
+   "segment": 9,
+   "offset": 100
+  },
+  "_game_file_line_fw_view": {
+   "segment": 9,
+   "offset": 132
+  },
+  "_game_fw_ftgam_cpp_view": {
+   "segment": 9,
+   "offset": 203
+  },
+  "_game_separator_view_2": {
+   "segment": 9,
+   "offset": 220
+  },
+  "_game_separator_view_3": {
+   "segment": 9,
+   "offset": 216
+  },
+  "_game_separator_view_4": {
+   "segment": 9,
+   "offset": 229
+  },
+  "_game_none_text_2_view": {
+   "segment": 9,
+   "offset": 386
+  },
+  "_game_separator_view_5": {
+   "segment": 9,
+   "offset": 391
+  },
+  "_game_list_text_view": {
+   "segment": 9,
+   "offset": 320
+  },
+  "_game_separator_view_6": {
+   "segment": 9,
+   "offset": 1029
+  },
+  "_STZCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_SETMEM": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_SETMBK": {
+   "module": "MAJORBBS",
+   "ordinal": 543
+  },
+  "_PMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 787
+  },
+  "__CTYPE": {
+   "module": "MAJORBBS",
+   "ordinal": 11
+  },
+  "_RTKICK": {
+   "module": "MAJORBBS",
+   "ordinal": 516
+  },
+  "_qserv_count": {
+   "module": "FW_QSERV",
+   "ordinal": 3
+  },
+  "_qserv_ready": {
+   "module": "FW_QSERV",
+   "ordinal": 5
+  },
+  "_qserv_category": {
+   "module": "FW_QSERV",
+   "ordinal": 7
+  },
+  "_random_next": {
+   "segment": 1,
+   "offset": 3432
+  },
+  "_log_error": {
+   "segment": 1,
+   "offset": 3761
+  },
+  "_tick_callback": {
+   "segment": 4,
+   "offset": 322
+  },
+  "_game_find_user_score": {
+   "segment": 2,
+   "offset": 5355
+  },
+  "_game_change_category": {
+   "segment": 2,
+   "offset": 5571
+  },
+  "_game_show_question_ids": {
+   "segment": 2,
+   "offset": 6189
+  },
+  "_game_show_version": {
+   "segment": 2,
+   "offset": 10558
+  },
+  "_STZCAT": {
+   "module": "MAJORBBS",
+   "ordinal": 905
+  },
+  "_SPR": {
+   "module": "MAJORBBS",
+   "ordinal": 559
+  },
+  "_MARGC": {
+   "module": "MAJORBBS",
+   "ordinal": 401
+  },
+  "_MARGV": {
+   "module": "MAJORBBS",
+   "ordinal": 403
+  },
+  "_UIDXRF": {
+   "module": "MAJORBBS",
+   "ordinal": 610
+  },
+  "_HDLUID": {
+   "module": "MAJORBBS",
+   "ordinal": 338
+  },
+  "_SAMEAS": {
+   "module": "MAJORBBS",
+   "ordinal": 520
+  },
+  "_STRUPR": {
+   "module": "MAJORBBS",
+   "ordinal": 587
+  },
+  "_qserv_has": {
+   "module": "FW_QSERV",
+   "ordinal": 8
+  },
+  "_qserv_next": {
+   "module": "FW_QSERV",
+   "ordinal": 9
+  },
+  "_normalize": {
+   "segment": 3,
+   "offset": 5292
+  },
+  "_valid_name": {
+   "segment": 3,
+   "offset": 5139
+  },
+  "_game_show_user_score": {
+   "segment": 2,
+   "offset": 4819
+  },
+  "_game_show_high_scores": {
+   "segment": 2,
+   "offset": 1725
+  },
+  "_game_show_awards": {
+   "segment": 2,
+   "offset": 5160
+  },
+  "_score_seek": {
+   "segment": 3,
+   "offset": 3992
+  },
+  "_score_next": {
+   "segment": 3,
+   "offset": 4162
+  },
+  "_score_find": {
+   "segment": 3,
+   "offset": 3895
+  },
+  "_player_seek": {
+   "segment": 3,
+   "offset": 3992
+  },
+  "_player_next": {
+   "segment": 3,
+   "offset": 4162
+  },
+  "_ordinal_text": {
+   "segment": 3,
+   "offset": 5016
+  },
+  "_score_scratch": {
+   "segment": 14,
+   "offset": 380
+  },
+  "_ONSYSN": {
+   "module": "MAJORBBS",
+   "ordinal": 450
+  },
+  "_OTHUSN": {
+   "module": "MAJORBBS",
+   "ordinal": 459
+  },
+  "_OTHUSP": {
+   "module": "MAJORBBS",
+   "ordinal": 460
+  },
+  "_game_fw_gtgam_view": {
+   "segment": 9,
+   "offset": 325
+  },
+  "_BTUMIL": {
+   "module": "GALGSBL",
+   "ordinal": 30
+  },
+  "_game_begin_error_report": {
+   "segment": 2,
+   "offset": 5866
+  },
+  "_USAPTR": {
+   "module": "MAJORBBS",
+   "ordinal": 624
+  },
+  "_award_score": {
+   "segment": 3,
+   "offset": 3724
+  },
+  "_game_award_answer": {
+   "segment": 2,
+   "offset": 4255
+  },
+  "_MEMCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 409
+  },
+  "_CLEAR_RECORDS": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_game_none_text_view": {
+   "segment": 9,
+   "offset": 224
+  },
+  "_game_show_players": {
+   "segment": 2,
+   "offset": 2994
+  },
+  "_game_show_configuration": {
+   "segment": 2,
+   "offset": 3618
+  },
+  "_game_vote_next": {
+   "segment": 2,
+   "offset": 4470
+  },
+  "_game_handle_input": {
+   "segment": 2,
+   "offset": 6613
+  },
+  "_game_finish_report": {
+   "segment": 2,
+   "offset": 9316
+  },
+  "_uacoff_view": {
+   "module": "MAJORBBS",
+   "ordinal": 713
+  },
+  "_getmsg_view": {
+   "module": "MAJORBBS",
+   "ordinal": 326
+  },
+  "_boolean_text_view": {
+   "segment": 3,
+   "offset": 4984
+  },
+  "_game_config_text_view": {
+   "segment": 3,
+   "offset": 6744
+  },
+  "_game_config_text_vie_2": {
+   "segment": 3,
+   "offset": 6712
+  },
+  "_alczer_view": {
+   "module": "MAJORBBS",
+   "ordinal": 68
+  },
+  "_sprintf_view": {
+   "module": "MAJORBBS",
+   "ordinal": 560
+  },
+  "_galfree_view": {
+   "module": "MAJORBBS",
+   "ordinal": 230
+  },
+  "_channel_flush_sel_view": {
+   "segment": 3,
+   "offset": 3543
+  },
+  "_channel_flush_oth_view": {
+   "segment": 3,
+   "offset": 1811
+  },
+  "_channel_flush_roo_view": {
+   "segment": 3,
+   "offset": 1395
+  },
+  "_rstrin_view": {
+   "module": "MAJORBBS",
+   "ordinal": 511
+  },
+  "_input_view": {
+   "module": "MAJORBBS",
+   "ordinal": 350
+  },
+  "_channel_flush_oth_vi_2": {
+   "segment": 3,
+   "offset": 1682
+  },
+  "_parsin_view": {
+   "module": "MAJORBBS",
+   "ordinal": 467
+  },
+  "_display_centered_view": {
+   "segment": 3,
+   "offset": 4872
+  },
+  "_string_is_digits_view": {
+   "segment": 3,
+   "offset": 5370
+  },
+  "_atol_view": {
+   "module": "MAJORBBS",
+   "ordinal": 77
+  },
+  "_shocst_view": {
+   "module": "MAJORBBS",
+   "ordinal": 550
+  },
+  "_game_write_score_view": {
+   "segment": 2,
+   "offset": 11186
+  },
+  "_game_pay_awards_view": {
+   "segment": 2,
+   "offset": 10826
+  },
+  "_scores_clear_curr_view": {
+   "segment": 3,
+   "offset": 4529
+  },
+  "_toupper_view": {
+   "module": "MAJORBBS",
+   "ordinal": 604
+  },
+  "_module_uses_new_a_view": {
+   "segment": 14,
+   "offset": 384
+  },
+  "_module_send_mail_view": {
+   "segment": 14,
+   "offset": 390
+  },
+  "_l2as_view": {
+   "module": "MAJORBBS",
+   "ordinal": 377
+  },
+  "_p04_fw_msg_4": {
+   "module": "FW_MSG",
+   "ordinal": 4
+  },
+  "_module_find_recip_view": {
+   "segment": 14,
+   "offset": 386
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_game_flush_players",
+   "size": 68
+  },
+  {
+   "symbol": "_game_clear_next_votes",
+   "size": 51
+  },
+  {
+   "symbol": "_game_count_players",
+   "size": 91
+  },
+  {
+   "symbol": "_game_show_help",
+   "size": 164
+  },
+  {
+   "symbol": "_game_enter",
+   "size": 118
+  },
+  {
+   "symbol": "_game_resume",
+   "size": 142
+  },
+  {
+   "symbol": "_game_fetch_question",
+   "size": 216
+  },
+  {
+   "symbol": "_game_start_question",
+   "size": 277
+  },
+  {
+   "symbol": "_game_reveal_hint",
+   "size": 408
+  },
+  {
+   "symbol": "_game_tick",
+   "size": 201
+  },
+  {
+   "symbol": "_game_find_user_score",
+   "size": 216
+  },
+  {
+   "symbol": "_game_change_category",
+   "size": 295
+  },
+  {
+   "symbol": "_game_show_question_ids",
+   "size": 164
+  },
+  {
+   "symbol": "_game_show_version",
+   "size": 152
+  },
+  {
+   "symbol": "_game_show_high_scores",
+   "size": 507
+  },
+  {
+   "symbol": "_game_show_scores",
+   "size": 671
+  },
+  {
+   "symbol": "_game_show_user_score",
+   "size": 341
+  },
+  {
+   "symbol": "_game_show_awards",
+   "size": 195
+  },
+  {
+   "symbol": "_game_begin_error_report",
+   "size": 323
+  },
+  {
+   "symbol": "_game_award_answer",
+   "size": 215
+  },
+  {
+   "symbol": "_game_show_players",
+   "size": 460
+  },
+  {
+   "symbol": "_game_show_configuration",
+   "size": 637
+  },
+  {
+   "symbol": "_game_vote_next",
+   "size": 349
+  },
+  {
+   "symbol": "_game_handle_input",
+   "size": 2703
+  },
+  {
+   "symbol": "_game_finish_report",
+   "size": 1242
+  }
+ ],
+ "defines": {}
+}

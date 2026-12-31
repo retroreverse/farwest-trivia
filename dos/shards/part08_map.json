@@ -1,0 +1,677 @@
+{
+ "symbols": {
+  "_module_options": {
+   "segment": 4,
+   "offset": 11630
+  },
+  "_module_destroy_options": {
+   "segment": 4,
+   "offset": 11662
+  },
+  "_fw_object_start": {
+   "segment": 3,
+   "offset": 5472
+  },
+  "_fw_object_reset": {
+   "segment": 3,
+   "offset": 6062
+  },
+  "_fw_object_stop": {
+   "segment": 3,
+   "offset": 6776
+  },
+  "_fw_object_close": {
+   "segment": 3,
+   "offset": 6023
+  },
+  "_module_keys_view_2": {
+   "segment": 14,
+   "offset": 87
+  },
+  "_module_config_view_2": {
+   "segment": 14,
+   "offset": 194
+  },
+  "_fw_dispatch_object": {
+   "segment": 14,
+   "offset": 71
+  },
+  "_fw_aux_object": {
+   "segment": 14,
+   "offset": 75
+  },
+  "_fw_aux_update": {
+   "segment": 3,
+   "offset": 1191
+  },
+  "_module_enter": {
+   "segment": 4,
+   "offset": 6036
+  },
+  "_module_midnight": {
+   "segment": 4,
+   "offset": 10658
+  },
+  "_module_cleanup": {
+   "segment": 4,
+   "offset": 11275
+  },
+  "_module_forget": {
+   "segment": 4,
+   "offset": 11302
+  },
+  "_fw_message_block": {
+   "segment": 14,
+   "offset": 83
+  },
+  "_fw_other_object": {
+   "segment": 14,
+   "offset": 79
+  },
+  "_fw_main_object": {
+   "segment": 14,
+   "offset": 67
+  },
+  "_fw_user_array": {
+   "segment": 14,
+   "offset": 63
+  },
+  "_fw_delete_dispatch": {
+   "segment": 2,
+   "offset": 12789
+  },
+  "_fw_delete_main": {
+   "segment": 3,
+   "offset": 3576
+  },
+  "_fw_delete_user": {
+   "segment": 3,
+   "offset": 80
+  },
+  "_fw_runtime_cleanup": {
+   "segment": 1,
+   "offset": 4137
+  },
+  "_NTERMS": {
+   "module": "MAJORBBS",
+   "ordinal": 437
+  },
+  "_CLSMSG": {
+   "module": "MAJORBBS",
+   "ordinal": 119
+  },
+  "_GALFREE": {
+   "module": "MAJORBBS",
+   "ordinal": 230
+  },
+  "_module_shutdown": {
+   "segment": 4,
+   "offset": 11354
+  },
+  "_USRNUM": {
+   "module": "MAJORBBS",
+   "ordinal": 628
+  },
+  "_USRPTR": {
+   "module": "MAJORBBS",
+   "ordinal": 629
+  },
+  "_fw_activity_allowed": {
+   "module": "FW_ACT",
+   "ordinal": 6
+  },
+  "_PRFMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 786
+  },
+  "_RSTRXF": {
+   "module": "MAJORBBS",
+   "ordinal": 512
+  },
+  "_BTUINJ": {
+   "module": "GALGSBL",
+   "ordinal": 21
+  },
+  "_SETMEM": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_fw_main_refresh": {
+   "segment": 3,
+   "offset": 3543
+  },
+  "_activity_enter": {
+   "segment": 4,
+   "offset": 5910
+  },
+  "_module_hangup": {
+   "segment": 4,
+   "offset": 11144
+  },
+  "_BTUXNF": {
+   "module": "GALGSBL",
+   "ordinal": 60
+  },
+  "_PMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 787
+  },
+  "_session_enter": {
+   "segment": 4,
+   "offset": 2282
+  },
+  "_OUTBSZ": {
+   "module": "MAJORBBS",
+   "ordinal": 462
+  },
+  "_BTUOBA": {
+   "module": "GALGSBL",
+   "ordinal": 36
+  },
+  "_SETMBK": {
+   "module": "MAJORBBS",
+   "ordinal": 543
+  },
+  "_fw_next_activity": {
+   "module": "FW_ACT",
+   "ordinal": 7
+  },
+  "_fw_activity_key": {
+   "module": "FW_ACT",
+   "ordinal": 5
+  },
+  "_HASKEY": {
+   "module": "MAJORBBS",
+   "ordinal": 334
+  },
+  "_STZCPY": {
+   "module": "MAJORBBS",
+   "ordinal": 589
+  },
+  "_activity_list": {
+   "segment": 4,
+   "offset": 2368
+  },
+  "_fw_setmem_string": {
+   "module": "MAJORBBS",
+   "ordinal": 544
+  },
+  "_fw_leave_format": {
+   "segment": 14,
+   "offset": 894
+  },
+  "_fw_aux_name": {
+   "segment": 3,
+   "offset": 1053
+  },
+  "_fw_main_depart": {
+   "segment": 3,
+   "offset": 1811
+  },
+  "_USAPTR": {
+   "module": "MAJORBBS",
+   "ordinal": 624
+  },
+  "_module_depart": {
+   "segment": 4,
+   "offset": 10798
+  },
+  "_fw_users": {
+   "segment": 14,
+   "offset": 63
+  },
+  "_MARGC": {
+   "module": "MAJORBBS",
+   "ordinal": 401
+  },
+  "_MARGV": {
+   "module": "MAJORBBS",
+   "ordinal": 403
+  },
+  "_UIDXRF": {
+   "module": "MAJORBBS",
+   "ordinal": 610
+  },
+  "_STZCAT": {
+   "module": "MAJORBBS",
+   "ordinal": 905
+  },
+  "_HDLUID": {
+   "module": "MAJORBBS",
+   "ordinal": 338
+  },
+  "_CLRMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 783
+  },
+  "_fw_word_separator": {
+   "segment": 14,
+   "offset": 839
+  },
+  "_fw_kind_one": {
+   "segment": 14,
+   "offset": 884
+  },
+  "_fw_kind_other": {
+   "segment": 14,
+   "offset": 887
+  },
+  "_fw_empty_text": {
+   "segment": 14,
+   "offset": 2
+  },
+  "_fw_normalize_name": {
+   "segment": 3,
+   "offset": 5292
+  },
+  "_fw_valid_name": {
+   "segment": 3,
+   "offset": 5139
+  },
+  "_fw_aux_lookup": {
+   "segment": 3,
+   "offset": 911
+  },
+  "_fw_aux_kind": {
+   "segment": 3,
+   "offset": 1124
+  },
+  "_fw_aux_stat": {
+   "segment": 3,
+   "offset": 982
+  },
+  "_command_lookup_name": {
+   "segment": 4,
+   "offset": 3373
+  },
+  "_display_players": {
+   "segment": 4,
+   "offset": 1919
+  },
+  "_display_player_list": {
+   "segment": 4,
+   "offset": 2243
+  },
+  "_command_forget": {
+   "segment": 4,
+   "offset": 2613
+  },
+  "_command_remember": {
+   "segment": 4,
+   "offset": 2842
+  },
+  "_command_ignore": {
+   "segment": 4,
+   "offset": 2993
+  },
+  "_command_notice": {
+   "segment": 4,
+   "offset": 3222
+  },
+  "_command_direct_message": {
+   "segment": 4,
+   "offset": 3726
+  },
+  "_command_private_message": {
+   "segment": 4,
+   "offset": 4038
+  },
+  "_command_activity": {
+   "segment": 4,
+   "offset": 4417
+  },
+  "_module_input": {
+   "segment": 4,
+   "offset": 6064
+  },
+  "_module_status": {
+   "segment": 4,
+   "offset": 10687
+  },
+  "_module_number_view": {
+   "segment": 14,
+   "offset": 0
+  },
+  "_fw_near_4_05e6": {
+   "segment": 4,
+   "offset": 1510
+  },
+  "_USER": {
+   "module": "MAJORBBS",
+   "ordinal": 625
+  },
+  "_UACOFF": {
+   "module": "MAJORBBS",
+   "ordinal": 713
+  },
+  "_fw_near_4_063a": {
+   "segment": 4,
+   "offset": 1594
+  },
+  "_fw_near_4_077f": {
+   "segment": 4,
+   "offset": 1919
+  },
+  "_fw_near_4_0410": {
+   "segment": 4,
+   "offset": 1040
+  },
+  "_UHSKEY": {
+   "module": "MAJORBBS",
+   "ordinal": 746
+  },
+  "_channel_flush_use_view": {
+   "segment": 3,
+   "offset": 3074
+  },
+  "_channel_flush_exc_view": {
+   "segment": 3,
+   "offset": 2435
+  },
+  "_fw_import_FW_ACT_4": {
+   "module": "FW_ACT",
+   "ordinal": 4
+  },
+  "_channel_flush_key_view": {
+   "segment": 3,
+   "offset": 2191
+  },
+  "_OTHUSN": {
+   "module": "MAJORBBS",
+   "ordinal": 459
+  },
+  "_SAMETO": {
+   "module": "MAJORBBS",
+   "ordinal": 522
+  },
+  "_channel_flush_exc_vi_2": {
+   "segment": 3,
+   "offset": 2825
+  },
+  "_channel_flush_use_vi_2": {
+   "segment": 3,
+   "offset": 3347
+  },
+  "_fw_near_4_08ea": {
+   "segment": 4,
+   "offset": 2282
+  },
+  "_OUTMLT": {
+   "module": "MAJORBBS",
+   "ordinal": 785
+  },
+  "_log_append_view": {
+   "segment": 1,
+   "offset": 3761
+  },
+  "_game_show_user_sc_view": {
+   "segment": 2,
+   "offset": 4819
+  },
+  "_fw_near_4_08c3": {
+   "segment": 4,
+   "offset": 2243
+  },
+  "_fw_import_FW_QSERV_3": {
+   "module": "FW_QSERV",
+   "ordinal": 3
+  },
+  "_SPR": {
+   "module": "MAJORBBS",
+   "ordinal": 559
+  },
+  "_preferences_set_e_view": {
+   "segment": 3,
+   "offset": 436
+  },
+  "_preferences_set_e_vi_2": {
+   "segment": 3,
+   "offset": 550
+  },
+  "_preferences_set_n_view": {
+   "segment": 3,
+   "offset": 664
+  },
+  "_preferences_set_m_view": {
+   "segment": 3,
+   "offset": 778
+  },
+  "_BTUPMT": {
+   "module": "GALGSBL",
+   "ordinal": 40
+  },
+  "_SAMEAS": {
+   "module": "MAJORBBS",
+   "ordinal": 520
+  },
+  "_fw_near_4_0a35": {
+   "segment": 4,
+   "offset": 2613
+  },
+  "_fw_near_4_0b1a": {
+   "segment": 4,
+   "offset": 2842
+  },
+  "_fw_near_4_0bb1": {
+   "segment": 4,
+   "offset": 2993
+  },
+  "_fw_near_4_0c96": {
+   "segment": 4,
+   "offset": 3222
+  },
+  "_fw_near_4_0d2d": {
+   "segment": 4,
+   "offset": 3373
+  },
+  "_fw_near_4_1716": {
+   "segment": 4,
+   "offset": 5910
+  },
+  "_fw_near_4_0e8e": {
+   "segment": 4,
+   "offset": 3726
+  },
+  "_fw_near_4_0fc6": {
+   "segment": 4,
+   "offset": 4038
+  },
+  "_fw_import_FW_ACT_3": {
+   "module": "FW_ACT",
+   "ordinal": 3
+  },
+  "_fw_near_4_1141": {
+   "segment": 4,
+   "offset": 4417
+  },
+  "_channel_flush_oth_vi_3": {
+   "segment": 3,
+   "offset": 1682
+  },
+  "_SHOCST": {
+   "module": "MAJORBBS",
+   "ordinal": 550
+  },
+  "_BYENOW": {
+   "module": "MAJORBBS",
+   "ordinal": 91
+  },
+  "_PFNLVL": {
+   "module": "MAJORBBS",
+   "ordinal": 468
+  },
+  "_RSTRIN": {
+   "module": "MAJORBBS",
+   "ordinal": 511
+  },
+  "_INPUT": {
+   "module": "MAJORBBS",
+   "ordinal": 350
+  },
+  "_STRLEN": {
+   "module": "MAJORBBS",
+   "ordinal": 578
+  },
+  "_TOUPPER": {
+   "module": "MAJORBBS",
+   "ordinal": 604
+  },
+  "_BTUMIL": {
+   "module": "GALGSBL",
+   "ordinal": 30
+  },
+  "_STATUS": {
+   "module": "MAJORBBS",
+   "ordinal": 565
+  },
+  "_fw_near_4_0940": {
+   "segment": 4,
+   "offset": 2368
+  },
+  "_RSTMBK": {
+   "module": "MAJORBBS",
+   "ordinal": 510
+  },
+  "FW_NEAR_4_063A": {
+   "segment": 4,
+   "offset": 1594
+  },
+  "FW_NEAR_4_077F": {
+   "segment": 4,
+   "offset": 1919
+  },
+  "FW_NEAR_4_0940": {
+   "segment": 4,
+   "offset": 2368
+  },
+  "FW_NEAR_4_05E6": {
+   "segment": 4,
+   "offset": 1510
+  },
+  "_fw_players_between": {
+   "segment": 14,
+   "offset": 841
+  },
+  "_fw_players_last": {
+   "segment": 14,
+   "offset": 852
+  },
+  "FW_NEAR_4_0410": {
+   "segment": 4,
+   "offset": 1040
+  },
+  "_command_find_user": {
+   "segment": 4,
+   "offset": 1040
+  },
+  "_module_count_players": {
+   "segment": 4,
+   "offset": 1510
+  },
+  "_display_other_players": {
+   "segment": 4,
+   "offset": 1594
+  }
+ },
+ "functions": [
+  {
+   "symbol": "_module_options",
+   "size": 32
+  },
+  {
+   "symbol": "_module_destroy_options",
+   "size": 36
+  },
+  {
+   "symbol": "_module_enter",
+   "size": 28
+  },
+  {
+   "symbol": "_module_midnight",
+   "size": 29
+  },
+  {
+   "symbol": "_module_cleanup",
+   "size": 27
+  },
+  {
+   "symbol": "_module_forget",
+   "size": 52
+  },
+  {
+   "symbol": "_module_shutdown",
+   "size": 276
+  },
+  {
+   "symbol": "_activity_enter",
+   "size": 126
+  },
+  {
+   "symbol": "_module_hangup",
+   "size": 131
+  },
+  {
+   "symbol": "_session_enter",
+   "size": 86
+  },
+  {
+   "symbol": "_activity_list",
+   "size": 245
+  },
+  {
+   "symbol": "_module_depart",
+   "size": 346
+  },
+  {
+   "symbol": "_command_lookup_name",
+   "size": 353
+  },
+  {
+   "symbol": "_display_players",
+   "size": 324
+  },
+  {
+   "symbol": "_display_player_list",
+   "size": 39
+  },
+  {
+   "symbol": "_command_forget",
+   "size": 229
+  },
+  {
+   "symbol": "_command_remember",
+   "size": 151
+  },
+  {
+   "symbol": "_command_ignore",
+   "size": 229
+  },
+  {
+   "symbol": "_command_notice",
+   "size": 151
+  },
+  {
+   "symbol": "_command_direct_message",
+   "size": 312
+  },
+  {
+   "symbol": "_command_private_message",
+   "size": 379
+  },
+  {
+   "symbol": "_command_activity",
+   "size": 1493
+  },
+  {
+   "symbol": "_module_input",
+   "size": 4594
+  },
+  {
+   "symbol": "_module_status",
+   "size": 111
+  }
+ ],
+ "defines": {
+  "FW_PART08_C_ONLY": 1
+ }
+}

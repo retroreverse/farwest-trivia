@@ -1,0 +1,830 @@
+{
+ "c_init": [
+  1,
+  0
+ ],
+ "fw_base_init": [
+  1,
+  424
+ ],
+ "fw_base_destroy": [
+  1,
+  483
+ ],
+ "fw_check_vtable": [
+  1,
+  536
+ ],
+ "fw_reverse": [
+  1,
+  548
+ ],
+ "fw_swap_halves": [
+  1,
+  635
+ ],
+ "fw_codec_init": [
+  1,
+  725
+ ],
+ "fw_encode": [
+  1,
+  796
+ ],
+ "fw_check": [
+  1,
+  1140
+ ],
+ "fw_codec_destroy": [
+  1,
+  1206
+ ],
+ "fw_codec_vtable": [
+  1,
+  1276
+ ],
+ "fw_btv_init": [
+  1,
+  1288
+ ],
+ "fw_absolute": [
+  1,
+  1397
+ ],
+ "fw_get_absolute": [
+  1,
+  1455
+ ],
+ "fw_access_absolute": [
+  1,
+  1507
+ ],
+ "fw_step33": [
+  1,
+  1568
+ ],
+ "fw_step24": [
+  1,
+  1624
+ ],
+ "fw_step35": [
+  1,
+  1680
+ ],
+ "fw_step34": [
+  1,
+  1736
+ ],
+ "fw_insert": [
+  1,
+  1792
+ ],
+ "fw_insert_checked": [
+  1,
+  1837
+ ],
+ "fw_insert_variable": [
+  1,
+  1891
+ ],
+ "fw_update": [
+  1,
+  1939
+ ],
+ "fw_update_checked": [
+  1,
+  1984
+ ],
+ "fw_update_variable": [
+  1,
+  2038
+ ],
+ "fw_record_length": [
+  1,
+  2086
+ ],
+ "fw_delete": [
+  1,
+  2133
+ ],
+ "fw_query55": [
+  1,
+  2171
+ ],
+ "btv_query_next": [
+  1,
+  2230
+ ],
+ "btv_query_previous": [
+  1,
+  2280
+ ],
+ "btv_query_greater": [
+  1,
+  2330
+ ],
+ "btv_query_greater_equal": [
+  1,
+  2389
+ ],
+ "btv_query_less": [
+  1,
+  2448
+ ],
+ "btv_query_less_equal": [
+  1,
+  2507
+ ],
+ "btv_query_first": [
+  1,
+  2566
+ ],
+ "btv_query_last": [
+  1,
+  2624
+ ],
+ "btv_get_equal": [
+  1,
+  2682
+ ],
+ "btv_get_next": [
+  1,
+  2736
+ ],
+ "btv_get_previous": [
+  1,
+  2790
+ ],
+ "btv_get_greater": [
+  1,
+  2844
+ ],
+ "btv_get_greater_equal": [
+  1,
+  2898
+ ],
+ "btv_get_less": [
+  1,
+  2952
+ ],
+ "btv_get_less_equal": [
+  1,
+  3006
+ ],
+ "btv_get_first": [
+  1,
+  3060
+ ],
+ "btv_get_last": [
+  1,
+  3113
+ ],
+ "btv_get_current": [
+  1,
+  3166
+ ],
+ "btv_destroy": [
+  1,
+  3221
+ ],
+ "fw_btv_vtable": [
+  1,
+  3310
+ ],
+ "random_init_clock": [
+  1,
+  3314
+ ],
+ "random_init_seed": [
+  1,
+  3376
+ ],
+ "random_next": [
+  1,
+  3432
+ ],
+ "random_destroy": [
+  1,
+  3487
+ ],
+ "memory_allocate": [
+  1,
+  3526
+ ],
+ "memory_release": [
+  1,
+  3549
+ ],
+ "memory_report_failure": [
+  1,
+  3573
+ ],
+ "dos_file_exists": [
+  1,
+  3601
+ ],
+ "string_copy_zero_fill": [
+  1,
+  3635
+ ],
+ "log_initialize": [
+  1,
+  3702
+ ],
+ "log_append": [
+  1,
+  3761
+ ],
+ "log_shutdown": [
+  1,
+  4137
+ ],
+ "game_base_init": [
+  1,
+  4158
+ ],
+ "game_base_logon": [
+  1,
+  4217
+ ],
+ "game_base_enter": [
+  1,
+  4233
+ ],
+ "game_base_resume": [
+  1,
+  4245
+ ],
+ "game_base_input": [
+  1,
+  4262
+ ],
+ "game_base_post_input": [
+  1,
+  4279
+ ],
+ "game_base_status": [
+  1,
+  4296
+ ],
+ "game_base_poll": [
+  1,
+  4312
+ ],
+ "game_base_depart": [
+  1,
+  4328
+ ],
+ "game_base_hangup": [
+  1,
+  4340
+ ],
+ "game_base_midnight": [
+  1,
+  4352
+ ],
+ "game_base_inject": [
+  1,
+  4369
+ ],
+ "game_base_event": [
+  1,
+  4391
+ ],
+ "game_base_forget": [
+  1,
+  4407
+ ],
+ "game_base_update": [
+  1,
+  4419
+ ],
+ "game_base_cleanup": [
+  1,
+  4431
+ ],
+ "game_base_destroy": [
+  1,
+  4443
+ ],
+ "fw_base_vtable": [
+  1,
+  4496
+ ],
+ "game_init": [
+  2,
+  0
+ ],
+ "game_select_category": [
+  2,
+  385
+ ],
+ "game_flush_players": [
+  2,
+  504
+ ],
+ "game_clear_next_votes": [
+  2,
+  572
+ ],
+ "game_fetch_question": [
+  2,
+  623
+ ],
+ "game_start_question": [
+  2,
+  839
+ ],
+ "game_reveal_hint": [
+  2,
+  1116
+ ],
+ "game_tick": [
+  2,
+  1524
+ ],
+ "game_show_high_scores": [
+  2,
+  1725
+ ],
+ "game_show_scores": [
+  2,
+  2232
+ ],
+ "game_count_players": [
+  2,
+  2903
+ ],
+ "game_show_players": [
+  2,
+  2994
+ ],
+ "game_show_help": [
+  2,
+  3454
+ ],
+ "game_show_configuration": [
+  2,
+  3618
+ ],
+ "game_award_answer": [
+  2,
+  4255
+ ],
+ "game_vote_next": [
+  2,
+  4470
+ ],
+ "game_show_user_score": [
+  2,
+  4819
+ ],
+ "game_show_awards": [
+  2,
+  5160
+ ],
+ "game_find_user_score": [
+  2,
+  5355
+ ],
+ "game_change_category": [
+  2,
+  5571
+ ],
+ "game_begin_error_report": [
+  2,
+  5866
+ ],
+ "game_show_question_ids": [
+  2,
+  6189
+ ],
+ "game_enter": [
+  2,
+  6353
+ ],
+ "game_resume": [
+  2,
+  6471
+ ],
+ "game_handle_input": [
+  2,
+  6613
+ ],
+ "game_finish_report": [
+  2,
+  9316
+ ],
+ "game_show_version": [
+  2,
+  10558
+ ],
+ "game_logon": [
+  2,
+  10710
+ ],
+ "game_reset_round_score": [
+  2,
+  10782
+ ],
+ "game_pay_awards": [
+  2,
+  10826
+ ],
+ "game_write_score_report": [
+  2,
+  11186
+ ],
+ "game_midnight": [
+  2,
+  12397
+ ],
+ "game_delete_user_score": [
+  2,
+  12753
+ ],
+ "game_destroy": [
+  2,
+  12789
+ ],
+ "fw_game_vtable": [
+  2,
+  12971
+ ],
+ "user_flags_init": [
+  3,
+  0
+ ],
+ "user_flags_destroy": [
+  3,
+  80
+ ],
+ "preferences_init": [
+  3,
+  137
+ ],
+ "preferences_load": [
+  3,
+  216
+ ],
+ "preferences_save": [
+  3,
+  336
+ ],
+ "preferences_set_entry": [
+  3,
+  436
+ ],
+ "preferences_set_exit": [
+  3,
+  550
+ ],
+ "preferences_set_name": [
+  3,
+  664
+ ],
+ "preferences_set_mode": [
+  3,
+  778
+ ],
+ "preferences_get_entry": [
+  3,
+  911
+ ],
+ "preferences_get_exit": [
+  3,
+  982
+ ],
+ "preferences_get_name": [
+  3,
+  1053
+ ],
+ "preferences_get_mode": [
+  3,
+  1124
+ ],
+ "preferences_delete": [
+  3,
+  1191
+ ],
+ "preferences_destroy": [
+  3,
+  1265
+ ],
+ "fw_pref_vtable": [
+  3,
+  1335
+ ],
+ "channel_init": [
+  3,
+  1339
+ ],
+ "channel_flush_room": [
+  3,
+  1395
+ ],
+ "channel_flush_heard": [
+  3,
+  1515
+ ],
+ "channel_flush_others": [
+  3,
+  1682
+ ],
+ "channel_flush_others_2": [
+  3,
+  1811
+ ],
+ "channel_flush_keyed": [
+  3,
+  1987
+ ],
+ "channel_flush_keyed_2": [
+  3,
+  2191
+ ],
+ "channel_flush_except": [
+  3,
+  2435
+ ],
+ "channel_flush_except_2": [
+  3,
+  2616
+ ],
+ "channel_flush_except_3": [
+  3,
+  2825
+ ],
+ "channel_flush_user": [
+  3,
+  3074
+ ],
+ "channel_flush_user_2": [
+  3,
+  3197
+ ],
+ "channel_flush_user_3": [
+  3,
+  3347
+ ],
+ "channel_flush_self": [
+  3,
+  3543
+ ],
+ "channel_destroy": [
+  3,
+  3576
+ ],
+ "scores_init": [
+  3,
+  3615
+ ],
+ "scores_add": [
+  3,
+  3724
+ ],
+ "scores_find": [
+  3,
+  3895
+ ],
+ "scores_seek": [
+  3,
+  3992
+ ],
+ "scores_next": [
+  3,
+  4162
+ ],
+ "scores_delete": [
+  3,
+  4455
+ ],
+ "scores_clear_current": [
+  3,
+  4529
+ ],
+ "scores_clear_high": [
+  3,
+  4657
+ ],
+ "scores_destroy": [
+  3,
+  4785
+ ],
+ "fw_score_vtable": [
+  3,
+  4868
+ ],
+ "display_centered_banner": [
+  3,
+  4872
+ ],
+ "boolean_text": [
+  3,
+  4984
+ ],
+ "ordinal_text": [
+  3,
+  5016
+ ],
+ "account_exists": [
+  3,
+  5139
+ ],
+ "file_close_clear": [
+  3,
+  5235
+ ],
+ "string_trim_trailing": [
+  3,
+  5292
+ ],
+ "string_is_digits": [
+  3,
+  5370
+ ],
+ "dos_find_first": [
+  3,
+  5438
+ ],
+ "identity_config_init": [
+  3,
+  5472
+ ],
+ "identity_config_load": [
+  3,
+  5517
+ ],
+ "identity_config_destroy": [
+  3,
+  6023
+ ],
+ "game_config_init": [
+  3,
+  6062
+ ],
+ "game_config_load": [
+  3,
+  6108
+ ],
+ "game_config_text": [
+  3,
+  6712
+ ],
+ "game_config_text_2": [
+  3,
+  6744
+ ],
+ "game_config_destroy": [
+  3,
+  6776
+ ],
+ "module_reload": [
+  4,
+  0
+ ],
+ "user_forget": [
+  4,
+  88
+ ],
+ "user_remember": [
+  4,
+  125
+ ],
+ "user_is_forgotten": [
+  4,
+  162
+ ],
+ "user_ignore": [
+  4,
+  205
+ ],
+ "user_notice": [
+  4,
+  242
+ ],
+ "user_is_ignored": [
+  4,
+  279
+ ],
+ "module_tick": [
+  4,
+  322
+ ],
+ "module_start_services": [
+  4,
+  343
+ ],
+ "module_initialize": [
+  4,
+  669
+ ],
+ "command_find_user": [
+  4,
+  1040
+ ],
+ "module_count_players": [
+  4,
+  1510
+ ],
+ "display_other_players": [
+  4,
+  1594
+ ],
+ "display_players": [
+  4,
+  1919
+ ],
+ "display_player_list": [
+  4,
+  2243
+ ],
+ "session_enter": [
+  4,
+  2282
+ ],
+ "activity_list": [
+  4,
+  2368
+ ],
+ "command_forget": [
+  4,
+  2613
+ ],
+ "command_remember": [
+  4,
+  2842
+ ],
+ "command_ignore": [
+  4,
+  2993
+ ],
+ "command_notice": [
+  4,
+  3222
+ ],
+ "command_lookup_name": [
+  4,
+  3373
+ ],
+ "command_direct_message": [
+  4,
+  3726
+ ],
+ "command_private_message": [
+  4,
+  4038
+ ],
+ "command_activity": [
+  4,
+  4417
+ ],
+ "activity_enter": [
+  4,
+  5910
+ ],
+ "module_enter": [
+  4,
+  6036
+ ],
+ "module_input": [
+  4,
+  6064
+ ],
+ "module_midnight": [
+  4,
+  10658
+ ],
+ "module_status": [
+  4,
+  10687
+ ],
+ "module_depart": [
+  4,
+  10798
+ ],
+ "module_hangup": [
+  4,
+  11144
+ ],
+ "module_cleanup": [
+  4,
+  11275
+ ],
+ "module_forget": [
+  4,
+  11302
+ ],
+ "module_shutdown": [
+  4,
+  11354
+ ],
+ "module_options": [
+  4,
+  11630
+ ],
+ "module_destroy_options": [
+  4,
+  11662
+ ]
+}
