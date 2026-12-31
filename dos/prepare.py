@@ -5,7 +5,7 @@ from pathlib import Path
 import io, os, shutil, time, zipfile
 
 HERE = Path(__file__).resolve().parent
-DEDOS = Path.home().joinpath('agent/dedos')
+DEDOS = Path(os.environ.get('RETRO_WORKSPACE', '.'))
 SDK = Path.home().joinpath('agent/wgmod/wg312-recovery/older-cd/dos/unpacked/GALSRC')     # Worldgroup 3.00 DOS SDK
 REF_ZIP = Path.home().joinpath('Claude/ibw/bbs/software/MAJORBBS-WORLDGROUP/2 Modules/Vendor Bundles/'
                'Farwest BBS bundles/Farwest Trivia - FW FTRIV 5.00 DOS.zip')
