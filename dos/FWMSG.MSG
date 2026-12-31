@@ -1,0 +1,1362 @@
+ Trivia by Datasafe Publications, Inc.
+
+ 602-461-1911 Voice
+ 602-668-7164 Tech Support
+ 602-890-0837 Fax
+
+ www.dsafe.com (Web)
+ sysop@dsafe.com (E-Mail)
+ dsafe.com (Telnet)
+
+LANGUAGE {English/ANSI}
+
+ Trivia Security Settings
+
+LEVEL3 {Datasafe Trivia Security Settings}
+
+Enter your Farwest Trivia activation code. If you do not
+have an activation code, you can purchase one by
+contacting:
+
+ Datasafe Publications, Inc.
+ 800-870-0004 Orders
+ 602-461-1911 Voice
+ 602-890-0837 Fax
+ 602-655-0865 BBS
+
+ E-Mail: sysop@dsafe.com
+ Telnet: dsafe.com
+ WWW: www.dsafe.com
+
+ACTCODE2 {00000000} S 12 FW: Trivia: Activation Code:
+
+  By default,  at what  rate do  you  want  users to consume
+credits when in Farwest Trivia?  Select  a higher number  to
+place a premium on Farwest Trivia usage,  or a lower  one to
+encourage it.
+
+Set this option to -1 to leave credit consumption as is.
+
+IMPORTANT NOTE:  This is a legacy  option  that affects your
+Terminal Mode users only.  A user who is  using the  Client/
+Server  interface to Farwest Trivia WILL NOT be  affected by
+this value.
+
+GTC2CRAT {FW: Trivia: Credits consumed per minute: -1} N -1 32767
+
+  This applies to your Client/Server users only. Users with-
+out this key will not be  able to  access the Farwest Trivia
+Agent.  In other words,  users  without this key will not be
+able to use the client interface for Farwest Trivia to  play
+the game.
+
+FT1CSKEY {DEMO} S 47 FW: Trivia: Agent key:
+
+  This is  the  key  users will  require in  order to enter
+Farwest Trivia. If at anytime, a user's  access  changes so
+that  they no  longer hold this key,  they  will be removed
+from the game.
+
+FT1ENTKY {NORMAL} S 47 FW: Trivia: Key required to enter:
+
+  Players will need this key if they  want to talk to other
+users and use action words.
+
+GTC1TKKY {NORMAL} S 47 FW: Trivia: Key required to speak:
+
+  This is the key users will  required in  order to  answer
+questions and execute Farwest Trivia commands.  Essentially
+it is the key a users will need to play the game.
+
+NOTE: The FT1ENTKY option above controls whether a user has
+      the ability to enter the game.
+
+FT1PLYKY {NORMAL} S 47 FW: Trivia: Key required to play:
+
+  Only players that have this key will be allowed to accum-
+ulate score on the Top Players List.
+
+FT1HGHKY {NORMAL} S 47 FW: Trivia: Key needed to accumulate score:
+
+  This is the key users require if they  want to edit their
+pereferences. (such as enter/exit messages)
+
+GTC1EDKY {NORMAL} S 47 FW: Trivia: Key require to edit preferences:
+
+  This key is needed by a person  wanting to  use the ERROR
+command to automatically report an error in a question.  If
+a user with this  key  types  ERROR  while  in  Trivia, the
+current question/answer plus a one line description of what
+the user thinks is wrong with the question will be E-mailed
+to whatever  userid is specified by  the Level 4 configura-
+tion option FTERRID.
+
+FT1ERRKY {NORMAL} S 47 FW: Trivia: Key needed to report errors:
+
+  This is the key a user will  require to be a Trivia Op. A
+Trivia Op will have the  ability to list/change  categories
+and force the game to move onto the next question.
+
+FT1TOPKY {TRIV-OP} S 47 FW: Trivia: Triv-Op command key:
+
+  This key is needed by a person  wanting to use  the Sysop
+Commands. For more information on Sysop Commands and a list
+please see the Sysop documentation.
+
+GTC1SYKY {SYSOP} S 47 FW: Trivia: Sysop command key:
+
+  Players with this key  WILL NOT  be allowed to accumulate
+score on  the  Top Players List.  This key  can  be used to
+discipline  those  players  that  abuse  their game playing
+privledges without actually having to remove them  from the
+game.
+
+FT1EXMPT {EXEMPT} S 47 FW: Trivia: Top Player List exempt key:
+
+  Answering YES to  this option  will exempt users with the
+MASTER key  from  accumulating  points.  This includes  the
+Sysop.
+
+FT1SYEXM {FW: Trivia: MASTER key holders exempt from scoring? YES} B
+
+
+  Trivia Configuration Options
+
+LEVEL4 {Datasafe Trivia}
+
+  This option allows you to customize  your  Farwest Trivia
+prompt. You can change the color,  and style of  the prompt
+by changing this string.
+
+GTCPRMPT {[0;1;33m:} S 20 FW: GTC: Custom prompt string:
+
+  By answering YES to  this  question the  standard G-Comm
+profanity  checking  routines  will  be  used to check for
+cussing.  YES will  mean  that  all input by users will be
+checked  according to  your system's profanity level. (See
+your  System Operations Manual for more information on how
+to set  your  profanity level.) Answering NO will turn off
+all profanity checking even if you have your system's pro-
+fanity level set to the highest setting.
+
+GTCPFCHK {FW: GTC: Enable profanity checking? YES} B
+
+  If you  answer yes to this  question then  an Audit Trail
+message will be  generated each  time the module enters its
+initialization,  clean up,  or shut down  routines.
+
+FTVERAUD {FW: Trivia: Generate version audit trail message? YES} B
+
+  If you answer yes to this  question then each time a user
+logs onto the system  they will be  greated with  a message
+welcoming them to join Farwest Trivia.
+
+FTLOGMSG {FW: Trivia: Output a logon welcome message? NO} B
+
+  This option specifies the category that  will be  used as
+the default when Farwest Trivia starts  up.  The categories
+available depend on what  categories are  available in your
+Question Server.
+
+When you first buy  Farwest Trivia there is  only a  single
+category called GENERAL available.
+
+FTCAT {GENERAL} S 23 FW: Trivia: Default Category:
+
+  If you answer yes to this  option your users will be able
+to  type NEXT to  by-pass the  current question.  This will
+only work if there is more  than one player in the game and
+they all type NEXT, including any "forgotten" players.
+
+FTNXTAVL {FW: Trivia: Enable the "NEXT" command? NO} B
+
+  If you answer yes to this option a single  user in Trivia
+will be able to use the NEXT command.  Normally there would
+have to be 2 more more users in Trivia for the NEXT command
+to work.
+
+FTNXTONE {FW: Trivia: Single player "NEXT" enabled? NO} (FTNXTAVL=YES) B
+
+  This option sets the number of seconds between hints.
+
+FTHDELAY {FW: Trivia: Time interval between hints (seconds): 10} N 5 60
+
+  This option sets the number of seconds between questions.
+This is the  pause before a new question once  the last one
+has been answered.
+
+FTQDELAY {FW: Trivia: Time interval between questions (seconds): 0} N 0 30
+
+ Trivia has 4 levels of difficulty, 1=easiest, 4=hardest
+
+ Level  Hint#  What is displayed as a hint
+ -----  -----  -------------------------------------------
+   4  ->  1    1st character of answer.
+          2    1st & 2nd character of answer.
+          3    1st, 2nd & 3rd character of answer.
+   3  ->  1    level 4 + all occurrences of 1st character.
+          2    level 4 + all occurrences of 2nd character.
+          3    level 4 + all occurrences of 3rd character.
+   2  -> ALL   levels 3 & 4 plus all consecutive correct
+               characters entered by user.
+   1  -> ALL   levels 2, 3 and 4 plus all correct char-
+               acters entered by user.
+
+FTDIFLVL {FW: Trivia: Difficulty level: 3} N 1 4
+
+  If you  answer yes  to this  question  then  each time a
+question goes unanswered by users, the correct answer will
+be displayed before the next question comes up.
+
+FTSHANSR {FW: Trivia: Show answer if not guessed correctly? NO} B
+
+  When a user types ERROR while playing Farwest Trivia the
+current  question/answer  plus a  one line  description of
+what the  user thinks is  wrong with the  question will be
+E-mailed to whatever userid is specified by this option.
+
+FTERRID {Sysop} S 30 FW: Trivia: Error userid:
+
+  This  option allows you to  configure the number of users
+displayed in the Top Player List.  Note that the Top Player
+List is displayed as two columns.  So any odd value entered
+will display  the  next  lowest even number of users in the
+list. (ie. If you enter 13, then 12 users will be displayed
+on the Top Players List)
+
+FT1MXHGH {FW: Trivia: Num entries to display in Top Player List: 20} N 4 20
+
+  If you answer yes to this  question then each time a user
+enters the Trivia games they will  be shown  the Top Player
+List.
+
+FTDSPETR {FW: Trivia: Display Top Player List upon game entry? YES} B
+
+  This option specifies the number of users required in the
+game before the Top Player List will be  updated.  This can
+be used to stop a single  player  from  sitting in  Farwest
+Trivia all  night by  themselves  racking  up a killer high
+score.
+
+FTNUMUSR {FW: Trivia: Num players to update Top Player List? 1} N 1 256
+
+  You  can have  your high  score  list automatically clear
+itself. The following schedule is available.
+
+  DAILY   - cleared every night. (in your nightly clean up)
+  WEEKLY  - cleared every week.
+  MONTH   - cleared 1st of every month.
+  BIMTH   - cleared 1st of every second month.
+  QUART   - cleared 1st of Jan, Apr, Jul, and Oct.
+  SEMIANL - cleared 1st of Jan and Jul.
+  ANNUAL  - cleared 1st of Jan.
+
+ Leave this option blank if you do not want the Top Players
+List to clear automatically.
+
+FTCLRTOP {FW: Trivia: Clear high score list: MONTH} E DAILY WEEKLY MONTH BIMTH QUART SEMIANL ANNUAL
+
+  If you have choosen to have your high scores cleared once
+a week,  this  option  allows you to  configure what day to
+clear the scores.
+
+FTWEEKDY {FW: Trivia: Week day to clear: MON} (FTCLRTOP=WEEKLY) E MON TUE WED THU FRI SAT SUN
+
+  Answer YES to this  question  if  you want want to award
+credits to the top players. Credits will be awarded to the
+top players  each  time the  high  scores  are  cleared as
+specified by  the FTCLRTOP  option  above.  The  amount of
+credits  awarded is  specified  by  the FTPAY1..20 options
+below.
+
+FTPAYOUT {FW: Trivia: Award credits to the top players? YES} B
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY1 {FW: Trivia: Award how many credits to 1st: 36000} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY2 {FW: Trivia: Award how many credits to 2nd: 18000} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY3 {FW: Trivia: Award how many credits to 3rd: 9000} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY4 {FW: Trivia: Award how many credits to 4th: 4500} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY5 {FW: Trivia: Award how many credits to 5th: 4500} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY6 {FW: Trivia: Award how many credits to 6th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY7 {FW: Trivia: Award how many credits to 7th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY8 {FW: Trivia: Award how many credits to 8th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY9 {FW: Trivia: Award how many credits to 9th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY10 {FW: Trivia: Award how many credits to 10th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY11 {FW: Trivia: Award how many credits to 11th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY12 {FW: Trivia: Award how many credits to 12th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY13 {FW: Trivia: Award how many credits to 13th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY14 {FW: Trivia: Award how many credits to 14th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY15 {FW: Trivia: Award how many credits to 15th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY16 {FW: Trivia: Award how many credits to 16th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY17 {FW: Trivia: Award how many credits to 17th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY18 {FW: Trivia: Award how many credits to 18th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY19 {FW: Trivia: Award how many credits to 19th: 0} (FTPAYOUT=YES) N 0 1000000
+
+  This option specifies how many credits should be awarded
+to the player in this position on the high score list. You
+can award credits to the top 20 players.  If you only want
+to award credits to the top 10 players, then leave options
+FTPAY11..20 at 0.  Likewise if you want to post credits to
+the top five players only,  then leave  options FTPAY6..20
+at 0.
+
+FTPAY20 {FW: Trivia: Award how many credits to 20th: 0} (FTPAYOUT=YES) N 0 1000000
+
+ Trvia Text Blocks
+
+LEVEL6 {Text Blocks}
+
+
+GTCDEMO1 {[0;1;31m
+
+This Demo version of %s is limited to [37m%s[31m questions. Please
+encourage your Sysop to purchase the full version with [37m%s [31mquestions.[37m
+
+
+} T FW: GTC: Disabled message
+
+GTCNOAC1 {[0;1;31m
+
+This is the Demo version of %s.[37m
+
+
+} T FW: GTC: Disabled message
+
+FT1NOACC {[0;1;31m
+
+Sorry... You do not have access to play %s.
+
+} T FW: Trivia: No access message
+
+GTCENTRS {[1;35m
+
+Welcome, [37m%s[35m to %s![37m
+},{|1K|*|1B00000200LC030F000F080700000F07000000|1K|Y00000100|1U0404HO7V0000<><>
+|1U0484HO940000<><>|1B00000200LC030F00080F0000000F07000000|1U0K0KH87I0000<><>
+|1U0K8BH88X0000<><>|1B00000201DU030F000F080700000F07000000
+|1U0P8F2C8T0000<>Help<>Help^M|1U2K8F478T0000<>Display<>Display^M
+|1U4F8F628T0000<>Score<>Score^M|1U6A8F7X8T0000<>High<>High^M
+|1U858F9S8T0000<>Best<>Best^M|1UA08FBN8T0000<>QNumber<>Q#^M
+|1UFL8FH38T0000<>Exit<>Exit^M|1B00000200LC030F000F080700000F07000000
+|1UBV8FDI8T0000<><>|1UDQ8FFD8T0000<><>|w04032E0W11|#|#|#
+[1;35m
+Welcome [37m%s[35m to %s[37m
+} T FW: GTC: Welcome message
+
+
+GTCBSELF {[1;37mYou are the only one here right now!
+} T FW: GTC: By yourself message
+
+
+GTCONEU {[37m%s[0;37m is also here with you!
+} T FW: GTC: One other person message
+
+
+GTCTWOU {[0;37mand [1;37m%s[0;37m are here with you.
+} T FW: GTC: Two others here with you
+
+
+GTCRNCH {
+[1;31m*****
+
+[37mWATCH YOUR LANGUAGE! KEEP IT UP AND YOU WILL REMOVED FROM THE SYSTEM!
+
+[1;31m*****
+} T FW: GTC: Bad language message 1
+
+
+GTCPFNWD {
+[31m***** [37mHey... no cussing! [31m*****
+} T FW: GTC: bad language message 2
+
+
+GTCABUSE {
+[37m%s [31mhas just been disconnected for using abusive language!
+} T FW: GTC: disconnected message
+
+
+GTCBLANG {
+[1;31m                                ***************
+
+
+[0;1;5;37m      So long pal! The Sysop has been notified of your abusive behavior!
+
+
+[0;1;31m                                ***************
+} T FW: GTC: Bad language disconnect!
+
+
+GTCAON {[1;33mThe ability to use Action Words has been turned on.
+
+} T FW: GTC: Action on message
+
+
+GTCAOFF {[1;33mThe ability to use Action Words has been turned off.
+
+} T FW: GTC: Action off message
+
+
+GTCPREF {[1;32m
+    Preferences for [37m%s[32m
+
+Enter message
+[37m%s[32m
+
+Exit message
+[37m%s[32m
+
+Hang up message
+[37m%s[32m
+
+Actions: [37m%s[32m
+
+} T FW: GTC: Preferences
+
+
+GTCNOPRF {[1;37m
+%s [32mhas never entered %s.
+} T FW: GTC: No Preferences
+
+
+GTCNOUSR {[1;31m
+Sorry... [37m%s [31mis not the userid of anyone in the user database.
+} T FW: GTC: No users
+
+
+GTCACTHP {[1;33m
+Please use [37mACTION ON[0;37m/[1;37mOFF[0;37m/[1;37mLIST [33mor [37m/A ON[0;37m/[1;37mOFF[0;37m/[1;37mLIST [33mfor action word commands.
+} T FW: GTC: Action command help
+
+
+GTCEDITG {[1;37m
+%s [32mhas just stepped outside to edit %s %s preferences.
+} T FW: GTC: Entering editor.
+
+
+GTCEDIT {[1;35m
+Preference Editor
+
+[32mEnter message:
+[37m%s
+
+[32mExit message:
+[37m%s
+
+[32mHang up message:
+[37m%s
+
+[32mActions: [37m%s
+
+[37m 1[32m) Change entry message
+[37m 2[32m) Change exit message
+[37m 3[32m) Change hang up message
+[37m 4[32m) Actions ON/OFF
+} T FW: GTC: Edit menu
+
+
+GTCEDITP {[1;32m
+Preference Option: [37m} T FW: GTC: Edit menu prompt
+
+
+GTCNOED {[1;31m
+Sorry... You do not have access to the preference editor.
+} T FW: GTC: No editor access
+
+
+GTCEDITE {[1;31m
+Unrecognized input. Please choose a number between [0;37m1 [1;31mand [0;37m4[1;31m.
+} T FW: GTC: Bad input
+
+
+GTCEDITR {[1;32m
+Returning to %s...
+
+} T FW: GTC: Returning from editor message
+
+
+GTCEDITB {[1;37m
+%s [32mhas just stepped back inside after editing %s %s preferences
+} T FW: GTC: Back from editor
+
+
+GTCAEDIT {[1;32m
+Would you like action words to be available to you? ([37mYES[32m/[37mNO[32m): [37m} T FW: GTC: Action edit
+
+
+GTCAEDER {[1;31m
+Bad input. Just YES or NO please.
+} T FW: GTC: Action edit error
+
+
+GTCENEDP {[32m
+Please enter your new entry message. (78 characters) } T FW: GTC: New enter message prompt
+
+
+GTCEXEDP {[32m
+Please enter your new exit message. (78 characters) } T FW: GTC: New exit message prompt
+
+
+GTCHUEDP {[32m
+Please enter your new hang up message. (78 characters) } T FW: GTC: New hangup message prompt
+
+
+GTCEDLN {[0;37m
+---------+---------+---------+---------+---------+---------+---------+--------|
+[1;37m} T FW: GTC: Edit line
+
+
+GTCEDLNA {[1;32m
+New message aborted.
+} T FW: GTC: Change aborted
+
+
+GTCINVIS {[1;31mYou are invisible at present! No one can see your message!
+} T FW: GTC: You're invisible message
+
+
+GTCMSG1 {[1;37m---Message Sent---
+} T FW: GTC: Message sent message
+
+
+GTCMSG2 {[1;37m---Message sent to [0;37m%s[1;37m only---
+} T FW: GTC: whisper sent message
+
+
+GTCMSG3 {[1;37m---Message directed to [0;37m%s[1;37m---
+} T FW: GTC: directed message sent
+
+
+GTCFROM1 {[36m***[35m%s:[32m %s
+} T FW: GTC: Message from message
+
+
+GTCFROM2 {[36m***[37mwhisper from [35m%s:[32m %s
+} T FW: GTC: Whisper from message
+
+
+GTCFROM3 {[36m***[35m%s [37msays to you:[32m %s
+} T FW: GTC: Directed message
+
+
+GTCFROM4 {[36m***[35m%s [37msays to [35m%s:[32m %s
+} T FW: GTC: Directed message
+
+
+GTCNOTLK {[1;31m
+Sorry... you do not have access to send messages.
+} T FW: GTC: No access for talking
+
+
+GTCNLIST {[1;31mSorry, the list of action words is currently unavailable!
+} T FW: GTC: No action word list
+
+
+GTCLIST {[0;40;1;37m
+Action Word List: [0;37m(may be several screens in length)
+[1;32m
+} T FW: GTC: Action word list header
+
+
+GTCLSTEL {[32m%-25s %-25s %-25s
+} T FW: GTC: Action word list line
+
+
+GTCNONE {[33mThere is no one around by that name!
+} T FW: GTC: No one around
+
+
+GTCMANY {[37m%s [33mmatches more than one user!
+} T FW: GTC: More than one user
+
+
+GTCNOF1 {[31mYou cannot forget yourself! Can you?
+} T FW: GTC: Cannot forget yourself message
+
+
+GTCNOF2 {[31mYou cannot forget [37m%s[31m!
+} T FW: GTC: Cannot forget sysop
+
+
+GTCFOR {[33mYou have forgotten [37m%s[33m.
+} T FW: GTC: User forgotten message
+
+
+GTCNOI1 {[31mYou cannot ignore yourself! Can you?
+} T FW: GTC: Cannot forget yourself message
+
+
+GTCNOI2 {[31mYou cannot ignore [37m%s[31m!
+} T FW: GTC: Cannot forget sysop
+
+
+GTCIGNR {[33mYou have ignored [37m%s[33m.
+} T FW: GTC: User forgotten message
+
+
+GTCREM {[37m%s [33mhas been remembered.
+} T FW: GTC: User remembered message
+
+
+GTCNOTE {[37m%s [33mhas been noticed.
+} T FW: GTC: User noticed
+
+
+GTCINACT {[1;31mYou are invisible at present! No one can see your action!
+} T FW: GTC: You're invisible message
+
+
+GTCINWSP {[1;31mYou are invisible at present! No one can see your whispers!
+} T FW: GTC: You're invisible message 2
+
+
+GTCINDRT {[1;31mYou are invisible at present! No one can see you talking!
+} T FW: GTC: You're invisible message 3
+
+
+GTCSEC {[0;37m(secretly)[1m
+} T FW: GTC: Secretly message
+
+
+FTNXTBUT {},{|Y00000100|1B00000201DU030F000F080700000F07000000|1UBV8FDI8T0000<>Next<>Next^M
+|#|#|#
+} T FW: Trivia: RIP Next button
+
+
+FTERRBUT {},{|Y00000100|1B00000201DU030F000F080700000F07000000
+|1UDQ8FFD8T0000<>Error<>Error^M|#|#|#
+} T FW: Trivia: RIP Error button
+
+
+FTLOGON {[1;33m
+Come out and play Farwest Trivia. Type [32m/GO TRIVIA[33m to play.
+} T FW: Trivia: Logon message
+
+
+FTTOPLST {[1;32m=========================================================
+
+All time highest scorer[0;32m: [1;37m%1.18s [0;37m- [1;37m%s[32m
+
+============= [37mFarwest Trivia Top %2d Players [32m=============
+[37m   User-ID            Score      User-ID            Score
+[33m   ------------------ -----      ------------------ -----
+} T FW: Trivia: high score header
+
+
+FTATOP {[1;32m
+======= [37mFarwest Trivia [5;35mAll Time[0;1;37m Top %2d Players [32m==========
+[37m   User-ID            Score      User-ID            Score
+[33m   ------------------ -----      ------------------ -----
+} T FW: Trivia: All time high score header
+
+
+FTTOPSCR {[33m%2d[32m:[37m%-18.18s %5s   [33m%2d[32m:[37m%-18.18s %5s
+} T FW: Trivia: High score line
+
+
+FTTOPEND {[32m=========================================================
+
+Type [37mBEST [32mfor a list of the top [0;37m%d [1;32mall time high scorers.
+
+} T FW: Trivia: high score list footer
+
+
+FTATPEND {[32m=========================================================
+
+Type [37mHIGH [32mfor a list of the regular high scores.
+
+} T FW: Trivia: high score list footer
+
+FTPAYHDR {[0;1;37m
+   Current Prize Distribution[32m
+=================================
+[37m     User-ID              Prize
+[33m     ------------------ ---------
+} T FW: Trivia: Prizes header
+
+FTPAYLN {[1;33m%4s[32m:[37m%-18.18s %7s[0;37mcr
+} T FW: Trivia: Prizes line
+
+FTPAYTLR {[1;32m=================================
+} T FW: Trivia: Prizes trailer
+
+FTACNTFD {[0;1;31m
+*****************
+
+CANNOT FIND ANY QUESTIONS!  NOTIFY YOUR SYSOP!
+
+*****************
+} T FW: Trivia: Cannot find question
+
+
+FTQUEST {[35m
+ NEXT QUESTION
+ ============= [36m
+ %s[32m
+ %s[33m
+} T FW: Trivia: Question display
+
+
+FTANSWER {[35m
+ TIME'S UP!
+ ==========[32m
+ %s[36m
+ %s
+} T FW: Trivia: Yet another answer message
+
+
+FTANSWNS {
+Sorry, your time is up!
+} T FW: Trivia: Time is up message
+
+
+FTANSIS {[35m
+ ========> Clue #%d <======== [36m
+ %s[32m
+ %s
+} T FW: Trivia: Answer message
+
+
+FTNOQ {[1;31m***There's no question in play, please wait for us to ask one...
+} T FW: Trivia: wait for the question message
+
+FTNOQU {[0;1;31m
+
+There are no questions available!
+
+
+} T FW: Trivia: Cannot find Question Server
+
+FTSCORE {[0;37mCurrent Score: [1;37m%s  [0;37mTotal Score: [1;37m%s   [0;37mAll Time Best: [1;37m%s
+} T FW: Trivia: Score line
+
+FTSSCORE {[0;1;32m
+Score for [37m%s[32m:
+
+} T FW: Trivia: Sysop score
+
+FTNOANSI {[1;31mYou cannot answer questions while you are invisible. Sorry.
+} T FW: Trivia: Invisible. No answer message
+
+FT1NNXTI {[1;31mYou cannot do that while you are invisible. Sorry.
+} T FW: Trivia: Invisible. No next
+
+FT1NOPLY {[1;31mYou do not have access to answer questions. Sorry.
+} T FW: Trivia: No play
+
+FTNOANS {[1;31mYou cannot answer a question after you have requested the next question!
+} T FW: Trivia: Next. No answer message
+
+FT1BDGSS {Sorry... That was the wrong answer. Try again.} T FW: Trivia: Bad Guess
+
+FT1UGOT {[31m*** [37m%s Wins! [31m***  [36mAnswer was: [37m%s
+} T FW: Trivia: Some one wins
+
+
+FT1IGOT {[1;31m*** You WIN! *** Congratulations! You got it!
+} T FW: Trivia: You win message
+
+
+FTWINNER {[31mCongratulations! You Got it!
+} T FW: Trivia: You answered it message
+
+
+FT1LSTAC {
+[1;31mSorry... Your access has fallen below that required to be in %s.
+
+} T FW: Trivia: Access below
+
+FTHGHCLR {[1;37mTop Player List has been cleared!
+} T FW: Trivia: Top Player List cleared message
+
+
+FTASYSHP {[0;1;32m
+Being the Sysop, you have access to these additional commands:
+
+  [37mSYS ANSWER [0;37m............... [1;32mDisplays the answer to the current question.
+  [37mSYS CLEAR [0;37m................ [1;32mClears the Top Players list.  [37mNOTE: [33mUsing
+                             this command could have the effect of pausing
+                             the BBS for several seconds or more while the
+                             high score list is cleared.
+  [37mSYS CONFIG [0;37m............... [1;32mView level 3 and level 4 config settings.
+  [37mSYS HELP [0;37m................. [1;32mDisplays this screen.
+  [37mSYS NEXT [0;37m................. [1;32mSkip to the next question.
+  [37mSYS CATEGORY LIST [0;37m........ [1;32mList available categories.
+  [37mSYS CATEGORY [0;37m[[1;37mcategory[0;37m] .. [1;32mSwitch to using questions from [0;37mcategory[1;32m.
+  [37mSYS SCORE [0;37m<[1;37muserid[0;37m> ....... [1;32mView [0;37muserid[1;32m's score.
+  [37mSYS STATS [0;37m................ [1;32mDisplay game statistics.
+  [37mSYS VIEW [0;37m<[1;37muserid[0;37m> ........ [1;32mView [0;37muserid[1;32m's preference settings.
+
+} T FW: Trivia: Sysop help screen
+
+FT1TOPHP {[0;1;32m
+As a Trivia Op you have access to these additional commands:
+
+  [37mTOP CATEGORY LIST [0;37m........ [1;32mList available categories.
+  [37mTOP CATEGORY [0;37m[[1;37mcategory[0;37m] .. [1;32mSwitch to using questions from [0;37mcategory[1;32m.
+  [37mTOP HELP [0;37m................. [1;32mDisplays this screen.
+  [37mTOP NEXT [0;37m................. [1;32mSkip to the next question.
+
+} T FW: Trivia: Triv-Op help screen
+
+FTAQNUMS {[1;32m
+Last question[0;32m:   [1;32m Number[0;32m:[1;37m %-7s  [1;32mCategory[0;32m: [1;37m%s[32m
+Current question[0;32m:[1;32m Number[0;32m:[1;37m %-7s  [1;32mCategory[0;32m: [1;37m%s[32m
+
+} T FW: Trivia: Question numbers
+
+
+FTEXIT {[0;1;32m     [33mีออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออธ
+     ณ               [35mWe hope you enjoyed playing Trivia!                [33mณ
+     ณ                                                                  ณ
+     ณ [36mPlease help us clean up the remaining typos and errors in the    [33mณ
+     ณ [36mgame.  If you notice a typo or a mistake while playing the game  [33mณ
+     ณ [36msimply type [32mERROR [36mand you will be prompted to provide details..  [33mณ
+     ณ [36mYour assistance is appreciated.      [37mMany thanks......           [33mณ
+     ิออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออพ
+[37m
+} T FW: Trivia: Exit Trivia message
+
+
+FTSCNHDR {[1;32m
+   Userid               Score    Activity [0;32m
+----------------------+-------+---------------------
+} T FW: Trivia: Scan: header
+
+
+FTSCNLN1 {[1;34m%c[33m%c[31m%c[37m%-18.18s   %s     } T FW: Trivia: Scan: line 1
+
+
+FTSCNLN2 {[33m%s
+} T FW: Trivia: Scan: line 2
+
+
+FTSCNTLR {[1;32m
+"[33m*[32m" - indicates a user you have forgotten.
+"[34m+[32m" - indicates a user whose actions you are ignoring.
+} T FW: Trivia: Scan: trailer
+
+
+FTSCNTL2 {[1;32m"[31mN[32m" - indicates a user who has requested next question.
+} T FW: Trivia: Scan: trailer 2 for next
+
+Note that this string is limited to 50 characters including
+all ANSI codes.
+
+FTACT1 {Editing Preferences} T FW: Trivia: Scan: Activity 1
+
+
+FTACT2 {Reporting an Error} T FW: Trivia: Scan: Activity 2
+
+
+FTACT3 {Trivializing} T FW: Trivia: Scan: Activity 3
+
+
+FTNXTMOR {[1;33mThere needs to be more than one person in Trivia for the [37mNEXT[33m command to work.
+} T FW: Trivia: Next: Two people for next command
+
+
+FTNEXT {[37mNEXT [33mquestion please.
+} T FW: Trivia: Next: Next question
+
+
+FTUSRNXT {[37m%s [33mhas requested the next question.
+} T FW: Trivia: Next: User has reqeusted next
+
+
+FTNXTREQ {[35m***[37mNext question has been requested!
+} T FW: Trivia: Next: Next question requested
+
+
+FTERRHDR {[1;37m
+
+Error Reporting:
+},{[1;37m
+
+Error Reporting:
+|10000$SMF$|1K|#|#|#} T FW: Trivia: Error reporting header
+
+
+FTERRMSG {
+[35mQUESTION:
+[36m%s
+[32m
+Please write a one line description of what is wrong with the question.} T FW: Trivia: Error message
+
+
+FTTXERR {[1;32m
+Thank you for reporting this error. Now returning you to Trivia...
+
+},{[1;32m
+Thank you for reporting this error. Now returning you to Trivia...
+
+|10000$RMF$|#|#|#} T FW: Trivia: Thanks for the report message
+
+
+FTERRAB {[1;32m
+Aborting error report. Now returning you to Trivia...
+
+},{[1;32m
+Aborting error report. Now returning you to Trivia...
+
+|10000$RMF$|#|#|#} T FW: Trivia: Abort error report
+
+
+FTERRUN {[1;32m
+Error report not successful. Let your Sysop know. Now returning to Trivia...
+
+},{[1;32m
+Error report not successful. Let your Sysop know. Now returning to Trivia...
+
+|10000$RMF$|#|#|#} T FW: Trivia: unsucessful error report
+
+
+FTNOEQ {[1;31m
+There is not a previous question for you to report an error in.
+} T FW: Trivia: No question
+
+
+FTLNHLP {[1;32mType "[37m?[32m" or "[37mHELP[32m" for Trivia help.
+} T FW: Trivia: type ? for help message
+
+
+FTHELP1 {[1;32m
+Trivia is a mini-version of the Teleconference. All of your messages are
+seen by other Trivia contestants.  During a game, everything you type is
+also checked against the EXACT answer to the current Trivia question.
+[35m
+Trivia Commands:
+
+  [37mBEST [32mor [37mB[0;37m.............[1;32m Display the all time best scorers
+  [37mDISPLAY [32mor [37mD[0;37m..........[1;32m Re-display current question
+} T FW: Trivia: Help screen 1
+
+
+FTHELP2 {  [37mERROR [32mor [37mE[0;37m............[1;32m Report an error in the [33mCURRENT [32mquestion
+} T FW: Trivia: Help screen 2
+
+
+FTHELP3 {  [37mHELP [32mor [37m?[0;37m.............[1;32m This help screen
+  [37mHIGH [32mor [37mH[0;37m.............[1;32m Display the high scores
+} T FW: Trivia: Help screen 3
+
+
+FTHELP4 {  [37mNEXT [32mor [37mN[0;37m.............[1;32m Request next question
+} T FW: Trivia: Help screen 4
+
+FTHELP5 {  [37mPRIZES [32mor [37mP[0;37m...........[1;32m Display prizes
+} T FW: Trivia: Help screen 5
+
+FTHELP6 {  [37mQ# [32mor [37mQ[0;37m...............[1;32m Display the current question number
+  [37mSCORE [32mor [37mS[0;37m............[1;32m Display YOUR current game score
+  [37mVERSION [32mor [37mV[0;37m..........[1;32m Display the current version of Trivia
+[35m
+Other Help Screens:
+
+  [37mHELP2[0;37m.................[1;32m Help on the teleconference commands
+} T Farwest Trivia: Help Screen 6
+
+FTHELP7 {  [37mERROR HELP[0;37m............[1;32m Help on reporting errors
+} T FW: Trivia: Help screen 7
+
+FT1HLP8 {  [37mTOP HELP[0;37m..............[1;32m Triv-Op help
+} T FW: Trivia Help screen 8
+
+FT1HLP9 {  [37mSYS HELP[0;37m..............[1;32m Sysop help
+} T FW: Trivia: Help screen 9
+
+
+FTAHELP9 {[1;32m
+Farwest Trivia operates in an environment similar to the Teleconference.
+Here is a quick summary of the Teleconference style commands that are
+available in Othello.
+
+[37mACTION ON[0;37m/[1;37mOFF[0;37m/[1;37mLIST [0;37m.... [1;32mTurn your ability to use actions on or off.
+[37mEDIT [0;37m.................. [1;32mEdit your Trivia preferences.
+[37mFORGET[0;37m/[1;37mREMEMBER [0;37m<[1;37mwho[0;37m> [0;37m. [1;32m"Forget" an annoying user, or "remember" him/her.
+[37mIGNORE[0;37m/[1;37mNOTICE [0;37m<[1;37mwho[0;37m> [0;37m... [1;32mIgnore or notice just another user's actions.
+[37mSCAN [0;37m.................. [1;32mShows where everyone in Trivia is.
+[37m/[0;37m<[1;37mwho[0;37m> <[1;37mmessage[0;37m> [0;37m...... [1;32mSends [0;37mmessage [1;32m to [0;37mwho[1;32m privately.
+[37m>[0;37m<[1;37mwho[0;37m> <[1;37mmessage[0;37m> [0;37m...... [1;32mDirects [0;37mmessage [1;32mto [0;37mwho[1;32m.
+[37mX [0;37m..................... [1;32mExit the Farwest Trivia game. [33m:([37m
+
+} T FW: Trivia: Help: help screen 9
+
+FTEHELP {[0;1;32m
+There are four versions of the [37mERROR [32mcommand.
+
+[37mERROR [32mor [37mE[0;37m............. [1;32mReport an error in the [33mCURRENT [32mquestion
+[37mERROR CURRENT [32mor [37mE C[0;37m... [1;32mReport an error in the current question
+[37mERROR PREVIOUS [32mor [37mE P[0;37m.. [1;32mReport an error in the previous question
+[37mERROR [0;37m<[1;37mq number[0;37m>....... [1;32mReport an error in a specific question
+
+Note that [37mERROR [32mand [37mERROR CURRENT [32mare the same command.
+
+To report an error, type in the appropraite command. You will then be
+asked to type in a one line description of what is wrong with the
+question. The question and your description of the error will be mailed
+to [1;37m%s[32m.
+
+} T FW: Trivia: Error Help message
+
+FT2SYSCF {[1;37mLevel 3 Configuration[0;37m (Security and Accounting):[1;32m
+
+ Activation Code[0;32m: [1;37m%-15.15s[32m  Credit Rate[0;32m:     [1;37m%-15.15d[32m
+ Agent Key[0;32m:       [1;37m%-15.15s[32m  Enter Key[0;32m:       [1;37m%-15.15s[32m
+ Talk Key[0;32m:        [1;37m%-15.15s[32m  Play Key[0;32m:        [1;37m%-15.15s[32m
+ High Key[0;32m:        [1;37m%-15.15s[32m  Edit Key[0;32m:        [1;37m%-15.15s[32m
+ Error Key[0;32m:       [1;37m%-15.15s[32m  TrivOp Key[0;32m:      [1;37m%-15.15s[32m
+ Sysop Key[0;32m:       [1;37m%-15.15s[32m  Exempt Key[0;32m:      [1;37m%-15.15s[32m
+ MASTER Exempt[0;32m:   [1;37m%-3.3s
+[37m
+Level 4 Configuration[0;37m (Configuration Options):[1;32m
+[32m
+ Prompt[0;32m:[1;37m                 %-10.10s[32m
+ Profanity Checking[0;32m:[1;37m     %-10.10s[32m  Maximum High Scores[0;32m:[1;37m    %-10.10d[32m
+ Version Audit[0;32m:[1;37m          %-10.10s[32m  Logon Message[0;32m:[1;37m          %-10.10s[32m
+ Display High Scores[0;32m:[1;37m    %-10.10s[32m  # Players to score[0;32m:[1;37m     %-10.10d[32m
+ Hint Delay[0;32m:[1;37m             %-10.10d[32m  Question Delay[0;32m:[1;37m         %-10.10d[32m
+ Difficulty Level[0;32m:[1;37m       %-10.10d[32m  Show Answer[0;32m:[1;37m            %-10.10s[32m
+ Next Command Available[0;32m:[1;37m %-10.10s[32m  %s[1;32m
+ Auto Clear High Scores[0;32m:[1;37m %-10.10s[32m  %s[1;32m
+ Default Category[0;32m:[1;37m       %-23.23s[32m
+ Error User-ID[0;32m:[1;37m          %-29.29s[32m
+ Award Credits[0;32m:[1;37m          %-10.10s[32m
+} T FW: Trivia: Configuration
+
+FT3CFG2 {[32m1st[0;32m:[1;37m  %-9ld [32m2nd[0;32m:[1;37m  %-9ld [32m3rd[0;32m:[1;37m  %-9ld [32m4th[0;32m:[1;37m  %-9ld [32m5th[0;32m:[1;37m  %-9ld
+[32m6th[0;32m:[1;37m  %-9ld [32m7th[0;32m:[1;37m  %-9ld [32m8th[0;32m:[1;37m  %-9ld [32m9th[0;32m:[1;37m  %-9ld [32m10th[0;32m:[1;37m %-9ld
+[32m11th[0;32m:[1;37m %-9ld [32m12th[0;32m:[1;37m %-9ld [32m13th[0;32m:[1;37m %-9ld [32m14th[0;32m:[1;37m %-9ld [32m15th[0;32m:[1;37m %-9ld
+[32m16th[0;32m:[1;37m %-9ld [32m17th[0;32m:[1;37m %-9ld [32m18th[0;32m:[1;37m %-9ld [32m19th[0;32m:[1;37m %-9ld [32m20th[0;32m:[1;37m %-9ld
+} T FW: Trivia: Configurtaion 2
+
+FTCFG3 {[1;33m
+For more information on each option, see the help screens in the Level 3
+and Level 4 configuration.
+} T FW: Trivia: Configuration 3
+
+FT1STS1 {[0;1;37m
+Totals Since Last Reset:            All Time Totals:
+[32m
+Qs Asked[0;32m: [1;37m%-10s                [32mQs Asked[0;32m: [1;37m%-10s
+
+[1;32mQs Answered[0;32m: [1;32mHint 0[0;32m:[1;37m %-10s     [32mQs Answered[0;32m: [1;32mHint 0[0;32m: [1;37m%-10s
+[1;32m             Hint 1[0;32m:[1;37m %-10s                  [32mHint 1[0;32m: [1;37m%-10s
+[1;32m             Hint 2[0;32m:[1;37m %-10s                  [32mHint 2[0;32m: [1;37m%-10s
+[1;32m             Hint 3[0;32m:[1;37m %-10s                  [32mHint 3[0;32m: [1;37m%-10s
+[0;32m                   ---------                           ---------
+[1;32m              Total[0;32m:[1;37m %-10s                   [32mTotal[0;32m: [1;37m%-10s
+[0;37m
+
+[1;32m          Active users since last reset[0;32m: [1;37m%s
+
+[1;32m                       Usage this month[0;32m: [1;37m%s [0;37m(hours)
+[1;32mCredits consumed in the game this month[0;32m: [1;37m%s
+
+} T FW: Trivia: Statistics display
+
+FTCURCAT {[1;32m
+The current catagory is [37m%s[32m.
+
+} T FW: Trivia: Current category
+
+FTNOCAT {[1;31m
+
+Sorry... There is not a category [37m%s[31m available.
+
+} T FW: Trivia: No category
+
+FTCATCHG {[32m
+Category changed to [37m%s[32m
+} T FW: Trivia: category changed.
+
+FTCATLSH {[1;32m
+Category List:
+
+} T FW: Trivia: Category list header
+
+FTCATLST {[37m  %s
+} T FW: Trivia: Category list item
+
+FT1NOSRG {[0;1;31m
+
+Sorry... There are no Sysop commands available in the demo version.
+
+} T FW: Trivia: No Sysop commands
+
+FT1NOTRG {
+Sorry... There are no Triv-Op commands available in the demo version.
+} T FW: Trivia:
+
+FTNOEDIT {[0;1;31m
+
+Sorry... You cannot edit your profile in the demo version.
+
+} T FW: Trivia: No Edit commands
+
+FTNOERR {[0;1;31m
+
+Sorry... You cannot report an error in the demo version.
+
+} T FW: Trivia: No error commands
+
+LEVEL98 {}
+
+GT1ABADA {[0;40;1;37m
+                       Invalid Activation Code
+[32m
+The Trivia Question Server requires an activation code in order to
+work. If you have not purchased Farwest Trivia then you are running in
+demo mode, which is limited to just %s questions. The full version of
+Farwest Trivia contains %s questions. If you would like to purchase
+Farwest Trivia, please contact:
+
+Datasafe Publications, Inc.
+800-870-0004 Orders
+602-461-1911 Voice
+602-890-0837 Fax
+602-655-0865 BBS
+
+E-Mail: sysop@dsafe.com
+Telnet: dsafe.com
+WWW: www.dsafe.com
+
+If you have purchased Farwest Trivia, you should confirm that you
+entered the correct activation code in the Worldgroup Security &
+Accounting configuration options.
+
+} T FW: GTC: Bad Activation Code
+
+
+FTAERRP1 {[0;1;40;37m
+                Farwest Trivia Question Error Report
+[32m
+Question: Number: [37m%-7s  [32mCategory: [37m%s[32m
+[35m
+QUESTION:[36m
+%s
+[35m
+ANSWER:[36m
+%s
+[32m
+--------------------------------------------------------------------------
+
+[37m%s [32mreports the following error in the above question:
+
+[37m%s
+} T FW: Trivia: Question error report 1
+
+FTAERRP2 {[0;1;40;37m
+                Farwest Trivia Question Error Report
+[32m
+Previous Question: Number: [37m%-7s  [32mCategory: [37m%s[32m
+Current Question:  Number: [37m%-7s  [32mCategory: [37m%s[32m
+[35m
+QUESTION:[36m
+%s
+[35m
+ANSWER:[36m
+%s
+[32m
+--------------------------------------------------------------------------
+
+[37m%s [32mreports the following error in the above question:
+
+[37m%s
+} T FW: Trivia: Question error report
+
+FTBADID {[0;1;40;32m
+
+The level 4 Configuration option [37mFTERRID[32m specifies a User-ID or Forum
+that does not exist on your BBS.
+
+[37mFTERRID [32mis currently set to [37m%s[32m.
+
+} T FW: Trivia: Bad Error Userid
+
+FT1BDCAT {[0;1;40;32m
+
+The Level 4 Configuration option [37mFTCAT[32m specifies a category of questions
+that does not exist. %s will use the default category [0;37m%s[1;32m
+instead.
+
+} T FW: Trivia: Bad Category
+
+FTCRDPAY {
+
+                    C O N G R A T U L A T I O N S
+
+
+For being %s on the high score list you have been awarded %s credits.
+
+
+} T FW: Trivia: Credit payout email
+

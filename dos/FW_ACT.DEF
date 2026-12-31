@@ -1,7 +1,12 @@
 LIBRARY FW_ACT
+
 EXPORTS
-    _FW_ACT_FIND @3
-    _FW_ACT_TEXT @4
-    _FW_ACT_KEY @5
-    _FW_ACT_RESET @6
-    _FW_ACT_NEXT @7
+    _FW_ACT_GET_VERSION               @1
+    _FW_ACT_GET_COPYRIGHT             @2
+    _FW_ACT_ACTION_EXISTS             @3
+    _FW_ACT_GET_ACTION                @4
+    _FW_ACT_GET_ACCESS_KEY            @5
+    _FW_ACT_SET_LIST                  @6
+    _FW_ACT_NEXT_LIST                 @7
+    _RELOAD__FW_ACT                   @8
+    _INIT__FW_ACT                     @9

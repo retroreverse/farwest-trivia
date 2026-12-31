@@ -1,3 +1,7 @@
 LIBRARY FW_MSG
+
 EXPORTS
-    _FW_MSG_SEND @4
+    _FW_MSG_GET_VERSION               @1
+    _FW_MSG_GET_COPYRIGHT             @2
+    _FW_MSG_SEND_MAILMSG              @3
+    _FW_MSG_SEND_MAIL                 @4

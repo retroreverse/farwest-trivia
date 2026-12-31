@@ -1,39 +1,38 @@
-"""Build FW_FTRIV.DLL from the generated sources, headless.
+"""Build FW_FTRIV.DLL (Farwest Trivia 5.00, Worldgroup 3 DOS), headless, and compare it with the original.
 
-    python3 build/whole-dll/build.py [--no-prepare]
+    python3 build/whole-dll-500-dos/build.py [--errors=N] [-w]
 
-Runs prepare.py, then RUN.BAT under DOSBox Staging (Borland C++ 3.1 BCC, TLINK 5.1),
-prints every compiler error and the linker log, and exits 0 only if TLINK returned 0 with no
-error line and FW_FTRIV.DLL exists.
-"""
-import re, subprocess, sys
+Removes every generated file, stages the vendor files (prepare.py), compiles, links, compares.
+Exits 0 only if everything compiled and linked and the DLL is byte-identical."""
+import subprocess, sys
+from hashlib import sha256
 from pathlib import Path
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import dos
+sys.dont_write_bytecode = True
+import dos, prepare
 
-if '--no-prepare' not in sys.argv:
-    subprocess.run([sys.executable, str(HERE / 'prepare.py')], check=True)
-for stale in list(HERE.glob('*.OBJ')) + list(HERE.glob('*.LOG')) + [HERE / n for n in ('LINK.RC', 'FW_FTRIV.DLL', 'FW_FTRIV.MAP', 'RANDOM.ASM')] + list(HERE.glob('*.LIB')):
-    if stale.name != 'GENERATE.LOG': stale.unlink(missing_ok=True)
-rc = dos.run(HERE, 'RUN.BAT', 1500)
+HERE = Path(__file__).resolve().parent
+for pat in ('*.OBJ', '*.obj', '*.LOG', '*.LIB', '*.MAP', '*.DLL', '*.DEF', '*.CFG', '*.LNK', '*.BAT', '*.ASM', 'LINK.RC', 'FWMSG.*'):
+    for stale in HERE.glob(pat): stale.unlink()
+prepare.main()
+rc = dos.run(HERE, 'RUN.BAT', 900)
+read = lambda n: next((p.read_text('cp437', 'replace') for p in HERE.iterdir() if p.name.upper() == n.upper()), '')
+limit = next((int(a.split('=')[1]) for a in sys.argv if a.startswith('--errors=')), 12)
 bad = 0
-for log in sorted(p.with_suffix('.LOG') for p in HERE.glob('*.C')):
-    text = log.read_text('cp437', 'replace')
-    errs = [l for l in text.splitlines() if l.startswith(('Error', 'Fatal', '**Error', '**Fatal')) and not l.startswith('Error messages')]
-    warns = sum(l.startswith('Warning') for l in text.splitlines())
-    obj = log.with_suffix('.OBJ').exists()
-    if errs or not obj:
-        bad += 1; print(f'{log.stem}: {len(errs)} errors, object {"made" if obj else "MISSING"}')
-        for l in errs[:int(next((a.split('=')[1] for a in sys.argv if a.startswith('--errors=')), 12))]: print('   ', l)
-    else:
-        print(f'{log.stem}: ok ({warns} warnings)')
-link = (HERE / 'LINK.LOG').read_text('cp437', 'replace') if (HERE / 'LINK.LOG').exists() else ''
-code = (HERE / 'LINK.RC').read_text().strip() if (HERE / 'LINK.RC').exists() else '?'
-lines = [l for l in link.splitlines() if l.strip()]
-errors = [l for l in lines if l.startswith(('Error', 'Fatal'))]
-undefined = [l for l in errors if 'Undefined symbol' in l]
-print(f'dosbox exit {rc}; TLINK exit {code}; linker errors {len(errors)}; unresolved symbols {len(undefined)}')
-for l in lines[:40]: print('   ', l)
-ok = rc == 0 and code == '0' and not errors and not bad and (HERE / 'FW_FTRIV.DLL').exists()
-sys.exit(0 if ok else 1)
+for o in prepare.OBJECTS:
+    lines = read(o + '.LOG').splitlines()
+    errs = [l for l in lines if l.startswith(('Error', 'Fatal'))]
+    warn = [l for l in lines if l.startswith('Warning')]
+    made = any(p.name.upper() == o + '.OBJ' for p in HERE.iterdir())
+    bad += bool(errs or not made)
+    print(f'{o}: {len(errs)} errors, {len(warn)} warnings, object {"made" if made else "MISSING"}')
+    for l in errs[:limit] + (warn if '-w' in sys.argv else []): print('   ', l)
+c0 = HERE / 'C0WGDLL.OBJ'
+if not c0.exists() or sha256(c0.read_bytes()).hexdigest() != prepare.C0OBJ_SHA: bad += 1; print('C0WGDLL.OBJ is not the expected object')
+code = read('LINK.RC').strip() or '?'
+print(f'dosbox exit {rc}; TLINK exit {code}')
+for l in [l for l in read('LINK.LOG').splitlines() if l.strip()][:40]: print('   ', l)
+dll = HERE / 'FW_FTRIV.DLL'
+if bad or rc or code != '0' or not dll.exists(): sys.exit(1)
+same = subprocess.run(['cmp', '-s', str(dll), str(prepare.DLL)]).returncode
+print(f'FW_FTRIV.DLL {dll.stat().st_size} bytes, sha256 {sha256(dll.read_bytes()).hexdigest()}, cmp -s exit {same}')
+sys.exit(same)

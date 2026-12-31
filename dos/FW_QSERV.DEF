@@ -1,8 +1,14 @@
 LIBRARY FW_QSERV
+
 EXPORTS
-    _FW_QSERV_COUNT @3
-    _FW_QSERV_READY @5
-    _FW_QSERV_GET @6
-    _FW_QSERV_CATEGORY @7
-    _FW_QSERV_HAS @8
-    _FW_QSERV_NEXT @9
+    _FW_QSERV_GET_NUM_QUESTIONS       @1
+    _FW_QSERV_OLD_GET_QUESTION        @2
+    _FW_QSERV_GET_VERSION             @3
+    _FW_QSERV_GET_COPYRIGHT           @4
+    _FW_QSERV_ACTIVE                  @5
+    _FW_QSERV_GET_QUESTION            @6
+    _FW_QSERV_GET_RANDOM_QUESTION     @7
+    _FW_QSERV_CATEGORY_EXISTS         @8
+    _FW_QSERV_GET_NEXT_CATEGORY       @9
+    _RELOAD__FW_QSERV                 @10
+    _INIT__FW_QSERV                   @11

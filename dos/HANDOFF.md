@@ -1,116 +1,95 @@
-# Farwest Trivia 3.23a whole-DLL reconstruction
+# farwest-trivia-decomp / build/whole-dll-500-dos: HANDOFF (2026-12-22)
 
-The generator-driven reconstruction links byte-identically: **65,206 bytes**, SHA-256
-`6b2addf3099e2f2012d94709d04ca688b4a16491047ac9d279478be59c29e197`.
-No commits or pushes were made. All project changes are inside `build/whole-dll`.
+**Status: COMPLETE. `FW_FTRIV.DLL` 5.00 (Worldgroup 3 DOS) links byte-identical from C++ source.**
 
-## Readability results
+| | |
+|---|---|
+| Built file | `build/whole-dll-500-dos/FW_FTRIV.DLL`, 104,452 bytes |
+| SHA-256, built and original | `e213027da79546c7c5d8d46ce18b7e90c6cd0c48b9cb62615615a7af546dfcd2` |
+| `cmp -s FW_FTRIV.DLL orig/FW_FTRIV.DLL` | exit 0 |
 
-| Check | Before | After |
-|---|---:|---:|
-| Placeholder occurrences in the 32 generated translation units | 2,397 | 0 |
-| Distinct placeholder spellings | 466 | 0 |
-| C `goto` statements | 13 | 8 |
-| Functions with purpose and matching `Original address:` block | 0 | 199 |
-| Struct member offset annotations | 0 | 808 |
+Original: `FW_FTRIV.DLL` in `FWTRIV.ZIP` in `Farwest Trivia - FW FTRIV 5.00 DOS.zip` (path in `prepare.py`, hash checked).
 
-Counts cover source-text identifier spellings, including alias typedefs and comments.
-`baseline.json` retains the original inventory. Its unfiltered total is 2,401 occurrences /
-469 spellings; the four occurrences of the authentic `unknown_name`, `unknown_source` and
-`unknown_topic` names are excluded above. Those names are retained. Intermediate normalized
-shards and their common header are also checked for placeholders. The original estimate of
-about 34 gotos did not describe the actual starting whole-DLL sources, which had 13.
+## Build
 
-The five eliminated jumps are the return tail in `log_append`, the switch exit in `game_resume`,
-the command tail in `game_handle_input`, and the two destruction tails in `module_shutdown`.
-One-trip `do` blocks preserve BCC's shared exit branches without introducing state variables.
+    cd reconstructions/farwest-trivia-decomp/build/whole-dll-500-dos
+    python3 build.py            # about 10 s; exit 0 only if the DLL is identical
 
-Every retained jump has an inline `(sic)` explanation:
+`build.py` deletes every generated file, stages the vendor files (`prepare.py`), then compiles, links and
+compares under headless DOSBox Staging (`dos.py`). Kept by hand: `*.CPP`, `FW.H`, the three scripts, this file.
 
-- `game_vote_next`: branches back into the earlier shared waiting-message calls.
-- `game_find_user_score`, `command_lookup_name`: enter the other arm's shared error display.
-  Factoring the display removed four bytes; one-trip factoring removed two. Both changed the DLL.
-- `log_append`: branches back into the append body after writing a new-file header.
-- `module_start_services`: shares the error logger inside the second mail-API lookup arm.
-- `module_input` (three): crosses state switches to share the final failure arm's flag clear,
-  transfer reset and return sequence.
+## Toolchain
 
-Removing the command-tail jump without an enclosing block shortened the function by two bytes.
-Removing the two immediate destruction jumps shortened shutdown by four bytes. Replacing the
-logger's jump directly with `return result` kept its size but changed register/control-flow bytes.
-The selected structured forms preserve the complete original image instead.
+| Step | Tool |
+|---|---|
+| Compiler | Borland C++ 5.01, 16-bit, as real C++ (exceptions and run-time type records on) |
+| Flags | the Worldgroup 3.00 SDK's `GCRULES.MAK` for DOS, **without `-P-c`**: `-2 -DGCDOS -DGCDOSP -DPACSOFT -d -DTSC_C -mh! -h -Tt -K -c -Ob -Oe -Os -k- -Ol -Op -g0` |
+| Linker | TLINK 7.1.32.2, `/m /n /s /Twd`, the SDK's `NODEF.DEF` |
+| Start-up | `C0WGDLL.OBJ`, the workspace's reconstructed Worldgroup start-up (TASM 4.0; object hash checked) |
+| Libraries | Phar Lap `PHAPI.LIB`; import libraries for `WGSERVER`, `GALGSBL` (SDK `.DEF`) and `FW_QSERV`, `FW_MSG`, `FW_ACT` (`.DEF` written from the export tables of the vendor's own DLLs) |
+| Messages | `WGSMSX.EXE` makes `FWMSG.H` from the vendor's `FW_FTRIV.MSG` |
 
-## Reproduce and verify
+DOSBox must use the **dynamic core and 63 MB**. With the interpreting core and 32 MB, BCC stopped with an
+internal compiler error in `FW_FTGAM.CPP`.
 
-From this directory:
+## What changed from 3.23a to 5.00
 
-```sh
-python3 -m unittest test_polish -v
-python3 audit.py --verify
-```
+The 3.23a build (`build/whole-dll/`) was a guide to behaviour only. The object code is not shared, so
+5.00 is new source, written from the 5.00 binary.
 
-The second command deletes generated C/header/object/assembly/library/configuration/definition/
-map/DLL outputs and normalized shard outputs, then executes these exact checks with checked
-exit statuses:
+| | 3.23a | 5.00 |
+|---|---|---|
+| Host | `MAJORBBS` | `WGSERVER` (Worldgroup 3) |
+| Compiler, linker | Borland C++ 3.1, TLINK 5.1 | Borland C++ 5.01, TLINK 7.1 |
+| File, NE segments | 65,206 bytes, 16 | 104,452 bytes, 19 |
+| Code | 36,100 bytes | 60,660 bytes |
+| Exports | `INIT__FTRIV` @1, `RELOAD` @2, flag calls @3-8 | flag calls @1-6, `RELOAD` @7, `INIT__FW_FTRIV` @8 |
+| Client/server | none of these requests in its strings | an agent, `FW_FTRIV`: `ENTER`, `EXIT`, `GENSET`, `GETMSG`, `SNDTXT`, `SETMSG`, `SYS_PROF` for the talker; `CHKANS`, `CURRENT_Q`, `USER_LIST`, `HGH_SCORE` and others for the game |
+| Output to other users | text | text to terminals and packets to clients (`FW_Out`) |
+| Statistics | no such file | `FW_FTSts`, kept in `FW_FTSTS.STS` |
+| Forum lookup | `_FINDSIG` in `GALME.DLL` | `_GETFID` in `GALME` |
+| Random numbers | own 32-bit generator, inline assembly | `srand`, `rand` |
+| Assembly in game code | 4 routines | **none** |
 
-```sh
-python3 build.py
-python3 compare.py --functions
-python3 relocorder.py
-cmp -s /home/retroreverse/agent/wgmod/wg312-recovery/registration-reconciliation/remaining/FW_FTRIV/FW_FTRIV.DLL FW_FTRIV.DLL
-```
+## Verification
 
-Results: all commands exit 0; 199/199 functions match at their original addresses; all 16 NE
-segments have zero differences; relocation sets and record order match. `audit.py` checks all
-199 comment addresses against the generated function map, every generated record's member
-annotation count, all eight goto explanations, precisely four authentic inline-asm routines,
-zero placeholders, zero `__emit__`, zero raw hexadecimal byte runs and the pinned complete-file
-size/hash/content. `verification.log` records the clean verification run. `python3 audit.py`
-rechecks the existing outputs. Four unit tests check SDK offsets, token preservation, literal-safe renaming and
-control-flow generation after import-type renaming.
+- Full rebuild with the output emptied first: `cmp -s` exit 0, hash as above.
+- Same result from a new directory holding only the hand-kept files.
+- All 19 segments, the name and entry tables, and the order of every relocation record are equal: this
+  follows from the identical file.
+- No `asm`, `__emit__` or pseudo-registers in `*.CPP` or `FW.H`. No runs of hex or octal bytes: data is
+  strings, tables and structures. The single `\x1b` escapes are ANSI colour codes in text.
+- The DLL is TLINK's output. No script writes to it.
+- The DLL was compared, not run on a Worldgroup server.
 
-## Pipeline and boundaries
+## Source units, in link order
 
-- `normalize.py` reads the verified `../../src` shards, applies `records.py`, and regenerates
-  `shards/` and its symbol maps. It applies the symbol manifest to both source and metadata.
-- `records.py` replaces partial records with complete typed views. Its output passes through
-  the offset annotator, including the intermediate common header.
-- `gen/` assembles the normalized functions into original object order and emits typed data.
-- `polish.py`, called by `prepare.py`, applies the verified control-flow forms, per-function
-  comments, field offsets and remaining data/type-view renames. It updates the function map
-  and linker definition consistently. The definition file retains DOS CRLF line endings.
-- `symbols.json` records descriptive function/data names and purposes. Function names are
-  inferred from behavior; data names use typed shard aliases and public diagnostic text.
-  They are descriptive reconstructions, not claims about original source spelling. The read-only
-  companion MSG cross-check found all seven sampled public option names (prompt, category,
-  ranking limit, clearing schedule/weekday and both delays). An additional 88 address/ordinal
-  type-view names were replaced, and the audit rejects their return. Names
-  leave room for type-view suffixes within BCC's 32-character significant-name limit.
-- `build.py` always prepares before compiling unless explicitly given `--no-prepare`.
-  Generated `.C` files are not hand-maintained. No linked image is patched.
+`FW_CFG` options; `FW_FTSTS` statistics; `FW_TEXT` text helpers; `FW_FTHGH` scores file; `FW_XPREF` users'
+messages; `FW_FTGAM` the game; `FW_FTRIV` module, talker, client/server agent, exports; `FW_ALLOC` one
+unused allocator; `FW_ACODE` activation code; `FW_BTV` Btrieve file class; `FW_RND` random numbers; `FW_LOG`
+support log; `FW_OUT` output to users; `FW_GAME` empty base game; `GTCINFO` user record.
 
-The linker still uses 15 original object boundaries, the original virtual-table placement,
-Phar Lap startup and exit records, and the existing toolchain. Data generation remains typed:
-4,972 bytes; 221 strings, 5 scalars, 8 pointers, 4 pointer tables, 2 structures and 3 zero runs;
-zero opaque bytes. No reference DLL, toolchain, upstream source or BYO asset was modified.
+## Which names are the vendor's
 
-## Authentic inline assembly and quirks
+- **From the binary**: class names (`FW_FTGam`, `FW_FTHgh`, `Level3`, `GTCInfo`, ...), export and companion
+  import names, message names, and the source names `fw_ftgam.cpp`, `fw_ftriv.cpp`, `fw_ftsts.cpp`.
+- **Descriptions**: all other function, member and unit names. The byte comparison proves offsets and
+  sizes, not meanings.
 
-| Function | Original address | Unit | Why retained |
-|---|---|---|---|
-| `random_init_clock` | 01:0CF2 | RANDOM.C | DOS clock and 386 registers; original TASM relocation order |
-| `random_next` | 01:0D68 | RANDOM.C | 386 arithmetic; original TASM relocation order |
-| `dos_file_exists` | 01:0E11 | LOGFILE.C | original BCC opcode choice and segment registers |
-| `string_copy_zero_fill` | 01:0E33 | LOGFILE.C | original BCC opcode choice and segment registers |
+## Details a later editor could break
 
-These remain inline `asm` in C, with the original instructions intact and explicit purpose
-comments. RANDOM.C still compiles through BCC `-mh -S` then TASM; LOGFILE.C uses BCC's assembler.
-Borland pseudo-register uses and empty original branches carry `(sic)` comments explaining
-why they remain. No private registration values are included in this documentation or manifest.
+- `#line` in `FW_FTGAM.CPP`, `FW_FTRIV.CPP` and `FW_FTSTS.CPP` gives the vendor's path. Where a message
+  prints `__LINE__`, the line number is part of the code.
+- The prototypes at the top of `FW_FTRIV.CPP` set the export ordinals.
+- `FW_FTHgh` and `FW_TPref` derive privately from `FW_Btv`; it shows in the type records.
+- `FW_ALLOC` must stay a separate object: only the order of relocation records shows it.
+- `char far comment` in `FW_FTSTS.CPP` is unused and is NE segment 8.
+- Vendor oddity kept: `clientTalk()` tests `if (keys.talkKey)`, the address of an array, so it is always
+  true. The key was probably meant to be checked there.
 
-## Pruning
+## Do not publish
 
-Removed `compare.json`, an unused stale comparison snapshot, and `polish-build.log`, the
-transient trial-build log. Retained `fdiff.py` (optional diagnosis), the generator, build and
-comparison scripts, and DOSBox's working directories. `baseline.json` is intentional audit
-evidence, and `verification.log` is the current verification result.
+`orig/`, `FWMSG.MSG`, `WGSMSX.EXE`, `PHAPI.LIB`, `NODEF.DEF`, and the `.DEF`/`.LIB` files come from the vendors.
+`build.py` stages them again.
+
+Not committed. Nothing outside this directory was changed; `src/`, `build/whole-dll/` and the archives were only read.
