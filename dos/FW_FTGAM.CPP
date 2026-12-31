@@ -8,35 +8,36 @@
 #define LINES   20                      /* scores in a list */
 
 /* Answers to the client ----------------------------------------------------------------------- */
-struct Reply { int ok; char text[256]; };
-struct ScoreLine { char userid[UIDSIZ]; long score; };
-struct ScoreList { int count; ScoreLine line[LINES]; };
-struct Setup { int play, edit, error, top, sysop; };
-struct About { char module[32], author[32], version[8], release[8], years[16]; };
-struct Scores { long now, score, best; };
-struct UserLine { int forgotten, ignored, skipped; long score; char userid[UIDSIZ]; };
-struct UserList { int count; UserLine line[1]; };
-struct Checked { int right; Scores scores; int wrong; char text[256]; };
-struct Answer { int ok; char text[80]; };
-struct Config { int ok; char text[3072]; };
-struct Stats { int ok; char text[2048]; };
-struct Categories { int count; char current[24]; char name[250][24]; };
-struct ErrorText { long number; char text[80]; };
+struct Reply { int ok; char text[256]; };  /* status and response text */
+struct ScoreLine { char userid[UIDSIZ]; long score; };  /* account name and points */
+struct ScoreList { int count; ScoreLine line[LINES]; };  /* entry count followed by ranked scores */
+struct Setup { int play, edit, error, top, sysop; };  /* play, edit, report and operator permissions */
+struct About { char module[32], author[32], version[8], release[8], years[16]; };  /* module, author, version, release and copyright years */
+struct Scores { long now, score, best; };  /* session, cumulative and personal best points */
+struct UserLine { int forgotten, ignored, skipped; long score; char userid[UIDSIZ]; };  /* visibility, skip vote, score and account name */
+struct UserList { int count; UserLine line[1]; };  /* player count and first variable-length list entry */
+struct Checked { int right; Scores scores; int wrong; char text[256]; };  /* answer result, updated points and error text */
+struct Answer { int ok; char text[80]; };  /* status and answer text */
+struct Config { int ok; char text[3072]; };  /* status and settings display */
+struct Stats { int ok; char text[2048]; };  /* status and statistics display */
+struct Categories { int count; char current[24]; char name[250][24]; };  /* count, active category and available names */
+struct ErrorText { long number; char text[80]; };  /* question number and error description */
 
-static struct flddef replyFields[] = {
+static struct flddef replyFields[] = {  /* client field layout for reply */
     { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
 };
-static struct flddef questionFields[] = {
+static struct flddef questionFields[] = {  /* client field layout for question */
     { CVTFLD_LONG, 2, 0, NULL }, { CVTFLD_CHAR, 904, 8, NULL }, { CVTFLD_END, 0, 0, NULL }
 };
-static struct flddef lineFields[] = {
+static struct flddef lineFields[] = {  /* client field layout for line */
     { CVTFLD_CHAR, 30, 0, NULL }, { CVTFLD_LONG, 1, 30, NULL }, { CVTFLD_END, 0, 0, NULL }
 };
-static struct flddef listFields[] = {
+static struct flddef listFields[] = {  /* client field layout for list */
     { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_STRUCT, 20, 2, lineFields }, { CVTFLD_END, 0, 0, NULL }
 };
-static struct saunam address;
+static struct saunam address;  /* record address */
 
+/* Return the address used for the client data. */
 static struct saunam *addressOf(char *userid, char *suffix)
 {
     stzcpy(address.sysid, msysid, SIDSIZ);
@@ -47,6 +48,7 @@ static struct saunam *addressOf(char *userid, char *suffix)
     return &address;
 }
 
+/* Set up the trivia round and connect the room services. */
 FW_FTGam::FW_FTGam(GTCInfo **who, FW_Out *output, FW_TPref *preferences)
 {
     if (config.audit) {
@@ -75,6 +77,7 @@ FW_FTGam::FW_FTGam(GTCInfo **who, FW_Out *output, FW_TPref *preferences)
     players = (Player *)alczer(nterms * sizeof(Player));
 }
 
+/* Check the category. */
 void FW_FTGam::checkCategory()
 {
     if (FW_QSERV_CATEGORY_EXISTS(config.category)) {
@@ -88,6 +91,7 @@ void FW_FTGam::checkCategory()
 
 #define SCORELIST ((ScoreList *)rsptmp)
 
+/* Send the high-score standings to the client. */
 void FW_FTGam::sendHigh()
 {
     Score *s;
@@ -113,6 +117,7 @@ void FW_FTGam::sendHigh()
     rsp2read(NULL, SCORELIST->count * sizeof(ScoreLine) + sizeof(int), rsptmp, NULL);
 }
 
+/* Send the personal best standings to the client. */
 void FW_FTGam::sendBest()
 {
     Score *s;
@@ -138,11 +143,12 @@ void FW_FTGam::sendBest()
     rsp2read(NULL, SCORELIST->count * sizeof(ScoreLine) + sizeof(int), rsptmp, NULL);
 }
 
+/* Send the prizes. */
 void FW_FTGam::sendPrizes()
 {
     Score *s;
     int i = 0;
-    ScoreList *list = (ScoreList *)rsptmp;
+    ScoreList *list = (ScoreList *)rsptmp;  /* entries to display */
 
     memset(list, 0, sizeof(ScoreList));
     if (config.prizes[0] != 0L && (s = scores->getFirst(1)) != NULL) {
@@ -159,10 +165,11 @@ void FW_FTGam::sendPrizes()
     rsp2read(NULL, list->count * sizeof(ScoreLine) + sizeof(int), rsptmp, NULL);
 }
 
+/* Send game permissions to the client. */
 void FW_FTGam::sendSetup()
 {
-    Setup *setup;
-    struct flddef fields[] = {
+    Setup *setup;  /* client options */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 5, 0, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -175,9 +182,10 @@ void FW_FTGam::sendSetup()
     rsp2read(NULL, sizeof(Setup), rsptmp, fields);
 }
 
+/* Send product and version information. */
 void FW_FTGam::sendAbout()
 {
-    About *about;
+    About *about;  /* product information reply */
 
     about = (About *)rsptmp;
     stzcpy(about->module, FW_NAME, sizeof(about->module));
@@ -193,11 +201,12 @@ void FW_FTGam::sendAbout()
     rsp2read(NULL, sizeof(About), rsptmp, NULL);
 }
 
+/* Send the score. */
 void FW_FTGam::sendScore()
 {
     Score *s;
-    Scores *reply;
-    struct flddef fields[] = {
+    Scores *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_LONG, 3, 0, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -215,9 +224,10 @@ void FW_FTGam::sendScore()
     rsp2read(NULL, sizeof(Scores), rsptmp, fields);
 }
 
+/* Send the users. */
 void FW_FTGam::sendUsers()
 {
-    UserList *list;
+    UserList *list;  /* entries to display */
     int i, n;
 
     n = 0;
@@ -238,6 +248,7 @@ void FW_FTGam::sendUsers()
     rsp2read(NULL, list->count * sizeof(UserLine) + sizeof(UserList), rsptmp, NULL);
 }
 
+/* Send the question. */
 void FW_FTGam::sendQuestion()
 {
     Question *q;
@@ -251,6 +262,7 @@ void FW_FTGam::sendQuestion()
     rsp2read(NULL, sizeof(Question), rsptmp, questionFields);
 }
 
+/* Broadcast the question. */
 void FW_FTGam::broadcastQuestion()
 {
     int i;
@@ -268,10 +280,11 @@ void FW_FTGam::broadcastQuestion()
     }
 }
 
+/* Broadcast the hint. */
 void FW_FTGam::broadcastHint(char *text)
 {
     int i;
-    char copy[80];
+    char copy[80];  /* copy text */
 
     for (i = 0; i < nterms; i++) {
         if (users[i]->status & ONLINE && usroff(i)->flags & ISGCSU && qroom(i, 3)) {
@@ -281,6 +294,7 @@ void FW_FTGam::broadcastHint(char *text)
     }
 }
 
+/* Check the reply against the accepted answer list. */
 int FW_FTGam::isAnswer(char *text)
 {
     if (!answered && sameas(text, question.answer)) {
@@ -289,6 +303,7 @@ int FW_FTGam::isAnswer(char *text)
     return 0;
 }
 
+/* Record a win for this question. */
 void FW_FTGam::won()
 {
     addPoints();
@@ -305,9 +320,10 @@ void FW_FTGam::won()
     clearSkips();
 }
 
+/* Compare the player reply with the accepted answers. */
 int FW_FTGam::tryAnswer(char *text)
 {
-    int right;
+    int right;  /* answer accepted flag */
 
     right = 0;
     if (!(usrptr->flags & INVISB)) {
@@ -335,12 +351,13 @@ int FW_FTGam::tryAnswer(char *text)
     return right;
 }
 
+/* Check the answer. */
 void FW_FTGam::checkAnswer(unsigned length, char *value)
 {
     Score *s;
-    Checked *reply;
-    char text[80];
-    struct flddef fields[] = {
+    Checked *reply;  /* client response */
+    char text[80];  /* message text */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_LONG, 3, 2, NULL }, { CVTFLD_SHORT, 1, 14, NULL },
         { CVTFLD_CHAR, 256, 16, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
@@ -370,10 +387,11 @@ void FW_FTGam::checkAnswer(unsigned length, char *value)
     rsp2write(TRUE, sizeof(Checked), rsptmp, fields);
 }
 
+/* Test whether the message could answer the question. */
 int FW_FTGam::maybeAnswer(unsigned length, char *value)
 {
-    int used;
-    char text[80];
+    int used;  /* amount consumed */
+    char text[80];  /* message text */
 
     used = 0;
     if (length >= sizeof(text)) {
@@ -387,10 +405,11 @@ int FW_FTGam::maybeAnswer(unsigned length, char *value)
     return used;
 }
 
+/* Record a request to skip this question. */
 void FW_FTGam::requestNext()
 {
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -418,9 +437,10 @@ void FW_FTGam::requestNext()
     rsp2write(TRUE, sizeof(Reply), rsptmp, fields);
 }
 
+/* Handle the operator command for next. */
 void FW_FTGam::sysopNext()
 {
-    Reply *reply;
+    Reply *reply;  /* client response */
 
     reply = (Reply *)rsptmp;
     memset(reply, 0, sizeof(Reply));
@@ -430,9 +450,10 @@ void FW_FTGam::sysopNext()
     rsp2write(TRUE, sizeof(Reply), rsptmp, replyFields);
 }
 
+/* Handle the operator command for clear. */
 void FW_FTGam::sysopClear()
 {
-    Reply *reply;
+    Reply *reply;  /* client response */
 
     reply = (Reply *)rsptmp;
     memset(reply, 0, sizeof(Reply));
@@ -442,6 +463,7 @@ void FW_FTGam::sysopClear()
     rsp2write(TRUE, sizeof(Reply), rsptmp, replyFields);
 }
 
+/* Send the preceding question to the client. */
 void FW_FTGam::sendPrevious()
 {
     Question *q;
@@ -453,10 +475,11 @@ void FW_FTGam::sendPrevious()
     rsp2read(NULL, sizeof(Question), rsptmp, questionFields);
 }
 
+/* Handle the operator command for answers. */
 void FW_FTGam::sysopAnswer()
 {
-    Answer *reply;
-    struct flddef fields[] = {
+    Answer *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 80, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -468,10 +491,11 @@ void FW_FTGam::sysopAnswer()
     rsp2read(NULL, sizeof(Answer), rsptmp, fields);
 }
 
+/* Handle the operator command for config. */
 void FW_FTGam::sysopConfig()
 {
-    Config *reply;
-    struct flddef fields[] = {
+    Config *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 3072, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -485,10 +509,11 @@ void FW_FTGam::sysopConfig()
     rsp2read(NULL, sizeof(Config), rsptmp, fields);
 }
 
+/* Handle the operator command for stats. */
 void FW_FTGam::sysopStats()
 {
-    Stats *reply;
-    struct flddef fields[] = {
+    Stats *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 2048, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -502,9 +527,10 @@ void FW_FTGam::sysopStats()
     rsp2read(NULL, sizeof(Stats), rsptmp, fields);
 }
 
+/* Send the categories. */
 void FW_FTGam::sendCategories()
 {
-    Categories *list;
+    Categories *list;  /* entries to display */
     int i, k;
 
     list = (Categories *)rsptmp;
@@ -528,10 +554,11 @@ void FW_FTGam::sendCategories()
     rsp2read(NULL, list->count * sizeof(list->name[0]) + 26, rsptmp, NULL);
 }
 
+/* Change the category. */
 void FW_FTGam::changeCategory(char *value)
 {
-    Reply *reply;
-    char name[24];
+    Reply *reply;  /* client response */
+    char name[24];  /* display name */
 
     reply = (Reply *)rsptmp;
     memset(reply, 0, sizeof(Reply));
@@ -550,10 +577,11 @@ void FW_FTGam::changeCategory(char *value)
     rsp2write(TRUE, sizeof(Reply), rsptmp, replyFields);
 }
 
+/* Handle the operator command for score. */
 void FW_FTGam::sysopScore(char *value)
 {
-    Reply *reply;
-    char userid[UIDSIZ];
+    Reply *reply;  /* client response */
+    char userid[UIDSIZ];  /* BBS account name */
 
     reply = (Reply *)rsptmp;
     memset(reply, 0, sizeof(Reply));
@@ -572,6 +600,7 @@ void FW_FTGam::sysopScore(char *value)
     rsp2write(TRUE, sizeof(Reply), rsptmp, replyFields);
 }
 
+/* Mail the question report to the configured recipient. */
 void FW_FTGam::mailError(long number, char *text)
 {
     Question q;
@@ -607,10 +636,11 @@ void FW_FTGam::mailError(long number, char *text)
     }
 }
 
+/* Submit a report about the selected question. */
 void FW_FTGam::reportError(unsigned length, char *value)
 {
-    Reply *reply;
-    ErrorText error;
+    Reply *reply;  /* client response */
+    ErrorText error;  /* error indicator */
 
     error.number = ((ErrorText *)value)->number;
     b2ccpy(error.text, ((ErrorText *)value)->text, length - sizeof(long) + 1);
@@ -622,6 +652,7 @@ void FW_FTGam::reportError(unsigned length, char *value)
     rsp2write(TRUE, sizeof(Reply), rsptmp, replyFields);
 }
 
+/* Send the current question number. */
 void FW_FTGam::sendNumber(char *value)
 {
     Question *q;
@@ -633,9 +664,10 @@ void FW_FTGam::sendNumber(char *value)
     rsp2write(TRUE, sizeof(Question), rsptmp, questionFields);
 }
 
+/* Serve a client data request for the game. */
 int FW_FTGam::read(int direction, struct saunam *dpk)
 {
-    int used;
+    int used;  /* amount consumed */
 
     used = 1;
     if (direction == 0) {
@@ -688,9 +720,10 @@ int FW_FTGam::read(int direction, struct saunam *dpk)
     return used;
 }
 
+/* Dispatch incoming client data to the game. */
 int FW_FTGam::write(struct saunam *dpk, unsigned length, char *value)
 {
-    int used;
+    int used;  /* amount consumed */
 
     used = 1;
     if (sameas(dpk->suffix, "CHKANS")) {
@@ -726,6 +759,7 @@ int FW_FTGam::write(struct saunam *dpk, unsigned length, char *value)
     return used;
 }
 
+/* Send the buffered output to everyone in the room. */
 void FW_FTGam::outputAll()
 {
     int i;
@@ -738,6 +772,7 @@ void FW_FTGam::outputAll()
     clrmlt();
 }
 
+/* Clear all votes to skip the question. */
 void FW_FTGam::clearSkips()
 {
     int i;
@@ -747,6 +782,7 @@ void FW_FTGam::clearSkips()
     }
 }
 
+/* Get the question. */
 void FW_FTGam::getQuestion()
 {
     if (FW_QSERV_ACTIVE()) {
@@ -768,6 +804,7 @@ void FW_FTGam::getQuestion()
     }
 }
 
+/* Present the next question to the room. */
 void FW_FTGam::ask()
 {
     int i;
@@ -796,6 +833,7 @@ void FW_FTGam::ask()
     clearSkips();
 }
 
+/* Give the hint. */
 void FW_FTGam::giveHint()
 {
     int k, i;
@@ -852,6 +890,7 @@ void FW_FTGam::giveHint()
     }
 }
 
+/* Advance the game clock and pending round events. */
 void FW_FTGam::tick()
 {
     if (!restart) {
@@ -888,6 +927,7 @@ void FW_FTGam::tick()
 
 #define HALF (config.topPlayers / 2)
 
+/* Display the personal best standings. */
 void FW_FTGam::showBest()
 {
     Score *s;
@@ -920,6 +960,7 @@ void FW_FTGam::showBest()
     prfmlt(FTATPEND);
 }
 
+/* Display the high-score standings. */
 void FW_FTGam::showHigh()
 {
     Score *s;
@@ -958,6 +999,7 @@ void FW_FTGam::showHigh()
     prfmlt(FTTOPEND, HALF * 2);
 }
 
+/* Count participating players. */
 int FW_FTGam::count()
 {
     int n = 0, i;
@@ -970,10 +1012,11 @@ int FW_FTGam::count()
     return n;
 }
 
+/* Scan the available entries. */
 void FW_FTGam::scan()
 {
     int i;
-    char action[50];
+    char action[50];  /* action word */
 
     prfmlt(FTSCNHDR);
     for (i = 0; i < nterms; i++) {
@@ -999,6 +1042,7 @@ void FW_FTGam::scan()
     }
 }
 
+/* Display the available game commands. */
 void FW_FTGam::help()
 {
     prfmlt(FTHELP1);
@@ -1024,10 +1068,11 @@ void FW_FTGam::help()
     }
 }
 
+/* Show the game statistics. */
 void FW_FTGam::showStats()
 {
     int i;
-    char text[10][12];
+    char text[10][12];  /* message text */
 
     for (i = 0; i <= 9; i++) {
         stzcpy(text[i], l2as(stats->count[i]), sizeof(text[i]));
@@ -1039,6 +1084,7 @@ void FW_FTGam::showStats()
            l2as(mdstats[moduleState].creds));
 }
 
+/* Advance the round to a new question. */
 void FW_FTGam::nextQuestion()
 {
     hints = 0;
@@ -1050,6 +1096,7 @@ void FW_FTGam::nextQuestion()
     shocst("FW: Trivia: Sys Next", "Farwest Trivia: %s: Sysop Next command used!", uacoff(usrnum)->userid);
 }
 
+/* Reset all terminal flags. */
 void FW_FTGam::clearAll()
 {
     int i;
@@ -1065,9 +1112,10 @@ void FW_FTGam::clearAll()
     prfmlt(FTHGHCLR);
 }
 
+/* Show the configuration. */
 void FW_FTGam::showConfig()
 {
-    char *text;
+    char *text;  /* message text */
 
     prfmlt(FT2SYSCF, keys.activation, keys.creditRate, keys.scoreKey, keys.entryKey, keys.talkKey, keys.playKey,
            keys.highKey, keys.editKey, keys.errorKey, keys.topKey, keys.sysopKey, keys.exemptKey,
@@ -1092,6 +1140,7 @@ void FW_FTGam::showConfig()
     prfmlt(FTCFG3);
 }
 
+/* Credit points for a correct reply. */
 void FW_FTGam::addPoints()
 {
     if (count() >= config.minimumUsers && haskey(keys.highKey) && !(keys.masterExempt && usaptr->flags & HASMST)
@@ -1101,6 +1150,7 @@ void FW_FTGam::addPoints()
     }
 }
 
+/* Advance to the next trivia question. */
 void FW_FTGam::askNext()
 {
     int i;
@@ -1132,6 +1182,7 @@ void FW_FTGam::askNext()
     out->textAll();
 }
 
+/* Show the score. */
 void FW_FTGam::showScore(char *userid)
 {
     Score *s;
@@ -1155,6 +1206,7 @@ void FW_FTGam::showScore(char *userid)
     }
 }
 
+/* Show the prizes. */
 void FW_FTGam::showPrizes()
 {
     Score *s;
@@ -1171,10 +1223,11 @@ void FW_FTGam::showPrizes()
     prfmlt(FTPAYTLR);
 }
 
+/* Look up the score for a user ID. */
 void FW_FTGam::lookupScore()
 {
     int i;
-    char userid[256];
+    char userid[256];  /* BBS account name */
 
     memset(userid, 0, sizeof(userid));
     i = 2;
@@ -1193,11 +1246,12 @@ void FW_FTGam::lookupScore()
     }
 }
 
+/* Set the category. */
 void FW_FTGam::setCategory()
 {
     int i;
-    char each[24];
-    char name[256];
+    char each[24];  /* amount per player */
+    char name[256];  /* display name */
 
     memset(name, 0, sizeof(name));
     i = 2;
@@ -1224,6 +1278,7 @@ void FW_FTGam::setCategory()
     }
 }
 
+/* Prepare a report for a disputed question. */
 void FW_FTGam::errorReport(long number, long previous)
 {
     Question q;
@@ -1252,6 +1307,7 @@ void FW_FTGam::errorReport(long number, long previous)
     }
 }
 
+/* Display question numbers. */
 void FW_FTGam::showNumbers()
 {
     prfmlt(FTAQNUMS, previousNumber == 0L ? "none" : spr("%lu", previousNumber),
@@ -1260,6 +1316,7 @@ void FW_FTGam::showNumbers()
            question.number == 0L ? "N/A" : question.category);
 }
 
+/* Admit the player to the game. */
 void FW_FTGam::enter()
 {
     if (config.nextAllowed) {
@@ -1274,9 +1331,10 @@ void FW_FTGam::enter()
     }
 }
 
+/* Handle an empty input line. */
 int FW_FTGam::noInput()
 {
-    int used;
+    int used;  /* amount consumed */
     Question q;
 
     used = 1;
@@ -1294,9 +1352,10 @@ int FW_FTGam::noInput()
     return used;
 }
 
+/* Process the current turn of trivia. */
 int FW_FTGam::play()
 {
-    int used;
+    int used;  /* amount consumed */
 
     used = 1;
     rstrin();
@@ -1557,10 +1616,11 @@ int FW_FTGam::play()
     return used;
 }
 
+/* Handle the game reply. */
 int FW_FTGam::reply()
 {
-    int used;
-    Question q, previous;
+    int used;  /* amount consumed */
+    Question q, previous;  /* current and preceding questions */
 
     used = 1;
     switch (usrptr->substt) {
@@ -1630,6 +1690,7 @@ int FW_FTGam::reply()
     return used;
 }
 
+/* Detach the player from the game. */
 void FW_FTGam::leave()
 {
     if (acode->check(keys.activation)) {
@@ -1645,6 +1706,7 @@ void FW_FTGam::leave()
     clrmlt();
 }
 
+/* Initialize the newly connected terminal. */
 int FW_FTGam::logon()
 {
     setmbk(mcv);
@@ -1655,15 +1717,17 @@ int FW_FTGam::logon()
     return 0;
 }
 
+/* Handle a dropped connection. */
 void FW_FTGam::hangup()
 {
     players[usrnum].score = 0L;
 }
 
+/* Award host credits for a prize place. */
 void FW_FTGam::awardCredits()
 {
     Score *s;
-    int i, chan;
+    int i, chan;  /* recipient channel and scan index */
 
     if (config.payPrizes && (s = scores->getFirst(1)) != NULL) {
         chan = usrnum;
@@ -1687,12 +1751,13 @@ void FW_FTGam::awardCredits()
 #define HISTORY    "FW_FTHGH.TXT"
 #define OLDHISTORY "FW_FTHGH.T-T"
 
+/* Write the scores. */
 void FW_FTGam::writeScores()
 {
-    FILE *fp, *old;
+    FILE *fp, *old;  /* open stream */
     Score *s;
     int i;
-    char line[256];
+    char line[256];  /* text buffer */
 
     if (rename(HISTORY, OLDHISTORY) == -1) {
         writeLog(FW_NAME, FW_VERSION, "FW_FTGam::write_high_scores(): Could not rename \"%s\" to \"%s\"!", HISTORY, OLDHISTORY);
@@ -1760,9 +1825,10 @@ void FW_FTGam::writeScores()
     }
 }
 
+/* Release game resources. */
 void FW_FTGam::cleanup()
 {
-    int date;
+    int date;  /* calendar date */
 
     date = today();
     usrnum = -2;
@@ -1816,6 +1882,7 @@ void FW_FTGam::cleanup()
     shocst("FW: " FW_NAME ": High Clear!", "FW: " FW_NAME ": High scores cleared!");
 }
 
+/* Delete the user. */
 void FW_FTGam::deleteUser(char *userid)
 {
     if (scores->erase(userid)) {
@@ -1823,6 +1890,7 @@ void FW_FTGam::deleteUser(char *userid)
     }
 }
 
+/* Release the trivia round state. */
 FW_FTGam::~FW_FTGam()
 {
     if (config.audit) {

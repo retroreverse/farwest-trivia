@@ -82,13 +82,18 @@ class GTCInfo {
 public:
     char *flags;                        /* one byte for each channel */
     long room;                          /* users hear those in the same room */
-    int  status;
+    int  status;  /* connection state */
 
     GTCInfo();
+    /* Set the forgotten flag for this user. */
     void forget(int other)   { flags[other] |= FORGOTTEN; }
+    /* Clear the forgotten flag for this user. */
     void remember(int other) { flags[other] &= ~FORGOTTEN; }
+    /* Set the ignore flag for this user. */
     void ignore(int other)   { flags[other] |= IGNORED; }
+    /* Clear the ignore flag for this user. */
     void notice(int other)   { flags[other] &= ~IGNORED; }
+    /* Reset the stored state for the next use. */
     void clear()             { memset(flags, 0, nterms); status = 0; room = 0L; }
     ~GTCInfo();
 };
@@ -97,9 +102,9 @@ public:
 class FW_Out {
 public:
     struct { int kind; char text[512]; } packet;
-    GTCInfo **users;
-    char appid[AIDSIZ];
-    char suffix[SFXSIZ];
+    GTCInfo **users;  /* terminal records */
+    char appid[AIDSIZ];  /* client application ID */
+    char suffix[SFXSIZ];  /* key suffix */
 
     FW_Out(GTCInfo **who);
     FW_Out(GTCInfo **who, char *application);
@@ -139,8 +144,8 @@ public:
 /* Data files ---------------------------------------------------------------------------------- */
 class FW_Btv {
 public:
-    char name[80];
-    DFAFILE *file;
+    char name[80];  /* display name */
+    DFAFILE *file;  /* open file handle */
 
     FW_Btv(char *filename, int length);
     long absolute();
@@ -181,14 +186,14 @@ public:
 };
 
 struct Score {                          /* FW_FTHGH.DAT */
-    char userid[UIDSIZ];
+    char userid[UIDSIZ];  /* BBS account name */
     unsigned long score;                /* since the last reset */
-    unsigned long best;
+    unsigned long best;  /* personal best score */
 };
 
 class FW_FTHgh : private FW_Btv {
 public:
-    Score rec;
+    Score rec;  /* record buffer */
     struct Position { long at; int key; } *info;    /* one for each channel */
 
     FW_FTHgh(char *filename);
@@ -206,14 +211,14 @@ public:
 #define PREFLEN 240
 
 struct Preference {                     /* FW_FTUSR.DAT */
-    char userid[UIDSIZ];
-    int  actions;
-    char enterMsg[PREFLEN], exitMsg[PREFLEN], hangupMsg[PREFLEN];
+    char userid[UIDSIZ];  /* BBS account name */
+    int  actions;  /* action word setting */
+    char enterMsg[PREFLEN], exitMsg[PREFLEN], hangupMsg[PREFLEN];  /* arrival, departure and hangup messages */
 };
 
 class FW_TPref : private FW_Btv {
 public:
-    Preference rec;
+    Preference rec;  /* record buffer */
 
     FW_TPref(char *filename);
     int  load(char *userid);
@@ -234,12 +239,14 @@ public:
 class FW_FTSts {
 public:
     long count[10];                     /* answered after 0, 1, 2, 3 hints; asked; the same since the start */
-    char filename[80];
+    char filename[80];  /* filename text */
 
     FW_FTSts(char *name);
     int  write();
     void clear();
+    /* Count the question in both reporting periods. */
     void countAsked() { count[4]++; count[9]++; }
+    /* Count a win in the bucket for the number of hints used. */
     void countWon(int hints) { count[hints]++; count[hints + 5]++; }
     ~FW_FTSts();
 };
@@ -254,7 +261,7 @@ public:
 
 class FW_ACode {
 public:
-    char key[9];
+    char key[9];  /* lookup or input key */
 
     FW_ACode();
     int check(char *code);
@@ -286,27 +293,27 @@ public:
 };
 
 struct Question {                       /* a record of the question server */
-    long number, value;
-    char category[24], answer[80], text[800];
+    long number, value;  /* question number and point value */
+    char category[24], answer[80], text[800];  /* category, accepted answer and question text */
 };
 
-struct Player { long score, question, previous; };
+struct Player { long score, question, previous; };  /* player score and current and previous question numbers */
 
 class FW_FTGam : public FW_Game {
 public:
-    GTCInfo **users;
-    FW_Out   *out;
-    FW_TPref *prefs;
-    FW_FTHgh *scores;
-    FW_Rnd   *random;
-    FW_FTSts *stats;
-    Question question;
-    char hint[80];
-    char category[24];
+    GTCInfo **users;  /* terminal records */
+    FW_Out   *out;  /* room output service */
+    FW_TPref *prefs;  /* player preferences */
+    FW_FTHgh *scores;  /* high-score records */
+    FW_Rnd   *random;  /* random number source */
+    FW_FTSts *stats;  /* game statistics */
+    Question question;  /* question in play */
+    char hint[80];  /* current clue */
+    char category[24];  /* question category */
     Player *players;                    /* one for each channel */
-    int  ticks, answered, restart, hints, unavailable;
-    long previousNumber;
-    char previousCategory[24];
+    int  ticks, answered, restart, hints, unavailable;  /* round clock, answer status, restart, clues and availability */
+    long previousNumber;  /* previous question number */
+    char previousCategory[24];  /* previous category text */
 
     FW_FTGam(GTCInfo **who, FW_Out *output, FW_TPref *preferences);
     void checkCategory();
@@ -411,14 +418,14 @@ int   FW_ACT_SET_LIST();                       /* @6 */
 char *FW_ACT_NEXT_LIST();                        /* @7 */
 }
 
-extern FW_ACode *acode;
-extern Level3 keys;
-extern Level4 config;
-extern Score *scoreTable;
-extern HMCVFILE mcv;
-extern struct module trivia;
+extern FW_ACode *acode;  /* registration checker */
+extern Level3 keys;  /* module access settings */
+extern Level4 config;  /* game configuration */
+extern Score *scoreTable;  /* player high scores */
+extern HMCVFILE mcv;  /* module message catalog */
+extern struct module trivia;  /* host callback table */
 #define moduleName trivia.descrp
-extern int  moduleState;
+extern int  moduleState;  /* registered module state */
 extern int (*getForumId)(char *name);
 
 #endif

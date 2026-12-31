@@ -8,7 +8,7 @@
 
 struct ttymsg {                     /* dynapak with text for a client      */
      INT spare;                     /*   always 0                          */
-     CHAR text[TTYSIZ];
+     CHAR text[TTYSIZ];  /* message text */
 };
 
 /* Each member that ends in _cs reaches the players who use the client; the

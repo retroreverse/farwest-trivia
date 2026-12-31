@@ -1,11 +1,12 @@
 /* FW_TEXT.CPP: the version banner and small helpers. */
 #include "fw.h"
 
-static char *banner[] = {
+static char *banner[] = {  /* banner text */
     " ", FW_NAME, " ", "Version " FW_VERSION, " ", "Copyright (c) 1992-1997 by " FW_AUTHOR, "All Rights Reserved", " ", ""
 };
-static char ordinalText[16];
+static char ordinalText[16];  /* ordinal text text */
 
+/* Show the version. */
 void showVersion()
 {
     int i;
@@ -15,11 +16,13 @@ void showVersion()
     }
 }
 
+/* Choose the text for a Boolean setting. */
 char *yesNo(int on)
 {
     return on ? "YES" : "NO";
 }
 
+/* Format a rank with its ordinal suffix. */
 char *ordinal(int n)
 {
     switch (n) {
@@ -39,9 +42,10 @@ char *ordinal(int n)
     return ordinalText;
 }
 
+/* Check for an existing account. */
 int userExists(char *userid)
 {
-    int found;
+    int found;  /* match indicator */
 
     found = 0;
     dfaSetBlk(accbb);
@@ -52,9 +56,10 @@ int userExists(char *userid)
     return found;
 }
 
+/* Close the file. */
 int closeFile(FILE **fp)
 {
-    int result = 0;
+    int result = 0;  /* operation status */
 
     if (*fp != NULL) {
         if ((result = fclose(*fp)) == 0) {
@@ -64,6 +69,7 @@ int closeFile(FILE **fp)
     return result;
 }
 
+/* Strip surrounding white space. */
 char *trim(char *text)
 {
     int i;
@@ -75,6 +81,7 @@ char *trim(char *text)
     return text;
 }
 
+/* Test whether the input is numeric. */
 int isNumber(char *text)
 {
     int i;
@@ -87,9 +94,10 @@ int isNumber(char *text)
     return 1;
 }
 
+/* Find the file. */
 int findFile(char *path)
 {
-    struct ffblk found;
+    struct ffblk found;  /* match indicator */
 
     return fnd1st(&found, path, FA_DIREC);
 }

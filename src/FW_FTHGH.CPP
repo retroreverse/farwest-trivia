@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT high-score table routines. */
 #ifdef GCWINNT
 /* FW_FTHGH.CPP: the scores of all players. */
 #include "gcomm.h"
@@ -11,8 +12,10 @@
 #endif
 
 #ifdef GCWINNT
+/* Open the player high-score table. */
 FW_FTHgh::FW_FTHgh(const CHAR *fname) : FW_Btv(fname,sizeof(struct ftscore))
 #else
+/* Open the player high-score table. */
 FW_FTHgh::FW_FTHgh(char *filename) : FW_Btv(filename, sizeof(Score))
 #endif
 {
@@ -24,8 +27,10 @@ FW_FTHgh::FW_FTHgh(char *filename) : FW_Btv(filename, sizeof(Score))
 }
 
 #ifdef GCWINNT
+/* Credit points and update the personal best. */
 VOID FW_FTHgh::post(const CHAR *userid,ULONG points)
 #else
+/* Credit points and update the personal best. */
 void FW_FTHgh::add(char *userid, long points)
 #endif
 {
@@ -63,8 +68,10 @@ void FW_FTHgh::add(char *userid, long points)
 }
 
 #ifdef GCWINNT
+/* Find the score record by account name. */
 struct ftscore *FW_FTHgh::find(const CHAR *userid)
 #else
+/* Find the score record by account name. */
 Score *FW_FTHgh::find(char *userid)
 #endif
 {
@@ -86,8 +93,10 @@ Score *FW_FTHgh::find(char *userid)
 }
 
 #ifdef GCWINNT
+/* Start the score scan on the selected key. */
 struct ftscore *FW_FTHgh::get_first(INT type)
 #else
+/* Start the score scan on the requested key. */
 Score *FW_FTHgh::getFirst(int key)
 #endif
 {
@@ -113,8 +122,10 @@ Score *FW_FTHgh::getFirst(int key)
 }
 
 #ifdef GCWINNT
+/* Continue the score scan at the saved position. */
 struct ftscore *FW_FTHgh::get_next()
 #else
+/* Continue the score scan from the saved cursor. */
 Score *FW_FTHgh::getNext()
 #endif
 {
@@ -149,8 +160,10 @@ Score *FW_FTHgh::getNext()
 }
 
 #ifdef GCWINNT
+/* Count records in the score file. */
 INT FW_FTHgh::count()
 #else
+/* Count records in the score file. */
 long FW_FTHgh::count()
 #endif
 {
@@ -158,8 +171,8 @@ long FW_FTHgh::count()
      struct ftscore tmp;
      INT n=0;
 #else
-    long total = 0L;
-    Score each;
+    long total = 0L;  /* running total */
+    Score each;  /* amount per player */
 #endif
 
 #ifdef GCWINNT
@@ -190,15 +203,17 @@ long FW_FTHgh::count()
 }
 
 #ifdef GCWINNT
+/* Remove the player score record. */
 INT FW_FTHgh::drop(const CHAR *userid)
 #else
+/* Remove the player score record. */
 int FW_FTHgh::erase(char *userid)
 #endif
 {
 #ifdef GCWINNT
-     INT found=0;
+     INT found=0;  /* match indicator */
 #else
-    int found;
+    int found;  /* match indicator */
 #endif
 
 #ifdef GCWINNT
@@ -220,15 +235,17 @@ int FW_FTHgh::erase(char *userid)
 }
 
 #ifdef GCWINNT
+/* Reset the cumulative scores. */
 INT FW_FTHgh::clear_scores()
 #else
+/* Reset the cumulative scores. */
 long FW_FTHgh::clearScores()
 #endif
 {
 #ifdef GCWINNT
      INT n=0;
 #else
-    long total = 0L;
+    long total = 0L;  /* running total */
 #endif
 
 #ifdef GCWINNT
@@ -255,15 +272,17 @@ long FW_FTHgh::clearScores()
 }
 
 #ifdef GCWINNT
+/* Reset all personal best scores. */
 INT FW_FTHgh::clear_best()
 #else
+/* Reset all personal best scores. */
 long FW_FTHgh::clearBest()
 #endif
 {
 #ifdef GCWINNT
      INT n=0;
 #else
-    long total = 0L;
+    long total = 0L;  /* running total */
 #endif
 
 #ifdef GCWINNT
@@ -289,6 +308,7 @@ long FW_FTHgh::clearBest()
 #endif
 }
 
+/* Release the high-score table state. */
 FW_FTHgh::~FW_FTHgh()
 {
 #ifdef GCWINNT

@@ -1,11 +1,13 @@
 /* FW_FTHGH.CPP: the scores (FW_FTHGH.DAT). */
 #include "fw.h"
 
+/* Open the player high-score table. */
 FW_FTHgh::FW_FTHgh(char *filename) : FW_Btv(filename, sizeof(Score))
 {
     info = (Position *)alczer(nterms * sizeof(Position));
 }
 
+/* Credit points and update the personal best. */
 void FW_FTHgh::add(char *userid, long points)
 {
     if (queryEQ(userid, 0)) {
@@ -24,6 +26,7 @@ void FW_FTHgh::add(char *userid, long points)
     }
 }
 
+/* Find the score record by account name. */
 Score *FW_FTHgh::find(char *userid)
 {
     if (queryEQ(userid, 0)) {
@@ -34,6 +37,7 @@ Score *FW_FTHgh::find(char *userid)
     return NULL;
 }
 
+/* Start the score scan on the requested key. */
 Score *FW_FTHgh::getFirst(int key)
 {
     if (queryHI(key)) {
@@ -46,6 +50,7 @@ Score *FW_FTHgh::getFirst(int key)
     return NULL;
 }
 
+/* Continue the score scan from the saved cursor. */
 Score *FW_FTHgh::getNext()
 {
     if (acqAbs(&rec, info[usrnum].at, info[usrnum].key)) {
@@ -63,10 +68,11 @@ Score *FW_FTHgh::getNext()
     return NULL;
 }
 
+/* Count records in the score file. */
 long FW_FTHgh::count()
 {
-    long total = 0L;
-    Score each;
+    long total = 0L;  /* running total */
+    Score each;  /* amount per player */
 
     if (stepLO(&each)) {
         if (each.score != 0L) {
@@ -81,9 +87,10 @@ long FW_FTHgh::count()
     return total;
 }
 
+/* Remove the player score record. */
 int FW_FTHgh::erase(char *userid)
 {
-    int found;
+    int found;  /* match indicator */
 
     found = 0;
     if (queryEQ(userid, 0)) {
@@ -94,9 +101,10 @@ int FW_FTHgh::erase(char *userid)
     return found;
 }
 
+/* Reset the cumulative scores. */
 long FW_FTHgh::clearScores()
 {
-    long total = 0L;
+    long total = 0L;  /* running total */
 
     if (queryLO(0)) {
         do {
@@ -109,9 +117,10 @@ long FW_FTHgh::clearScores()
     return total;
 }
 
+/* Reset all personal best scores. */
 long FW_FTHgh::clearBest()
 {
-    long total = 0L;
+    long total = 0L;  /* running total */
 
     if (queryLO(0)) {
         do {
@@ -124,6 +133,7 @@ long FW_FTHgh::clearBest()
     return total;
 }
 
+/* Release the high-score table state. */
 FW_FTHgh::~FW_FTHgh()
 {
     free(info);

@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT registration routines. */
 #ifdef GCWINNT
 /* FW_ACODE.CPP: check of the activation code. */
 #include "gcomm.h"
@@ -12,10 +13,11 @@
 #define CODSIZ 13                   /* size of an activation code          */
 #define CODBASE 23                  /* its digits are in base 23           */
 #else
+/* Raise the integer base to the given exponent. */
 static long power(int base, int exponent)
 {
     int i;
-    long result;
+    long result;  /* operation status */
 
     if (exponent == 0) {
         return 1L;
@@ -27,10 +29,11 @@ static long power(int base, int exponent)
     return result;
 }
 
+/* Convert the number from the supplied base. */
 static long fromBase(char *digits, int base)
 {
-    int length, i;
-    long result = 0L, digit;
+    int length, i;  /* byte count */
+    long result = 0L, digit;  /* accumulated number and current digit */
 
     if (base < 2 || base > 36) {
         return 0L;
@@ -46,6 +49,7 @@ static long fromBase(char *digits, int base)
 }
 #endif
 
+/* Initialize the registration checker. */
 FW_ACode::FW_ACode()
 {
 #ifdef GCWINNT
@@ -56,20 +60,22 @@ FW_ACode::FW_ACode()
 }
 
 #ifdef GCWINNT
+/* Check the supplied registration value. */
 GBOOL FW_ACode::check(const CHAR *code)
 #else
+/* Check the supplied registration value. */
 int FW_ACode::check(char *code)
 #endif
 {
 #ifdef GCWINNT
-     CHAR text[CODSIZ];
-     ULONG value,sum,diff,term;
+     CHAR text[CODSIZ];  /* message text */
+     ULONG value,sum,diff,term;  /* working value */
      SHORT i,n,digit;
      INT p,b;
 #else
     int i;
     unsigned long k, r, given, value, sum, rest;
-    char digits[13];
+    char digits[13];  /* digits text */
 #endif
 
 #ifdef GCWINNT
@@ -114,7 +120,7 @@ int FW_ACode::check(char *code)
         rest = sum ^ given;
         given ^= rest;
         if (sum == given) {
-            int n, last;
+            int n, last;  /* count and final position */
 #endif
 
 #ifdef GCWINNT
@@ -160,9 +166,11 @@ int FW_ACode::check(char *code)
 }
 
 #ifdef GCWINNT
+/* Require no additional cleanup on destruction. */
 FW_ACode::~FW_ACode()
 {
 }
 #else
+/* Require no additional cleanup on destruction. */
 FW_ACode::~FW_ACode() { }
 #endif

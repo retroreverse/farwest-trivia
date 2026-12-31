@@ -2,18 +2,20 @@
 #include "fw.h"
 #include "fwmsg.h"
 
-static char *scheduleNames[] = {
+static char *scheduleNames[] = {  /* schedule names text */
     "Never", "Daily", "Weekly", "Monthly", "Bi-Monthly", "Quarterly", "Semi-Annually", "Annually", ""
 };
-static char *weekdayNames[] = {
+static char *weekdayNames[] = {  /* weekday names text */
     "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", ""
 };
 
+/* Provide an empty level3 hook. */
 Level3::Level3() { }
 
+/* Read the stored settings. */
 void Level3::load()
 {
-    char *text;
+    char *text;  /* message text */
 
     text = trim(strupr(stgopt(ACTCODE2)));
     stzcpy(activation, text, sizeof(activation));
@@ -52,13 +54,16 @@ void Level3::load()
     creditRate = numopt(GTC2CRAT, -32767, 32767);
 }
 
+/* Require no additional cleanup on destruction. */
 Level3::~Level3() { }
 
+/* Provide an empty level4 hook. */
 Level4::Level4() { }
 
+/* Read the stored settings. */
 void Level4::load()
 {
-    char *text;
+    char *text;  /* message text */
     int i;
 
     text = stgopt(GTCPRMPT);
@@ -94,14 +99,17 @@ void Level4::load()
     }
 }
 
+/* Return the display name for a schedule entry. */
 char *Level4::scheduleName()
 {
     return scheduleNames[clearSchedule];
 }
 
+/* Return the weekday name. */
 char *Level4::weekdayName()
 {
     return weekdayNames[clearWeekday];
 }
 
+/* Require no additional cleanup on destruction. */
 Level4::~Level4() { }

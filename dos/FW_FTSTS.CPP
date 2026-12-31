@@ -3,12 +3,13 @@
 
 char far comment = ';';                 /* not used */
 
+/* Load the game statistics counters. */
 FW_FTSts::FW_FTSts(char *name)
 {
-    FILE *fp;
-    long start;
-    char *got;
-    char line[128];
+    FILE *fp;  /* open stream */
+    long start;  /* starting position */
+    char *got;  /* received count */
+    char line[128];  /* text buffer */
 
     stzcpy(filename, name, sizeof(filename));
     memset(count, 0, sizeof(count));
@@ -23,9 +24,10 @@ FW_FTSts::FW_FTSts(char *name)
     }
 }
 
+/* Write the game totals to disk. */
 int FW_FTSts::write()
 {
-    FILE *fp;
+    FILE *fp;  /* open stream */
 
     if ((fp = fopen(filename, "wb")) == NULL) {
 #line 53 "\wgdev\fw_ftriv\fw_ftsts.cpp"
@@ -44,6 +46,7 @@ int FW_FTSts::write()
     return 1;
 }
 
+/* Reset the stored state for the next use. */
 void FW_FTSts::clear()
 {
     count[0] = 0L;
@@ -54,6 +57,7 @@ void FW_FTSts::clear()
     write();
 }
 
+/* Release the statistics state. */
 FW_FTSts::~FW_FTSts()
 {
     write();

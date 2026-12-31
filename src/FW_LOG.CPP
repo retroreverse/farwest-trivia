@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT support log routines. */
 #ifdef GCWINNT
 /* FW_LOG.CPP: the log file for technical support. */
 #include "gcomm.h"
@@ -11,19 +12,21 @@
 #ifdef GCWINNT
 #define NAMSIZ 80                   /* size of the names below             */
 #else
-static char logName[80] = "FW_LOG.LOG";
-static char logTitle[80] = "Farwest BBS";
-static int  logOpen = 0;
-static char logText[512];
+static char logName[80] = "FW_LOG.LOG";  /* support log filename */
+static char logTitle[80] = "Farwest BBS";  /* support log heading */
+static int  logOpen = 0;  /* log open flag */
+static char logText[512];  /* log text text */
 #endif
 
 #ifdef GCWINNT
-static CHAR logname[NAMSIZ]="FW_LOG.LOG";
-static CHAR support[NAMSIZ]="Farwest BBS";
-static INT opened=0;
+static CHAR logname[NAMSIZ]="FW_LOG.LOG";  /* logname text */
+static CHAR support[NAMSIZ]="Farwest BBS";  /* support text */
+static INT opened=0;  /* file open flag */
 
+/* Check for the named file. */
 static INT file_exists(const CHAR *fname)
 #else
+/* Check for the named file. */
 int fileExists(char *path)
 #endif
 {
@@ -38,8 +41,10 @@ int fileExists(char *path)
 }
 
 #ifdef GCWINNT
+/* Copy the name within the destination limit. */
 static VOID copy_name(CHAR *dst,const CHAR *src,INT size)
 #else
+/* Copy the text within the destination limit. */
 void copyText(char *dest, char *source, int size)
 #endif
 {
@@ -51,8 +56,10 @@ void copyText(char *dest, char *source, int size)
 }
 
 #ifdef GCWINNT
+/* Open the log. */
 VOID open_log(const CHAR *fname,const CHAR *vendor)
 #else
+/* Open the log. */
 void openLog(char *name, char *title)
 #endif
 {
@@ -72,20 +79,22 @@ void openLog(char *name, char *title)
 }
 
 #ifdef GCWINNT
+/* Append a formatted support log entry. */
 INT write_log(const CHAR *product,const CHAR *version,const CHAR *fmt,...)
 #else
+/* Append a formatted support log entry. */
 int writeLog(char *source, char *topic, char *format, ...)
 #endif
 {
 #ifdef GCWINNT
-     static CHAR buffer[512];
+     static CHAR buffer[512];  /* working storage */
      va_list ap;
-     FILE *fp;
+     FILE *fp;  /* open stream */
      INT rc;
 #else
-    FILE *fp;
-    va_list args;
-    int result;
+    FILE *fp;  /* open stream */
+    va_list args;  /* variable argument list */
+    int result;  /* operation status */
 #endif
 
 #ifdef GCWINNT
@@ -164,8 +173,10 @@ int writeLog(char *source, char *topic, char *format, ...)
 }
 
 #ifdef GCWINNT
+/* Close the log. */
 VOID close_log()
 #else
+/* Close the log. */
 void closeLog()
 #endif
 {

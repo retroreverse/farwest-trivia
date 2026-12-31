@@ -1,21 +1,24 @@
 /* FW_LOG.CPP: the technical-support log of the Farwest modules. */
 #include "fw.h"
 
-static char logName[80] = "FW_LOG.LOG";
-static char logTitle[80] = "Farwest BBS";
-static int  logOpen = 0;
-static char logText[512];
+static char logName[80] = "FW_LOG.LOG";  /* support log filename */
+static char logTitle[80] = "Farwest BBS";  /* support log heading */
+static int  logOpen = 0;  /* log open flag */
+static char logText[512];  /* log text text */
 
+/* Check for the named file. */
 int fileExists(char *path)
 {
     return access(path, 4) == 0 ? 1 : 0;
 }
 
+/* Copy the text within the destination limit. */
 void copyText(char *dest, char *source, int size)
 {
     stzcpy(dest, source, size);
 }
 
+/* Open the log. */
 void openLog(char *name, char *title)
 {
     if (!logOpen) {
@@ -25,11 +28,12 @@ void openLog(char *name, char *title)
     logOpen = 1;
 }
 
+/* Append a formatted support log entry. */
 int writeLog(char *source, char *topic, char *format, ...)
 {
-    FILE *fp;
-    va_list args;
-    int result;
+    FILE *fp;  /* open stream */
+    va_list args;  /* variable argument list */
+    int result;  /* operation status */
 
     if (fileExists(logName)) {
         if ((fp = fopen(logName, "at")) != NULL) {
@@ -68,6 +72,7 @@ int writeLog(char *source, char *topic, char *format, ...)
     return result;
 }
 
+/* Close the log. */
 void closeLog()
 {
     if (logOpen) {

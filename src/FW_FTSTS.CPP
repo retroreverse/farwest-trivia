@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT statistics routines. */
 #ifdef GCWINNT
 /* FW_FTSTS.CPP: running totals of the game. */
 #include "gcomm.h"
@@ -20,20 +21,22 @@ char far comment = ';';                 /* not used */
 #ifdef GCWINNT
 const CHAR FW_FTSts::comment=';';      /* first character of a comment line */
 
+/* Load the game statistics counters. */
 FW_FTSts::FW_FTSts(const CHAR *fname)
 #else
+/* Load the game statistics counters. */
 FW_FTSts::FW_FTSts(char *name)
 #endif
 {
 #ifdef GCWINNT
-     FILE *fp;
-     LONG pos;
-     CHAR line[128];
+     FILE *fp;  /* open stream */
+     LONG pos;  /* position in the file */
+     CHAR line[128];  /* text buffer */
 #else
-    FILE *fp;
-    long start;
-    char *got;
-    char line[128];
+    FILE *fp;  /* open stream */
+    long start;  /* starting position */
+    char *got;  /* received count */
+    char line[128];  /* text buffer */
 #endif
 
 #ifdef GCWINNT
@@ -63,15 +66,17 @@ FW_FTSts::FW_FTSts(char *name)
 }
 
 #ifdef GCWINNT
+/* Write the game statistics. */
 INT FW_FTSts::write_stats()
 #else
+/* Write the game totals to disk. */
 int FW_FTSts::write()
 #endif
 {
 #ifdef GCWINNT
-     FILE *fp;
+     FILE *fp;  /* open stream */
 #else
-    FILE *fp;
+    FILE *fp;  /* open stream */
 #endif
 
 #ifdef GCWINNT
@@ -110,8 +115,10 @@ int FW_FTSts::write()
 }
 
 #ifdef GCWINNT
+/* Restore the initial game state. */
 VOID FW_FTSts::reset()
 #else
+/* Reset the stored state for the next use. */
 void FW_FTSts::clear()
 #endif
 {
@@ -132,6 +139,7 @@ void FW_FTSts::clear()
 #endif
 }
 
+/* Release the statistics state. */
 FW_FTSts::~FW_FTSts()
 {
 #ifdef GCWINNT

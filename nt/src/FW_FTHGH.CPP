@@ -5,11 +5,13 @@
 #include "FW_LOG.H"
 #include "FW_FTHGH.H"
 
+/* Open the player high-score table. */
 FW_FTHgh::FW_FTHgh(const CHAR *fname) : FW_Btv(fname,sizeof(struct ftscore))
 {
      info=(struct ftcursor *)alczer(nterms*sizeof(struct ftcursor));
 }
 
+/* Credit points and update the personal best. */
 VOID FW_FTHgh::post(const CHAR *userid,ULONG points)
 {
      if (query(userid,0)) {
@@ -28,6 +30,7 @@ VOID FW_FTHgh::post(const CHAR *userid,ULONG points)
      }
 }
 
+/* Find the score record by account name. */
 struct ftscore *FW_FTHgh::find(const CHAR *userid)
 {
      if (query(userid,0)) {
@@ -38,6 +41,7 @@ struct ftscore *FW_FTHgh::find(const CHAR *userid)
      return(NULL);
 }
 
+/* Start the score scan on the selected key. */
 struct ftscore *FW_FTHgh::get_first(INT type)
 {
      if (query_last(type)) {
@@ -50,6 +54,7 @@ struct ftscore *FW_FTHgh::get_first(INT type)
      return(NULL);
 }
 
+/* Continue the score scan at the saved position. */
 struct ftscore *FW_FTHgh::get_next()
 {
      if (acquire_at(&rec,info[usrnum].position,info[usrnum].type)) {
@@ -66,6 +71,7 @@ struct ftscore *FW_FTHgh::get_next()
      return(NULL);
 }
 
+/* Count records in the score file. */
 INT FW_FTHgh::count()
 {
      struct ftscore tmp;
@@ -84,9 +90,10 @@ INT FW_FTHgh::count()
      return(n);
 }
 
+/* Remove the player score record. */
 INT FW_FTHgh::drop(const CHAR *userid)
 {
-     INT found=0;
+     INT found=0;  /* match indicator */
 
      if (query(userid,0)) {
           current(NULL,0);
@@ -96,6 +103,7 @@ INT FW_FTHgh::drop(const CHAR *userid)
      return(found);
 }
 
+/* Reset the cumulative scores. */
 INT FW_FTHgh::clear_scores()
 {
      INT n=0;
@@ -111,6 +119,7 @@ INT FW_FTHgh::clear_scores()
      return(n);
 }
 
+/* Reset all personal best scores. */
 INT FW_FTHgh::clear_best()
 {
      INT n=0;
@@ -126,6 +135,7 @@ INT FW_FTHgh::clear_best()
      return(n);
 }
 
+/* Release the high-score table state. */
 FW_FTHgh::~FW_FTHgh()
 {
      galfree(info);

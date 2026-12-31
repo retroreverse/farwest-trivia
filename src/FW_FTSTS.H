@@ -15,7 +15,9 @@ public:
      static const CHAR comment;     /*   first character of a comment line */
 
      FW_FTSts(const CHAR *fname);
+     /* Count the question in both reporting periods. */
      VOID add_question() { asked++; totask++; }
+     /* Count a win in the bucket for the number of hints used. */
      VOID add_win(INT hints) { won[hints]++; totwon[hints]++; }
      INT write_stats();
      VOID reset();

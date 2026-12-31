@@ -19,9 +19,13 @@ public:
 
      GTCInfo();
      ~GTCInfo();
+     /* Set the forgotten flag for this user. */
      VOID forget(INT usr)   { bits[usr]|=GTCFORGOT; }
+     /* Clear the forgotten flag for this user. */
      VOID remember(INT usr) { bits[usr]&=~GTCFORGOT; }
+     /* Set the ignore flag for this user. */
      VOID ignore(INT usr)   { bits[usr]|=GTCIGNORE; }
+     /* Clear the ignore flag for this user. */
      VOID notice(INT usr)   { bits[usr]&=~GTCIGNORE; }
 };
 

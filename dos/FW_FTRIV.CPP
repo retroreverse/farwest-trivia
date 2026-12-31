@@ -16,12 +16,12 @@
 #define NONAME  -4
 
 /* Answers to the client ----------------------------------------------------------------------- */
-struct Entry { int ok; int message; char text[PREFLEN]; };
-struct General { int actions, nextAllowed, payPrizes; };
-struct Sent { int right; long now, score, best; int message; char text[256]; };
-struct Messages { char enter[PREFLEN], exit[PREFLEN], hangup[PREFLEN]; };
-struct Reply { int ok; char text[256]; };
-struct Profile { int ok; char text[512]; };
+struct Entry { int ok; int message; char text[PREFLEN]; };  /* entry permission and optional notice */
+struct General { int actions, nextAllowed, payPrizes; };  /* action words, skip permission and prize setting */
+struct Sent { int right; long now, score, best; int message; char text[256]; };  /* answer result, point totals and response text */
+struct Messages { char enter[PREFLEN], exit[PREFLEN], hangup[PREFLEN]; };  /* arrival, departure and disconnect announcements */
+struct Reply { int ok; char text[256]; };  /* status and response text */
+struct Profile { int ok; char text[512]; };  /* status and profile text */
 
 /* Called by the server and by other modules, in the order of their ordinals */
 extern "C" {
@@ -58,33 +58,35 @@ void leave();
 void reenter();
 
 int (*getForumId)(char *name);
-HMODULE galme;
-int moduleState;
-struct module trivia = {
+HMODULE galme;  /* host session information */
+int moduleState;  /* registered module state */
+struct module trivia = {  /* host callback table */
     "", logonUser, mainInput, statusInput, injected, logoffUser, hangupUser, cleanup,
     deleteAccount, finish
 };
-GTCInfo **users;
-FW_Out   *out;
-FW_FTGam *game;
-FW_TPref *prefs;
-FW_ACode *acode;
-HMCVFILE mcv;
-Level3 keys;
-Level4 config;
-Score *scoreTable;
-static struct agent agent = { "FW_FTRIV", agentRead, agentWrite, agentDone, agentAbort };
+GTCInfo **users;  /* terminal records */
+FW_Out   *out;  /* room output service */
+FW_FTGam *game;  /* active game object */
+FW_TPref *prefs;  /* player preferences */
+FW_ACode *acode;  /* registration checker */
+HMCVFILE mcv;  /* module message catalog */
+Level3 keys;  /* module access settings */
+Level4 config;  /* game configuration */
+Score *scoreTable;  /* player high scores */
+static struct agent agent = { "FW_FTRIV", agentRead, agentWrite, agentDone, agentAbort };  /* client data callbacks */
 
+/* Run hangup processing for the disconnected user. */
 static void disconnected()
 {
     hangupUser();
 }
 
 /* The user named by the words from *where on; the name may have more words than one. */
+/* Find the user. */
 int findUser(int *where)
 {
-    int found, matches, result, i;
-    char name[256];
+    int found, matches, result, i;  /* player lookup and match count */
+    char name[256];  /* display name */
 
     result = 0;
     if (*where == margc) {
@@ -130,9 +132,10 @@ int findUser(int *where)
     return SEVERAL;
 }
 
+/* Mark the selected participant as forgotten. */
 int forgetUser()
 {
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 
     other = findUser(&where);
     done = 0;
@@ -160,9 +163,10 @@ int forgetUser()
     return done;
 }
 
+/* Remove the forgotten flag for the selected participant. */
 int rememberUser()
 {
-    int done = 0, where = 1, other;
+    int done = 0, where = 1, other;  /* completion flag */
 
     other = findUser(&where);
     if (other != NONAME) {
@@ -183,9 +187,10 @@ int rememberUser()
     return done;
 }
 
+/* Suppress messages from the selected participant. */
 int ignoreUser()
 {
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 
     other = findUser(&where);
     done = 0;
@@ -215,9 +220,10 @@ int ignoreUser()
     return done;
 }
 
+/* Resume messages from the selected participant. */
 int noticeUser()
 {
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 
     other = findUser(&where);
     done = 0;
@@ -240,10 +246,11 @@ int noticeUser()
 }
 
 /* Client/server requests ---------------------------------------------------------------------- */
+/* Send the entry response to the client. */
 static void sendEntry()
 {
-    Entry *reply;
-    struct flddef fields[] = {
+    Entry *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 2, 0, NULL }, { CVTFLD_CHAR, PREFLEN, 4, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -292,10 +299,11 @@ static void sendEntry()
     rsp2read(NULL, sizeof(Entry), rsptmp, fields);
 }
 
+/* Send the exit response to the client. */
 static void sendExit()
 {
-    Entry *reply;
-    struct flddef fields[] = {
+    Entry *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 2, 0, NULL }, { CVTFLD_CHAR, PREFLEN, 4, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -327,10 +335,11 @@ static void sendExit()
     rsp2read(NULL, sizeof(Entry), rsptmp, fields);
 }
 
+/* Send the general room settings. */
 static void sendGeneral()
 {
-    General *reply;
-    struct flddef fields[] = {
+    General *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 3, 0, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -344,12 +353,13 @@ static void sendGeneral()
     rsp2read(NULL, sizeof(General), rsptmp, fields);
 }
 
+/* Process the client talk request. */
 static void clientTalk(char *value)
 {
-    int where;
-    char *action;
-    Sent reply;
-    struct flddef fields[] = {
+    int where;  /* input word position */
+    char *action;  /* action word */
+    Sent reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_LONG, 3, 2, NULL }, { CVTFLD_SHORT, 1, 14, NULL },
         { CVTFLD_CHAR, 256, 16, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
@@ -387,9 +397,10 @@ static void clientTalk(char *value)
     rsp2write(1, sizeof(reply), &reply, fields);
 }
 
+/* Send the messages. */
 static void sendMessages()
 {
-    Messages *reply;
+    Messages *reply;  /* client response */
 
     reply = (Messages *)rsptmp;
     memset(reply, 0, sizeof(Messages));
@@ -402,6 +413,7 @@ static void sendMessages()
     rsp2read(NULL, sizeof(Messages), rsptmp, NULL);
 }
 
+/* Handle the client read callback. */
 void agentRead(int direction, struct saunam *dpk)
 {
     setmbk(mcv);
@@ -436,10 +448,11 @@ void agentRead(int direction, struct saunam *dpk)
     rstmbk();
 }
 
+/* Process the client forget request. */
 static void clientForget(USHORT length, char *value)
 {
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -458,10 +471,11 @@ static void clientForget(USHORT length, char *value)
     rsp2write(1, sizeof(Reply), rsptmp, fields);
 }
 
+/* Process the client remember request. */
 static void clientRemember(USHORT length, char *value)
 {
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -480,10 +494,11 @@ static void clientRemember(USHORT length, char *value)
     rsp2write(1, sizeof(Reply), rsptmp, fields);
 }
 
+/* Process the client ignore request. */
 static void clientIgnore(USHORT length, char *value)
 {
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -502,10 +517,11 @@ static void clientIgnore(USHORT length, char *value)
     rsp2write(1, sizeof(Reply), rsptmp, fields);
 }
 
+/* Process the client notice request. */
 static void clientNotice(USHORT length, char *value)
 {
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -524,9 +540,10 @@ static void clientNotice(USHORT length, char *value)
     rsp2write(1, sizeof(Reply), rsptmp, fields);
 }
 
+/* Set the messages. */
 static void setMessages(char *value)
 {
-    Messages *messages;
+    Messages *messages;  /* player announcement settings */
 
     messages = (Messages *)value;
     b2ccvt(messages->enter, PREFLEN);
@@ -541,11 +558,12 @@ static void setMessages(char *value)
     rsp2write(1, 0, NULL, NULL);
 }
 
+/* Process the client profile request. */
 static void clientProfile(char *value)
 {
-    Profile *reply;
-    char userid[UIDSIZ];
-    struct flddef fields[] = {
+    Profile *reply;  /* client response */
+    char userid[UIDSIZ];  /* BBS account name */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 512, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -571,6 +589,7 @@ static void clientProfile(char *value)
     rsp2write(1, sizeof(Profile), rsptmp, fields);
 }
 
+/* Handle the client write callback. */
 void agentWrite(struct saunam *dpk, USHORT length, void *value)
 {
     setmbk(mcv);
@@ -619,15 +638,18 @@ void agentWrite(struct saunam *dpk, USHORT length, void *value)
     rstmbk();
 }
 
+/* Handle the client done callback. */
 void agentDone()
 {
 }
 
+/* Handle the client abort callback. */
 void agentAbort()
 {
 }
 
 /* Calls for other modules --------------------------------------------------------------------- */
+/* Reload the trivia configuration. */
 void EXPORT RELOAD__FW_FTRIV()
 {
     setmbk(mcv);
@@ -638,42 +660,50 @@ void EXPORT RELOAD__FW_FTRIV()
     rstmbk();
 }
 
+/* Handle the FORGET teleconference callback. */
 void EXPORT FW_FTRIV_FORGET(int chan, int other)
 {
     users[chan]->forget(other);
 }
 
+/* Handle the REMEMBER teleconference callback. */
 void EXPORT FW_FTRIV_REMEMBER(int chan, int other)
 {
     users[chan]->remember(other);
 }
 
+/* Handle the FORGOTTEN teleconference callback. */
 int EXPORT FW_FTRIV_FORGOTTEN(int chan, int other)
 {
     return users[chan]->flags[other] & FORGOTTEN;
 }
 
+/* Handle the IGNORE teleconference callback. */
 void EXPORT FW_FTRIV_IGNORE(int chan, int other)
 {
     users[chan]->ignore(other);
 }
 
+/* Handle the NOTICE teleconference callback. */
 void EXPORT FW_FTRIV_NOTICE(int chan, int other)
 {
     users[chan]->notice(other);
 }
 
+/* Handle the IGNORED teleconference callback. */
 int EXPORT FW_FTRIV_IGNORED(int chan, int other)
 {
     return users[chan]->flags[other] & IGNORED;
 }
 
 /* Start --------------------------------------------------------------------------------------- */
+/* Advance the round timer and check for scheduled hints. */
 void gameTick()
 {
     game->tick();
 }
 
+/* Finish setup after the host loads the other modules. */
 static void delayedInit()
 {
     USHORT rc;
@@ -695,6 +725,7 @@ static void delayedInit()
     rtkick(1, gameTick);
 }
 
+/* Register the trivia module and prepare the game services. */
 void EXPORT INIT__FW_FTRIV()
 {
     int i;
@@ -724,9 +755,10 @@ void EXPORT INIT__FW_FTRIV()
 }
 
 /* The talker ---------------------------------------------------------------------------------- */
+/* Count the connected players in the room. */
 int countUsers()
 {
-    int count = 0, i;
+    int count = 0, i;  /* number of entries */
 
     for (i = 0; i < nterms; i++) {
         if ((users[i]->status & ONLINE) && !(usroff(i)->flags & INVISB)) {
@@ -737,9 +769,10 @@ int countUsers()
 }
 
 /* An invisible user is not among the users counted. */
+/* List hidden players in the room. */
 void whosHereInvisible()
 {
-    int total, i, shown;
+    int total, i, shown;  /* player count and entries displayed */
 
     total = countUsers() + 1;
     if (total == 1) {
@@ -772,9 +805,10 @@ void whosHereInvisible()
     }
 }
 
+/* List visible players in the room. */
 void whosHereVisible()
 {
-    int total, i, shown;
+    int total, i, shown;  /* player count and entries displayed */
 
     total = countUsers();
     if (total == 1) {
@@ -807,6 +841,7 @@ void whosHereVisible()
     }
 }
 
+/* List the players in the room. */
 void whosHere()
 {
     if (usrptr->flags & INVISB) {
@@ -817,6 +852,7 @@ void whosHere()
     }
 }
 
+/* Restore the player after returning to the game. */
 void reenter()
 {
     usrptr->substt = FTENTRY;
@@ -826,11 +862,12 @@ void reenter()
 }
 
 /* The next lines of the action word list, three words in a line. */
+/* List the actions. */
 int listActions()
 {
-    char *word;
+    char *word;  /* current input word */
     int n = 0, done = 0;
-    char words[3][24];
+    char words[3][24];  /* words text */
 
     if (btuoba(usrnum) >= outbsz - 2 * sizeof(words)) {
         setmbk(mcv);
@@ -859,10 +896,11 @@ listed:
     return 0;
 }
 
+/* Display the selected player profile. */
 void viewProfile()
 {
     int i;
-    char userid[256];
+    char userid[256];  /* BBS account name */
 
     memset(userid, 0, sizeof(userid));
     for (i = 2; i < margc; i++) {
@@ -885,10 +923,11 @@ void viewProfile()
 }
 
 /* "/user text": only that user sees it. */
+/* Send a private message to a player. */
 void whisper(int where)
 {
-    int other;
-    char text[256];
+    int other;  /* other participant */
+    char text[256];  /* message text */
 
     if (usrptr->flags & INVISB) {
         prfmlt(GTCINWSP);
@@ -923,10 +962,11 @@ void whisper(int where)
 }
 
 /* ">user text": to that user, but everyone sees it. */
+/* Address output to a single recipient. */
 void direct()
 {
-    int other, where = 0;
-    char text[256];
+    int other, where = 0;  /* recipient and input cursor */
+    char text[256];  /* message text */
 
     if (usrptr->flags & INVISB) {
         prfmlt(GTCINDRT);
@@ -965,11 +1005,12 @@ void direct()
 }
 
 /* An action word, alone, with a user, or with "all", and maybe text of the user's own. */
+/* Expand and deliver an action word. */
 void doAction(char *action, int where)
 {
-    int start, other;
-    char *text;
-    char words[256];
+    int start, other;  /* first word and recipient */
+    char *text;  /* message text */
+    char words[256];  /* words text */
 
     if (usrptr->flags & INVISB) {
         prfmlt(GTCINACT);
@@ -1119,6 +1160,7 @@ void doAction(char *action, int where)
     }
 }
 
+/* Begin a paged list. */
 void startList()
 {
     if (!FW_ACT_SET_LIST()) {
@@ -1135,15 +1177,17 @@ void startList()
     }
 }
 
+/* Initialize the terminal at signon. */
 GBOOL logonUser()
 {
     return game->logon();
 }
 
 /* What the user typed goes to the others; 1 if the user was thrown off for the language in it. */
+/* Route the player message to the room. */
 int talk()
 {
-    int off = 0;
+    int off = 0;  /* buffer offset */
 
     if (haskey(keys.talkKey)) {
         if (config.profanityCheck) {
@@ -1189,6 +1233,7 @@ int talk()
     return off;
 }
 
+/* Detach the player from the game. */
 void leave()
 {
     users[usrnum]->status &= ~ONLINE;
@@ -1202,10 +1247,11 @@ void leave()
     game->leave();
 }
 
+/* Dispatch a line of terminal input. */
 GBOOL mainInput()
 {
-    char *action;
-    int where;
+    char *action;  /* action word */
+    int where;  /* input word position */
 
     setmbk(mcv);
     if (usrptr->flags & ABOIP) {
@@ -1577,11 +1623,13 @@ GBOOL mainInput()
     return 1;
 }
 
+/* Handle an injected event. */
 GBOOL injected()
 {
     return game->injected();
 }
 
+/* Dispatch the host status event. */
 void statusInput()
 {
     setmbk(mcv);
@@ -1604,6 +1652,7 @@ void statusInput()
     rstmbk();
 }
 
+/* Clean up after a dropped connection. */
 void hangupUser()
 {
     int i;
@@ -1626,23 +1675,27 @@ void hangupUser()
     rstmbk();
 }
 
+/* Clean up the session at signoff. */
 GBOOL logoffUser()
 {
     users[usrnum]->clear();
     return game->logoff();
 }
 
+/* Release game resources. */
 void cleanup()
 {
     game->cleanup();
 }
 
+/* Delete the account. */
 void deleteAccount(char *userid)
 {
     prefs->erase(userid);
     game->deleteUser(userid);
 }
 
+/* Complete the pending operation. */
 void finish()
 {
     int i;

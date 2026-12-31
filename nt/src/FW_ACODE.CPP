@@ -6,15 +6,17 @@
 #define CODSIZ 13                   /* size of an activation code          */
 #define CODBASE 23                  /* its digits are in base 23           */
 
+/* Initialize the registration checker. */
 FW_ACode::FW_ACode()
 {
      strcpy(product,"FWDPI3NT");
 }
 
+/* Check the supplied registration value. */
 GBOOL FW_ACode::check(const CHAR *code)
 {
-     CHAR text[CODSIZ];
-     ULONG value,sum,diff,term;
+     CHAR text[CODSIZ];  /* message text */
+     ULONG value,sum,diff,term;  /* working value */
      SHORT i,n,digit;
      INT p,b;
 
@@ -61,6 +63,7 @@ GBOOL FW_ACode::check(const CHAR *code)
      return(FALSE);
 }
 
+/* Require no additional cleanup on destruction. */
 FW_ACode::~FW_ACode()
 {
 }

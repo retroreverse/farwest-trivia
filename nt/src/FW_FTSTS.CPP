@@ -10,11 +10,12 @@
 
 const CHAR FW_FTSts::comment=';';      /* first character of a comment line */
 
+/* Load the game statistics counters. */
 FW_FTSts::FW_FTSts(const CHAR *fname)
 {
-     FILE *fp;
-     LONG pos;
-     CHAR line[128];
+     FILE *fp;  /* open stream */
+     LONG pos;  /* position in the file */
+     CHAR line[128];  /* text buffer */
 
      stzcpy(path,fname,sizeof(path));
      memset(this,0,10*sizeof(LONG));
@@ -28,9 +29,10 @@ FW_FTSts::FW_FTSts(const CHAR *fname)
      }
 }
 
+/* Write the game statistics. */
 INT FW_FTSts::write_stats()
 {
-     FILE *fp;
+     FILE *fp;  /* open stream */
 
      if ((fp=fopen(path,"wb")) == NULL) {
 #line 53
@@ -49,6 +51,7 @@ INT FW_FTSts::write_stats()
      return(1);
 }
 
+/* Restore the initial game state. */
 VOID FW_FTSts::reset()
 {
      won[0]=0;
@@ -59,6 +62,7 @@ VOID FW_FTSts::reset()
      write_stats();
 }
 
+/* Release the statistics state. */
 FW_FTSts::~FW_FTSts()
 {
      write_stats();

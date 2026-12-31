@@ -5,20 +5,22 @@
 #include "FW_FTUTL.H"
 #include "FW_FTCFG.H"
 
-static const CHAR *clear_names[] = {
+static const CHAR *clear_names[] = {  /* clear labels by index */
      "Never", "Daily", "Weekly", "Monthly", "Bi-Monthly", "Quarterly",
      "Semi-Annually", "Annually", ""
 };
 
-static const CHAR *day_names[] = {
+static const CHAR *day_names[] = {  /* day labels by index */
      "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
      "Saturday", ""
 };
 
+/* Read module access keys and registration settings. */
 Level3::Level3()
 {
 }
 
+/* Read stored game data. */
 VOID Level3::read()
 {
      CHAR *s;
@@ -60,14 +62,17 @@ VOID Level3::read()
      crdrat=numopt(GTC2CRAT,-32767,32767);
 }
 
+/* Require no additional cleanup on destruction. */
 Level3::~Level3()
 {
 }
 
+/* Read the options that control game play. */
 Level4::Level4()
 {
 }
 
+/* Read stored game data. */
 VOID Level4::read()
 {
      CHAR *s;
@@ -106,16 +111,19 @@ VOID Level4::read()
      }
 }
 
+/* Clear the name. */
 const CHAR *Level4::clear_name()
 {
      return(clear_names[clrtop]);
 }
 
+/* Return the weekday name. */
 const CHAR *Level4::day_name()
 {
      return(day_names[weekdy]);
 }
 
+/* Require no additional cleanup on destruction. */
 Level4::~Level4()
 {
 }

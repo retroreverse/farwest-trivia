@@ -33,7 +33,7 @@
 struct infmsg {                     /* reply: may enter, and a text        */
      SHORT ok;                      /*   VBTRUE when they may              */
      SHORT show;                    /*   VBTRUE when there is a text       */
-     CHAR text[INFLEN];
+     CHAR text[INFLEN];  /* message text */
 };
 
 struct setmsg {                     /* reply: settings                     */
@@ -44,27 +44,27 @@ struct setmsg {                     /* reply: settings                     */
 
 struct sndmsg {                     /* reply: something said               */
      SHORT right;                   /*   as the reply to an answer         */
-     LONG session;
-     LONG score;
-     LONG best;
+     LONG session;  /* current terminal state */
+     LONG score;  /* points earned */
+     LONG best;  /* personal best score */
      SHORT failed;                  /*   VBTRUE when it was not sent       */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct prfmsg {                     /* the preferences of the user         */
-     CHAR entry[PRFSIZ];
-     CHAR exit[PRFSIZ];
-     CHAR hangup[PRFSIZ];
+     CHAR entry[PRFSIZ];  /* arrival message */
+     CHAR exit[PRFSIZ];  /* departure message */
+     CHAR hangup[PRFSIZ];  /* lost carrier message */
 };
 
 struct okmsg {                      /* reply: worked, or a text            */
      SHORT ok;                      /*   VBTRUE when it worked             */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct sysmsg {                     /* reply: somebody's preferences       */
-     SHORT ok;
-     CHAR text[PRFLEN];
+     SHORT ok;  /* success flag */
+     CHAR text[PRFLEN];  /* message text */
 };
 
 GBOOL ftrivlon(VOID);
@@ -122,18 +122,20 @@ struct agent ftrivagt={             /* interface to the client             */
      FTRIV_abort
 };
 
+/* Remove the disconnected player from the room. */
 VOID lost_carrier(VOID)
 {
      ftrivhup();
 }
 
+/* Find the player. */
 INT find_player(INT *arg)
 {
      INT i;
-     INT who;
-     INT count;
-     INT result=0;
-     CHAR name[INPSIZ];
+     INT who;  /* player identification text */
+     INT count;  /* number of entries */
+     INT result=0;  /* operation status */
+     CHAR name[INPSIZ];  /* display name */
 
      if (margc == *arg) {
           return(NOARG);
@@ -178,11 +180,12 @@ INT find_player(INT *arg)
      return(TWOUSR);
 }
 
+/* Set the forgotten flag for this user. */
 INT forget(VOID)
 {
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 
      if (who != NOARG && who != ALLUSR) {
           if (who == TWOUSR) {
@@ -206,11 +209,12 @@ INT forget(VOID)
      return(done);
 }
 
+/* Clear the forgotten flag for this user. */
 INT remember(VOID)
 {
-     INT done=0;
-     INT arg=1;
-     INT who=find_player(&arg);
+     INT done=0;  /* completion flag */
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
 
      if (who != NOARG && who != ALLUSR) {
           if (who == TWOUSR) {
@@ -228,11 +232,12 @@ INT remember(VOID)
      return(done);
 }
 
+/* Set the ignore flag for this user. */
 INT ignore(VOID)
 {
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 
      if (who != NOARG && who != ALLUSR) {
           if (who == TWOUSR) {
@@ -258,11 +263,12 @@ INT ignore(VOID)
      return(done);
 }
 
+/* Clear the ignore flag for this user. */
 INT notice(VOID)
 {
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 
      if (who != NOARG && who != ALLUSR) {
           if (who == TWOUSR) {
@@ -280,14 +286,15 @@ INT notice(VOID)
      return(done);
 }
 
+/* Handle the enter request. */
 VOID enter_request(VOID)
 {
-     struct flddef infmsgFDA[] = {
+     struct flddef infmsgFDA[] = {  /* client field layout for infmsg */
           { CVTFLD_SHORT, 2,      fldoff(infmsg,ok),   NULL },
           { CVTFLD_CHAR,  INFLEN, fldoff(infmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct infmsg *reply=(struct infmsg *)rsptmp;
+     struct infmsg *reply=(struct infmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct infmsg));
      reply->ok=VBTRUE;
@@ -333,14 +340,15 @@ VOID enter_request(VOID)
      rsp2read(NULL,sizeof(struct infmsg),rsptmp,infmsgFDA);
 }
 
+/* Handle the exit request. */
 VOID exit_request(VOID)
 {
-     struct flddef infmsgFDA[] = {
+     struct flddef infmsgFDA[] = {  /* client field layout for infmsg */
           { CVTFLD_SHORT, 2,      fldoff(infmsg,ok),   NULL },
           { CVTFLD_CHAR,  INFLEN, fldoff(infmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct infmsg *reply=(struct infmsg *)rsptmp;
+     struct infmsg *reply=(struct infmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct infmsg));
      reply->ok=VBTRUE;
@@ -367,13 +375,14 @@ VOID exit_request(VOID)
      rsp2read(NULL,sizeof(struct infmsg),rsptmp,infmsgFDA);
 }
 
+/* Handle the settings request. */
 VOID settings_request(VOID)
 {
-     struct flddef setmsgFDA[] = {
+     struct flddef setmsgFDA[] = {  /* client field layout for setmsg */
           { CVTFLD_SHORT, 3, fldoff(setmsg,actions), NULL },
           { CVTFLD_END,   0, 0,                      NULL }
      };
-     struct setmsg *reply=(struct setmsg *)rsptmp;
+     struct setmsg *reply=(struct setmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct setmsg));
      if (prefs->get_action_setting(usaptr->userid)) {
@@ -384,18 +393,19 @@ VOID settings_request(VOID)
      rsp2read(NULL,sizeof(struct setmsg),rsptmp,setmsgFDA);
 }
 
+/* Send a message to the selected recipients. */
 VOID say_request(CHAR *value)
 {
-     struct flddef sndmsgFDA[] = {
+     struct flddef sndmsgFDA[] = {  /* client field layout for sndmsg */
           { CVTFLD_SHORT, 1,      fldoff(sndmsg,right),   NULL },
           { CVTFLD_LONG,  3,      fldoff(sndmsg,session), NULL },
           { CVTFLD_SHORT, 1,      fldoff(sndmsg,failed),  NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(sndmsg,text),    NULL },
           { CVTFLD_END,   0,      0,                      NULL }
      };
-     INT arg;
-     CHAR *action;
-     struct sndmsg reply;
+     INT arg;  /* command argument */
+     CHAR *action;  /* action word */
+     struct sndmsg reply;  /* client response */
 
      memset(&reply,0,sizeof(reply));
      if (!(usrptr->flags&INVISB)) {
@@ -435,9 +445,10 @@ VOID say_request(CHAR *value)
      rsp2write(TRUE,sizeof(reply),&reply,sndmsgFDA);
 }
 
+/* Get the messages. */
 VOID get_messages(VOID)
 {
-     struct prfmsg *reply=(struct prfmsg *)rsptmp;
+     struct prfmsg *reply=(struct prfmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct prfmsg));
      stzcpy(reply->entry,prefs->get_entry(usaptr->userid),PRFSIZ);
@@ -449,6 +460,7 @@ VOID get_messages(VOID)
      rsp2read(NULL,sizeof(struct prfmsg),rsptmp,NULL);
 }
 
+/* Handle the client read callback. */
 VOID FTRIV_read(INT reqid,struct saunam *dpknam)
 {
      setmbk(msgbank);
@@ -484,14 +496,15 @@ VOID FTRIV_read(INT reqid,struct saunam *dpknam)
      rstmbk();
 }
 
+/* Handle the forget request. */
 VOID forget_request(UINT length,CHAR *value)
 {
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccvt(value,length+1);
@@ -507,14 +520,15 @@ VOID forget_request(UINT length,CHAR *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Handle the remember request. */
 VOID remember_request(UINT length,CHAR *value)
 {
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccvt(value,length+1);
@@ -530,14 +544,15 @@ VOID remember_request(UINT length,CHAR *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Handle the ignore request. */
 VOID ignore_request(UINT length,CHAR *value)
 {
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccvt(value,length+1);
@@ -553,14 +568,15 @@ VOID ignore_request(UINT length,CHAR *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Handle the notice request. */
 VOID notice_request(UINT length,CHAR *value)
 {
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccvt(value,length+1);
@@ -576,6 +592,7 @@ VOID notice_request(UINT length,CHAR *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Set the messages. */
 VOID set_messages(struct prfmsg *value)
 {
      b2ccvt(value->entry,PRFSIZ);
@@ -590,15 +607,16 @@ VOID set_messages(struct prfmsg *value)
      rsp2write(TRUE,0,NULL,NULL);
 }
 
+/* Handle the profile request. */
 VOID profile_request(CHAR *value)
 {
-     struct flddef sysmsgFDA[] = {
+     struct flddef sysmsgFDA[] = {  /* client field layout for sysmsg */
           { CVTFLD_SHORT, 1,      fldoff(sysmsg,ok),   NULL },
           { CVTFLD_CHAR,  PRFLEN, fldoff(sysmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct sysmsg *reply=(struct sysmsg *)rsptmp;
-     CHAR userid[UIDSIZ];
+     struct sysmsg *reply=(struct sysmsg *)rsptmp;  /* client response */
+     CHAR userid[UIDSIZ];  /* BBS account name */
 
      memset(reply,0,sizeof(struct sysmsg));
      b2ccpy(userid,value,sizeof(userid));
@@ -622,6 +640,7 @@ VOID profile_request(CHAR *value)
      rsp2write(TRUE,sizeof(struct sysmsg),rsptmp,sysmsgFDA);
 }
 
+/* Handle the client write callback. */
 VOID FTRIV_write(struct saunam *dpknam,USHORT length,VOID *value)
 {
      setmbk(msgbank);
@@ -670,14 +689,17 @@ VOID FTRIV_write(struct saunam *dpknam,USHORT length,VOID *value)
      rstmbk();
 }
 
+/* Handle the client done callback. */
 VOID FTRIV_done(VOID)
 {
 }
 
+/* Handle the client abort callback. */
 VOID FTRIV_abort(VOID)
 {
 }
 
+/* Reload the trivia configuration. */
 extern "C" VOID EXPORT reload__fw_ftriv(VOID)
 {
      setmbk(msgbank);
@@ -688,41 +710,49 @@ extern "C" VOID EXPORT reload__fw_ftriv(VOID)
      rstmbk();
 }
 
+/* Handle the FORGET teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_forget(INT unum,INT other)
 {
      players[unum]->forget(other);
 }
 
+/* Handle the REMEMBER teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_remember(INT unum,INT other)
 {
      players[unum]->remember(other);
 }
 
+/* Handle the FORGOTTEN teleconference callback. */
 extern "C" INT EXPORT FW_ftriv_forgotten(INT unum,INT other)
 {
      return(players[unum]->bits[other]&GTCFORGOT);
 }
 
+/* Handle the IGNORE teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_ignore(INT unum,INT other)
 {
      players[unum]->ignore(other);
 }
 
+/* Handle the NOTICE teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_notice(INT unum,INT other)
 {
      players[unum]->notice(other);
 }
 
+/* Handle the IGNORED teleconference callback. */
 extern "C" INT EXPORT FW_ftriv_ignored(INT unum,INT other)
 {
      return(players[unum]->bits[other]&GTCIGNORE);
 }
 
+/* Advance the game clock and pending round events. */
 VOID tick(VOID)
 {
      game->tick();
 }
 
+/* Finish setup after the host loads the other modules. */
 VOID delayed_init(VOID)
 {
      setmbk(msgbank);
@@ -743,6 +773,7 @@ VOID delayed_init(VOID)
      rtkick(1,tick);
 }
 
+/* Register the trivia module and prepare the game services. */
 extern "C" VOID EXPORT init__fw_ftriv(VOID)
 {
      INT i;
@@ -771,6 +802,7 @@ extern "C" VOID EXPORT init__fw_ftriv(VOID)
      rtkick(1,delayed_init);
 }
 
+/* Enumerate players visible to the caller. */
 INT visible_players(VOID)
 {
      INT n=0;
@@ -784,9 +816,10 @@ INT visible_players(VOID)
      return(n);
 }
 
+/* List participants hidden from ordinary users. */
 VOID list_invisible(VOID)
 {
-     INT count;
+     INT count;  /* number of entries */
      INT i;
      INT n;
 
@@ -824,9 +857,10 @@ VOID list_invisible(VOID)
      }
 }
 
+/* List participants visible to the caller. */
 VOID list_visible(VOID)
 {
-     INT count;
+     INT count;  /* number of entries */
      INT i;
      INT n;
 
@@ -863,6 +897,7 @@ VOID list_visible(VOID)
      }
 }
 
+/* List the players. */
 VOID list_players(VOID)
 {
      if (usrptr->flags&INVISB) {
@@ -873,6 +908,7 @@ VOID list_players(VOID)
      }
 }
 
+/* Redisplay the active player prompt. */
 VOID prompt_player(VOID)
 {
      usrptr->substt=1;
@@ -881,12 +917,13 @@ VOID prompt_player(VOID)
      players[usrnum]->status|=GTCACTIVE;
 }
 
+/* List the actions. */
 INT list_actions(VOID)
 {
      INT n=0;
-     INT done=0;
-     CHAR *action;
-     CHAR name[3][ACTLEN];
+     INT done=0;  /* completion flag */
+     CHAR *action;  /* action word */
+     CHAR name[3][ACTLEN];  /* display name */
 
      if (btuoba(usrnum) >= outbsz-2*sizeof(name)) {
           setmbk(msgbank);
@@ -917,10 +954,11 @@ INT list_actions(VOID)
      return(0);
 }
 
+/* Display the stored player preferences. */
 VOID view_preferences(VOID)
 {
      INT i;
-     CHAR name[INPSIZ];
+     CHAR name[INPSIZ];  /* display name */
 
      memset(name,0,sizeof(name));
      for (i=2 ; i < margc ; i++) {
@@ -943,10 +981,11 @@ VOID view_preferences(VOID)
      }
 }
 
+/* Send a private message to a player. */
 VOID whisper(INT arg)
 {
-     INT who;
-     CHAR text[INPSIZ];
+     INT who;  /* player identification text */
+     CHAR text[INPSIZ];  /* message text */
 
      if (usrptr->flags&INVISB) {
           prfmlt(GTCINWSP);
@@ -981,11 +1020,12 @@ VOID whisper(INT arg)
      }
 }
 
+/* Address output to a single recipient. */
 VOID direct(VOID)
 {
-     INT who;
-     INT arg=0;
-     CHAR text[INPSIZ];
+     INT who;  /* player identification text */
+     INT arg=0;  /* command argument */
+     CHAR text[INPSIZ];  /* message text */
 
      if (usrptr->flags&INVISB) {
           prfmlt(GTCINDRT);
@@ -1024,13 +1064,14 @@ VOID direct(VOID)
      }
 }
 
+/* Expand and deliver an action word. */
 VOID do_action(CHAR *action,INT arg)
 {
-     INT start;
+     INT start;  /* starting position */
      INT n;
-     INT who;
+     INT who;  /* player identification text */
      CHAR *s;
-     CHAR text[INPSIZ];
+     CHAR text[INPSIZ];  /* message text */
 
      if (usrptr->flags&INVISB) {
           prfmlt(GTCINACT);
@@ -1177,6 +1218,7 @@ VOID do_action(CHAR *action,INT arg)
      }
 }
 
+/* Begin a paged list. */
 VOID start_list(VOID)
 {
      if (!FW_act_set_list()) {
@@ -1193,14 +1235,16 @@ VOID start_list(VOID)
      }
 }
 
+/* Prepare a terminal at logon. */
 GBOOL ftrivlon(VOID)
 {
      return(game->logon());
 }
 
+/* Route the player message to the room. */
 INT talk(VOID)
 {
-     INT gone=0;
+     INT gone=0;  /* departure indicator */
 
      if (haskey(keys.talk)) {
           if (options.pfchk) {
@@ -1246,6 +1290,7 @@ INT talk(VOID)
      return(gone);
 }
 
+/* Detach the player from the game. */
 VOID leave(VOID)
 {
      players[usrnum]->status&=~GTCACTIVE;
@@ -1259,10 +1304,11 @@ VOID leave(VOID)
      game->exit();
 }
 
+/* Dispatch terminal input to the game. */
 GBOOL ftrivinp(VOID)
 {
-     INT arg;
-     CHAR *action;
+     INT arg;  /* command argument */
+     CHAR *action;  /* action word */
 
      setmbk(msgbank);
      if (usrptr->flags&ABOIP) {
@@ -1641,11 +1687,13 @@ GBOOL ftrivinp(VOID)
      return(1);
 }
 
+/* Process input injected by the host. */
 GBOOL ftrivinj(VOID)
 {
      return(game->inject());
 }
 
+/* Dispatch a host status event to the game. */
 VOID ftrivsts(VOID)
 {
      setmbk(msgbank);
@@ -1667,10 +1715,11 @@ VOID ftrivsts(VOID)
      rstmbk();
 }
 
+/* Clean up the terminal after carrier loss. */
 VOID ftrivhup(VOID)
 {
      INT i;
-     GTCInfo *info;
+     GTCInfo *info;  /* terminal information */
 
      setmbk(msgbank);
      if ((players[usrnum]->status&GTCACTIVE) && !(usrptr->flags&INVISB)) {
@@ -1691,9 +1740,10 @@ VOID ftrivhup(VOID)
      rstmbk();
 }
 
+/* Release player state at logoff. */
 SHORT ftrivlof(VOID)
 {
-     GTCInfo *info=players[usrnum];
+     GTCInfo *info=players[usrnum];  /* terminal information */
 
      memset(info->bits,0,nterms);
      info->status=0;
@@ -1701,17 +1751,20 @@ SHORT ftrivlof(VOID)
      return(game->signoff());
 }
 
+/* Perform midnight maintenance. */
 VOID ftrivmcu(VOID)
 {
      game->midnight();
 }
 
+/* Remove stored data for a deleted account. */
 VOID ftrivdla(CHAR *userid)
 {
      prefs->drop(userid);
      game->drop(userid);
 }
 
+/* Release the trivia services at shutdown. */
 VOID ftrivfin(VOID)
 {
      INT i;

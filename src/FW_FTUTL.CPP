@@ -9,6 +9,7 @@ static const CHAR *banner[] = {     /* shown for the version command       */
      "Copyright (c) 1992-1997 by Farwest BBS", "All Rights Reserved", " ", ""
 };
 
+/* Show the version. */
 VOID show_version()
 {
      INT i;
@@ -18,14 +19,16 @@ VOID show_version()
      }
 }
 
+/* Choose the text for a Boolean setting. */
 const CHAR *yes_no(INT flag)
 {
      return(flag ? "YES" : "NO");
 }
 
+/* Format the place earned in the standings. */
 const CHAR *place_name(INT place)
 {
-     static CHAR name[16];
+     static CHAR name[16];  /* display name */
 
      switch (place) {
      case 1:
@@ -45,9 +48,10 @@ const CHAR *place_name(INT place)
      return(name);
 }
 
+/* Check whether the named account exists. */
 GBOOL valid_user(const CHAR *userid)
 {
-     GBOOL valid=FALSE;
+     GBOOL valid=FALSE;  /* validation result */
 
      dfaSetBlk(accbb);
      if (dfaAcqEQ(NULL,userid,0) && !(((struct usracc *)accbb->data)->flags&DELTAG)) {
@@ -57,6 +61,7 @@ GBOOL valid_user(const CHAR *userid)
      return(valid);
 }
 
+/* Close the file. */
 INT close_file(FILE **fp)
 {
      INT rc=0;
@@ -67,6 +72,7 @@ INT close_file(FILE **fp)
      return(rc);
 }
 
+/* Remove trailing white space. */
 CHAR *trim_right(CHAR *s)
 {
      INT i;
@@ -78,6 +84,7 @@ CHAR *trim_right(CHAR *s)
      return(s);
 }
 
+/* Test whether the input contains only digits. */
 GBOOL all_digits(const CHAR *s)
 {
      INT i;
@@ -90,9 +97,10 @@ GBOOL all_digits(const CHAR *s)
      return(TRUE);
 }
 
+/* Find the file. */
 GBOOL find_file(const CHAR *path)
 {
-     struct ffblk fb;
+     struct ffblk fb;  /* file search result */
 
      return(fnd1st(&fb,path,FAMDIR));
 }

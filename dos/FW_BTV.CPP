@@ -1,15 +1,17 @@
 /* FW_BTV.CPP: a Btrieve file; every call selects the file, does one operation and restores. */
 #include "fw.h"
 
+/* Open the record file and retain its name and handle. */
 FW_Btv::FW_Btv(char *filename, int length)
 {
     stzcpy(name, filename, sizeof(name));
     file = dfaOpen(filename, length, NULL);
 }
 
+/* Return the physical address of the current record. */
 long FW_Btv::absolute()
 {
-    long result;
+    long result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaAbs();
@@ -17,6 +19,7 @@ long FW_Btv::absolute()
     return result;
 }
 
+/* Read a record at its absolute position. */
 void FW_Btv::getAbs(void *rec, long pos, int key)
 {
     dfaSetBlk(file);
@@ -24,9 +27,10 @@ void FW_Btv::getAbs(void *rec, long pos, int key)
     dfaRstBlk();
 }
 
+/* Try to acquire the record at an absolute position. */
 int FW_Btv::acqAbs(void *rec, long pos, int key)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaAcqAbs(rec, pos, key);
@@ -34,9 +38,10 @@ int FW_Btv::acqAbs(void *rec, long pos, int key)
     return result;
 }
 
+/* Read in physical order from the first record. */
 int FW_Btv::stepLO(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaStepLO(rec);
@@ -44,9 +49,10 @@ int FW_Btv::stepLO(void *rec)
     return result;
 }
 
+/* Read in physical order from the next record. */
 int FW_Btv::stepNX(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaStepNX(rec);
@@ -54,9 +60,10 @@ int FW_Btv::stepNX(void *rec)
     return result;
 }
 
+/* Read in physical order from the preceding record. */
 int FW_Btv::stepPR(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaStepPR(rec);
@@ -64,9 +71,10 @@ int FW_Btv::stepPR(void *rec)
     return result;
 }
 
+/* Read in physical order from the last record. */
 int FW_Btv::stepHI(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaStepHI(rec);
@@ -74,6 +82,7 @@ int FW_Btv::stepHI(void *rec)
     return result;
 }
 
+/* Add a record to the selected file. */
 void FW_Btv::insert(void *rec)
 {
     dfaSetBlk(file);
@@ -81,9 +90,10 @@ void FW_Btv::insert(void *rec)
     dfaRstBlk();
 }
 
+/* Report a duplicate key on insertion. */
 int FW_Btv::insertDup(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaInsertDup(rec);
@@ -91,6 +101,7 @@ int FW_Btv::insertDup(void *rec)
     return result;
 }
 
+/* Insert a variable-length record. */
 void FW_Btv::insertV(void *rec, int length)
 {
     dfaSetBlk(file);
@@ -98,6 +109,7 @@ void FW_Btv::insertV(void *rec, int length)
     dfaRstBlk();
 }
 
+/* Write changes to the current record. */
 void FW_Btv::update(void *rec)
 {
     dfaSetBlk(file);
@@ -105,9 +117,10 @@ void FW_Btv::update(void *rec)
     dfaRstBlk();
 }
 
+/* Report a duplicate key on update. */
 int FW_Btv::updateDup(void *rec)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaUpdateDup(rec);
@@ -115,6 +128,7 @@ int FW_Btv::updateDup(void *rec)
     return result;
 }
 
+/* Update a variable-length record. */
 void FW_Btv::updateV(void *rec, int length)
 {
     dfaSetBlk(file);
@@ -122,9 +136,10 @@ void FW_Btv::updateV(void *rec, int length)
     dfaRstBlk();
 }
 
+/* Return the length of the last record. */
 int FW_Btv::lastLen()
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaLastLen();
@@ -132,6 +147,7 @@ int FW_Btv::lastLen()
     return result;
 }
 
+/* Delete the current record. */
 void FW_Btv::remove()
 {
     dfaSetBlk(file);
@@ -139,9 +155,10 @@ void FW_Btv::remove()
     dfaRstBlk();
 }
 
+/* Position the index at the matching record. */
 int FW_Btv::queryEQ(void *key, int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryEQ(key, num);
@@ -149,9 +166,10 @@ int FW_Btv::queryEQ(void *key, int num)
     return result;
 }
 
+/* Position the index at the next record. */
 int FW_Btv::queryNX()
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryNX();
@@ -159,9 +177,10 @@ int FW_Btv::queryNX()
     return result;
 }
 
+/* Position the index at the preceding record. */
 int FW_Btv::queryPR()
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryPR();
@@ -169,9 +188,10 @@ int FW_Btv::queryPR()
     return result;
 }
 
+/* Position the index at the first key above the bound. */
 int FW_Btv::queryGT(void *key, int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryGT(key, num);
@@ -179,9 +199,10 @@ int FW_Btv::queryGT(void *key, int num)
     return result;
 }
 
+/* Position the index at the first key at or above the bound. */
 int FW_Btv::queryGE(void *key, int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryGE(key, num);
@@ -189,9 +210,10 @@ int FW_Btv::queryGE(void *key, int num)
     return result;
 }
 
+/* Position the index at the last key below the bound. */
 int FW_Btv::queryLT(void *key, int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryLT(key, num);
@@ -199,9 +221,10 @@ int FW_Btv::queryLT(void *key, int num)
     return result;
 }
 
+/* Position the index at the last key at or below the bound. */
 int FW_Btv::queryLE(void *key, int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryLE(key, num);
@@ -209,9 +232,10 @@ int FW_Btv::queryLE(void *key, int num)
     return result;
 }
 
+/* Position the index at the first record. */
 int FW_Btv::queryLO(int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryLO(num);
@@ -219,9 +243,10 @@ int FW_Btv::queryLO(int num)
     return result;
 }
 
+/* Position the index at the last record. */
 int FW_Btv::queryHI(int num)
 {
-    int result;
+    int result;  /* operation status */
 
     dfaSetBlk(file);
     result = dfaQueryHI(num);
@@ -229,6 +254,7 @@ int FW_Btv::queryHI(int num)
     return result;
 }
 
+/* Read the matching record. */
 void FW_Btv::getEQ(void *rec, void *key, int num)
 {
     dfaSetBlk(file);
@@ -236,6 +262,7 @@ void FW_Btv::getEQ(void *rec, void *key, int num)
     dfaRstBlk();
 }
 
+/* Read the next record. */
 void FW_Btv::getNX(void *rec)
 {
     dfaSetBlk(file);
@@ -243,6 +270,7 @@ void FW_Btv::getNX(void *rec)
     dfaRstBlk();
 }
 
+/* Read the preceding record. */
 void FW_Btv::getPR(void *rec)
 {
     dfaSetBlk(file);
@@ -250,6 +278,7 @@ void FW_Btv::getPR(void *rec)
     dfaRstBlk();
 }
 
+/* Read the first key above the bound. */
 void FW_Btv::getGT(void *rec, void *key, int num)
 {
     dfaSetBlk(file);
@@ -257,6 +286,7 @@ void FW_Btv::getGT(void *rec, void *key, int num)
     dfaRstBlk();
 }
 
+/* Read the first key at or above the bound. */
 void FW_Btv::getGE(void *rec, void *key, int num)
 {
     dfaSetBlk(file);
@@ -264,6 +294,7 @@ void FW_Btv::getGE(void *rec, void *key, int num)
     dfaRstBlk();
 }
 
+/* Read the last key below the bound. */
 void FW_Btv::getLT(void *rec, void *key, int num)
 {
     dfaSetBlk(file);
@@ -271,6 +302,7 @@ void FW_Btv::getLT(void *rec, void *key, int num)
     dfaRstBlk();
 }
 
+/* Read the last key at or below the bound. */
 void FW_Btv::getLE(void *rec, void *key, int num)
 {
     dfaSetBlk(file);
@@ -278,6 +310,7 @@ void FW_Btv::getLE(void *rec, void *key, int num)
     dfaRstBlk();
 }
 
+/* Read the first record. */
 void FW_Btv::getLO(void *rec, int num)
 {
     dfaSetBlk(file);
@@ -285,6 +318,7 @@ void FW_Btv::getLO(void *rec, int num)
     dfaRstBlk();
 }
 
+/* Read the last record. */
 void FW_Btv::getHI(void *rec, int num)
 {
     dfaSetBlk(file);
@@ -292,6 +326,7 @@ void FW_Btv::getHI(void *rec, int num)
     dfaRstBlk();
 }
 
+/* Return the absolute record position. */
 void FW_Btv::absRec(void *rec, int key)
 {
     dfaSetBlk(file);
@@ -299,6 +334,7 @@ void FW_Btv::absRec(void *rec, int key)
     dfaRstBlk();
 }
 
+/* Close the database file. */
 FW_Btv::~FW_Btv()
 {
     if (file != NULL) {

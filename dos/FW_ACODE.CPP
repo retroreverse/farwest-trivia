@@ -1,10 +1,11 @@
 /* FW_ACODE.CPP: the activation code of this system (its registration number and the module's key). */
 #include "fw.h"
 
+/* Raise the integer base to the given exponent. */
 static long power(int base, int exponent)
 {
     int i;
-    long result;
+    long result;  /* operation status */
 
     if (exponent == 0) {
         return 1L;
@@ -16,10 +17,11 @@ static long power(int base, int exponent)
     return result;
 }
 
+/* Convert the number from the supplied base. */
 static long fromBase(char *digits, int base)
 {
-    int length, i;
-    long result = 0L, digit;
+    int length, i;  /* byte count */
+    long result = 0L, digit;  /* accumulated number and current digit */
 
     if (base < 2 || base > 36) {
         return 0L;
@@ -34,16 +36,18 @@ static long fromBase(char *digits, int base)
     return result;
 }
 
+/* Initialize the registration checker. */
 FW_ACode::FW_ACode()
 {
     strcpy(key, "FWDPI3DS");
 }
 
+/* Check the supplied registration value. */
 int FW_ACode::check(char *code)
 {
     int i;
     unsigned long k, r, given, value, sum, rest;
-    char digits[13];
+    char digits[13];  /* digits text */
 
     i = strlen(code) - 1;
     if (i > 0) {
@@ -64,7 +68,7 @@ int FW_ACode::check(char *code)
         rest = sum ^ given;
         given ^= rest;
         if (sum == given) {
-            int n, last;
+            int n, last;  /* count and final position */
 
             memset(digits, 0, 10);
             ultoa(given, digits, 10);
@@ -86,4 +90,5 @@ int FW_ACode::check(char *code)
     return 0;
 }
 
+/* Require no additional cleanup on destruction. */
 FW_ACode::~FW_ACode() { }

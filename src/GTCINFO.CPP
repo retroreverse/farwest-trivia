@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT terminal routines. */
 #ifdef GCWINNT
 /* GTCINFO.CPP: what the teleconference knows of one terminal. */
 #include "gcomm.h"
@@ -8,6 +9,7 @@
 #include "fw.h"
 #endif
 
+/* Initialize the terminal state and per-user flags. */
 GTCInfo::GTCInfo()
 {
 #ifdef GCWINNT
@@ -21,6 +23,7 @@ GTCInfo::GTCInfo()
 #endif
 }
 
+/* Release the terminal state. */
 GTCInfo::~GTCInfo()
 {
 #ifdef GCWINNT
@@ -31,6 +34,7 @@ GTCInfo::~GTCInfo()
 }
 #ifndef GCWINNT
 
+/* Reserve an unused game callback. */
 void unused()
 {
 }

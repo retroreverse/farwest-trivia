@@ -3,6 +3,7 @@
 #include "majorbbs.h"
 #include "GTCINFO.H"
 
+/* Initialize the terminal state and per-user flags. */
 GTCInfo::GTCInfo()
 {
      status=0;
@@ -10,6 +11,7 @@ GTCInfo::GTCInfo()
      channel=0;
 }
 
+/* Release the terminal state. */
 GTCInfo::~GTCInfo()
 {
      galfree(bits);

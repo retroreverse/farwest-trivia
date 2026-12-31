@@ -5,12 +5,13 @@
 #include "cvtapi.h"
 #include "FW_OUT.H"
 
-static struct flddef ttymsgFDA[] = {
+static struct flddef ttymsgFDA[] = {  /* client field layout for ttymsg */
      { CVTFLD_SHORT, 1,      fldoff(ttymsg,spare), NULL },
      { CVTFLD_CHAR,  TTYSIZ, fldoff(ttymsg,text),  NULL },
      { CVTFLD_END,   0,      0,                    NULL }
 };
 
+/* Strip surrounding white space. */
 static CHAR *trim(CHAR *s)
 {
      INT i;
@@ -22,9 +23,10 @@ static CHAR *trim(CHAR *s)
      return(s);
 }
 
+/* Build a database key from the user ID and suffix. */
 struct saunam *FW_Out::make_dpk(const CHAR *userid)
 {
-     static struct saunam dpk;
+     static struct saunam dpk;  /* client data key */
 
      stzcpy(dpk.sysid,msysid,SIDSIZ);
      stzcpy(dpk.usrid,userid,UIDSIZ);
@@ -34,6 +36,7 @@ struct saunam *FW_Out::make_dpk(const CHAR *userid)
      return(&dpk);
 }
 
+/* Attach the output handler to the channel state. */
 FW_Out::FW_Out(GTCInfo **info)
 {
      users=info;
@@ -41,6 +44,7 @@ FW_Out::FW_Out(GTCInfo **info)
      memset(suffix,0,sizeof(suffix));
 }
 
+/* Attach the output handler to the channel state. */
 FW_Out::FW_Out(GTCInfo **info,const CHAR *app)
 {
      users=info;
@@ -48,14 +52,16 @@ FW_Out::FW_Out(GTCInfo **info,const CHAR *app)
      stzcpy(suffix,"ttymsg",sizeof(suffix));
 }
 
+/* Set the suffix. */
 VOID FW_Out::set_suffix(const CHAR *sfx)
 {
      stzcpy(suffix,sfx,sizeof(suffix));
 }
 
+/* Deliver the prepared client response. */
 GBOOL FW_Out::send_cs(INT unum)
 {
-     GBOOL sent=FALSE;
+     GBOOL sent=FALSE;  /* delivery status */
 
      if (qroom(unum,3)) {
           sent=TRUE;
@@ -68,6 +74,7 @@ GBOOL FW_Out::send_cs(INT unum)
      return(sent);
 }
 
+/* Send a message to the entire room. */
 VOID FW_Out::tell_room()
 {
      INT i;
@@ -81,6 +88,7 @@ VOID FW_Out::tell_room()
      clrmlt();
 }
 
+/* Send a message to the entire room using the client protocol. */
 VOID FW_Out::tell_room_cs()
 {
      INT i;
@@ -94,6 +102,7 @@ VOID FW_Out::tell_room_cs()
      }
 }
 
+/* Send a message to the entire room. */
 VOID FW_Out::say_room()
 {
      INT i;
@@ -108,6 +117,7 @@ VOID FW_Out::say_room()
      clrmlt();
 }
 
+/* Send a message to the entire room using the client protocol. */
 VOID FW_Out::say_room_cs()
 {
      INT i;
@@ -122,6 +132,7 @@ VOID FW_Out::say_room_cs()
      }
 }
 
+/* Send a message to the other participants. */
 VOID FW_Out::tell_others()
 {
      INT i;
@@ -136,6 +147,7 @@ VOID FW_Out::tell_others()
      clrmlt();
 }
 
+/* Send a message to the other participants using the client protocol. */
 VOID FW_Out::tell_others_cs()
 {
      INT i;
@@ -150,6 +162,7 @@ VOID FW_Out::tell_others_cs()
      }
 }
 
+/* Send a message to the other participants. */
 VOID FW_Out::say_others()
 {
      INT i;
@@ -165,6 +178,7 @@ VOID FW_Out::say_others()
      clrmlt();
 }
 
+/* Send a message to the other participants using the client protocol. */
 VOID FW_Out::say_others_cs()
 {
      INT i;
@@ -180,6 +194,7 @@ VOID FW_Out::say_others_cs()
      }
 }
 
+/* Send a message to players with the required key. */
 VOID FW_Out::say_key(CHAR *key)
 {
      INT i;
@@ -196,6 +211,7 @@ VOID FW_Out::say_key(CHAR *key)
      clrmlt();
 }
 
+/* Send a message to players with the required key using the client protocol. */
 VOID FW_Out::say_key_cs(CHAR *key)
 {
      INT i;
@@ -212,6 +228,7 @@ VOID FW_Out::say_key_cs(CHAR *key)
      }
 }
 
+/* Send an action to players with the required key. */
 VOID FW_Out::act_key(CHAR *key)
 {
      INT i;
@@ -229,6 +246,7 @@ VOID FW_Out::act_key(CHAR *key)
      clrmlt();
 }
 
+/* Send an action to players with the required key using the client protocol. */
 VOID FW_Out::act_key_cs(CHAR *key)
 {
      INT i;
@@ -246,6 +264,7 @@ VOID FW_Out::act_key_cs(CHAR *key)
      }
 }
 
+/* Send a message to all but the excluded player. */
 VOID FW_Out::say_except(INT unum)
 {
      INT i;
@@ -262,6 +281,7 @@ VOID FW_Out::say_except(INT unum)
      clrmlt();
 }
 
+/* Send a message to all but the excluded player using the client protocol. */
 VOID FW_Out::say_except_cs(INT unum)
 {
      INT i;
@@ -278,6 +298,7 @@ VOID FW_Out::say_except_cs(INT unum)
      }
 }
 
+/* Send a message to all but the excluded player with an access check. */
 VOID FW_Out::say_except_key(INT unum,CHAR *key)
 {
      INT i;
@@ -295,6 +316,7 @@ VOID FW_Out::say_except_key(INT unum,CHAR *key)
      clrmlt();
 }
 
+/* Send a message to all but the excluded player using the client protocol. */
 VOID FW_Out::say_except_key_cs(INT unum,CHAR *key)
 {
      INT i;
@@ -312,6 +334,7 @@ VOID FW_Out::say_except_key_cs(INT unum,CHAR *key)
      }
 }
 
+/* Send an action to all but the excluded player. */
 VOID FW_Out::act_except(INT unum,CHAR *key)
 {
      INT i;
@@ -330,6 +353,7 @@ VOID FW_Out::act_except(INT unum,CHAR *key)
      clrmlt();
 }
 
+/* Send an action to all but the excluded player using the client protocol. */
 VOID FW_Out::act_except_cs(INT unum,CHAR *key)
 {
      INT i;
@@ -348,6 +372,7 @@ VOID FW_Out::act_except_cs(INT unum,CHAR *key)
      }
 }
 
+/* Send a message to one player. */
 VOID FW_Out::say_user(INT unum)
 {
      if (!(users[unum]->bits[usrnum]&GTCFORGOT)
@@ -357,6 +382,7 @@ VOID FW_Out::say_user(INT unum)
      clrmlt();
 }
 
+/* Send a message to one player using the client protocol. */
 VOID FW_Out::say_user_cs(INT unum)
 {
      if ((usroff(unum)->flags&ISGCSU)
@@ -366,6 +392,7 @@ VOID FW_Out::say_user_cs(INT unum)
      }
 }
 
+/* Send a message to one player with an access check. */
 VOID FW_Out::say_user_key(INT unum,CHAR *key)
 {
      if (!(users[unum]->bits[usrnum]&GTCFORGOT)
@@ -376,6 +403,7 @@ VOID FW_Out::say_user_key(INT unum,CHAR *key)
      clrmlt();
 }
 
+/* Send a message to one player using the client protocol. */
 VOID FW_Out::say_user_key_cs(INT unum,CHAR *key)
 {
      if ((usroff(unum)->flags&ISGCSU)
@@ -386,6 +414,7 @@ VOID FW_Out::say_user_key_cs(INT unum,CHAR *key)
      }
 }
 
+/* Send an action to one player. */
 VOID FW_Out::act_user(INT unum,CHAR *key)
 {
      if (!(users[unum]->bits[usrnum]&GTCFORGOT)
@@ -397,6 +426,7 @@ VOID FW_Out::act_user(INT unum,CHAR *key)
      clrmlt();
 }
 
+/* Send an action to one player using the client protocol. */
 VOID FW_Out::act_user_cs(INT unum,CHAR *key)
 {
      if ((usroff(unum)->flags&ISGCSU)
@@ -408,17 +438,20 @@ VOID FW_Out::act_user_cs(INT unum,CHAR *key)
      }
 }
 
+/* Send a message to the sender. */
 VOID FW_Out::tell_self()
 {
      outmlt(usrnum);
      clrmlt();
 }
 
+/* Send a message to the sender using the client protocol. */
 VOID FW_Out::tell_self_cs()
 {
      send_cs(usrnum);
 }
 
+/* Require no additional cleanup on destruction. */
 FW_Out::~FW_Out()
 {
 }

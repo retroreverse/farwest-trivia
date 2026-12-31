@@ -2,6 +2,7 @@
  * original its relocations stand apart from those of FW_ACODE. */
 #include "fw.h"
 
+/* Allocate storage for the trivia module. */
 void *allocate(unsigned size)
 {
     return alcmem(size);

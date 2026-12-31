@@ -21,33 +21,33 @@
 
 struct okmsg {                      /* reply: worked, or a text            */
      SHORT ok;                      /*   VBTRUE when it worked             */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct scoreline {                  /* one player of a list                */
-     CHAR userid[UIDSIZ];
+     CHAR userid[UIDSIZ];  /* BBS account name */
      LONG score;                    /*   points, or credits for the place  */
 };
 
 struct scorelist {                  /* reply: a list of players            */
-     SHORT count;
-     struct scoreline line[NUMPAY];
+     SHORT count;  /* number of entries */
+     struct scoreline line[NUMPAY];  /* entries in display order */
 };
 
 struct setupmsg {                   /* reply: what the user may do         */
-     SHORT play;
-     SHORT edit;
-     SHORT error;
-     SHORT trivop;
-     SHORT sysop;
+     SHORT play;  /* player record */
+     SHORT edit;  /* editing permission */
+     SHORT error;  /* error indicator */
+     SHORT trivop;  /* trivia operator permission */
+     SHORT sysop;  /* system operator permission */
 };
 
 struct aboutmsg {                   /* reply: about this program           */
-     CHAR product[32];
-     CHAR vendor[32];
-     CHAR version[8];
-     CHAR serial[8];
-     CHAR years[16];
+     CHAR product[32];  /* product name */
+     CHAR vendor[32];  /* publisher name */
+     CHAR version[8];  /* release string */
+     CHAR serial[8];  /* serial number */
+     CHAR years[16];  /* copyright years */
 };
 
 struct scoremsg {                   /* reply: scores of the user           */
@@ -61,42 +61,42 @@ struct userline {                   /* one player in the game              */
      SHORT ignored;                 /*   user ignores their actions        */
      SHORT next;                    /*   wants the next question           */
      LONG score;                    /*   points since logon                */
-     CHAR userid[UIDSIZ];
+     CHAR userid[UIDSIZ];  /* BBS account name */
 };
 
 struct userlist {                   /* reply: players in the game          */
-     SHORT count;
-     struct userline line[1];
+     SHORT count;  /* number of entries */
+     struct userline line[1];  /* entries in display order */
 };
 
 struct answermsg {                  /* reply: judgement of an answer       */
      SHORT right;                   /*   VBTRUE when it was right          */
      LONG session;                  /*   scores of the user                */
-     LONG score;
-     LONG best;
+     LONG score;  /* points earned */
+     LONG best;  /* personal best score */
      SHORT wrong;                   /*   VBTRUE when it was wrong          */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct cfgmsg {                     /* reply: the configuration            */
-     SHORT ok;
-     CHAR text[3072];
+     SHORT ok;  /* success flag */
+     CHAR text[3072];  /* message text */
 };
 
 struct stsmsg {                     /* reply: the statistics               */
-     SHORT ok;
-     CHAR text[2048];
+     SHORT ok;  /* success flag */
+     CHAR text[2048];  /* message text */
 };
 
 struct ansmsg {                     /* reply: the answer for the Sysop     */
-     SHORT ok;
-     CHAR text[QANSSIZ];
+     SHORT ok;  /* success flag */
+     CHAR text[QANSSIZ];  /* message text */
 };
 
 struct catlist {                    /* reply: the categories               */
-     SHORT count;
+     SHORT count;  /* number of entries */
      CHAR current[NAMELEN];         /*   the one in use                    */
-     CHAR name[MAXCAT][NAMELEN];
+     CHAR name[MAXCAT][NAMELEN];  /* display name */
 };
 
 struct errormsg {                   /* request: report of an error         */
@@ -104,33 +104,34 @@ struct errormsg {                   /* request: report of an error         */
      CHAR text[80];                 /*   what is wrong with it             */
 };
 
-static struct flddef okmsgFDA[] = {
+static struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
      { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
      { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
      { CVTFLD_END,   0,      0,                  NULL }
 };
 
-static struct flddef questionFDA[] = {
+static struct flddef questionFDA[] = {  /* client field layout for question */
      { CVTFLD_LONG, 2, fldoff(question,id), NULL },
      { CVTFLD_CHAR, QCATSIZ+QANSSIZ+QTXTSIZ, fldoff(question,category), NULL },
      { CVTFLD_END,  0, 0, NULL }
 };
 
-static struct flddef scorelineFDA[] = {
+static struct flddef scorelineFDA[] = {  /* client field layout for scoreline */
      { CVTFLD_CHAR, UIDSIZ, fldoff(scoreline,userid), NULL },
      { CVTFLD_LONG, 1,      fldoff(scoreline,score),  NULL },
      { CVTFLD_END,  0,      0,                        NULL }
 };
 
-static struct flddef scorelistFDA[] = {
+static struct flddef scorelistFDA[] = {  /* client field layout for scorelist */
      { CVTFLD_SHORT,  1,      fldoff(scorelist,count), NULL },
      { CVTFLD_STRUCT, NUMPAY, fldoff(scorelist,line),  scorelineFDA },
      { CVTFLD_END,    0,      0,                       NULL }
 };
 
+/* Build a database key from the user ID and suffix. */
 struct saunam *make_dpk(const CHAR *userid,const CHAR *suffix)
 {
-     static struct saunam dpk;
+     static struct saunam dpk;  /* client data key */
 
      stzcpy(dpk.sysid,msysid,SIDSIZ);
      stzcpy(dpk.usrid,userid,UIDSIZ);
@@ -140,6 +141,7 @@ struct saunam *make_dpk(const CHAR *userid,const CHAR *suffix)
      return(&dpk);
 }
 
+/* Set up the trivia round and connect the room services. */
 FW_FTGam::FW_FTGam(GTCInfo **info,FW_Out *room,FW_TPref *preferences)
 {
      if (options.veraud) {
@@ -168,6 +170,7 @@ FW_FTGam::FW_FTGam(GTCInfo **info,FW_Out *room,FW_TPref *preferences)
      rounds=(struct ftround *)alczer(nterms*sizeof(struct ftround));
 }
 
+/* Set the category. */
 VOID FW_FTGam::set_category()
 {
      if (FW_qserv_category_exists(options.category)) {
@@ -181,9 +184,10 @@ VOID FW_FTGam::set_category()
 
 #define LIST ((struct scorelist *)rsptmp)
 
+/* Build the high-score list for the client. */
 VOID FW_FTGam::high_list()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT i;
 
      memset(LIST,0,sizeof(struct scorelist));
@@ -208,9 +212,10 @@ VOID FW_FTGam::high_list()
      rsp2read(NULL,LIST->count*sizeof(struct scoreline)+sizeof(SHORT),LIST,NULL);
 }
 
+/* Build the best player list for the client. */
 VOID FW_FTGam::best_list()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT i;
 
      memset(LIST,0,sizeof(struct scorelist));
@@ -235,11 +240,12 @@ VOID FW_FTGam::best_list()
      rsp2read(NULL,LIST->count*sizeof(struct scoreline)+sizeof(SHORT),LIST,NULL);
 }
 
+/* List the awards for each place. */
 VOID FW_FTGam::prize_list()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT n=0;
-     struct scorelist *reply=(struct scorelist *)rsptmp;
+     struct scorelist *reply=(struct scorelist *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct scorelist));
      if (options.pay[0] != 0 && (row=scores->get_first(1)) != NULL) {
@@ -254,12 +260,12 @@ VOID FW_FTGam::prize_list()
              && (row=scores->get_next()) != NULL);
      }
      reply->count=n;
-     struct flddef lineFDA[] = {
+     struct flddef lineFDA[] = {  /* client field layout for line */
           { CVTFLD_CHAR, UIDSIZ, fldoff(scoreline,userid), NULL },
           { CVTFLD_LONG, 1,      fldoff(scoreline,score),  NULL },
           { CVTFLD_END,  0,      0,                        NULL }
      };
-     struct flddef listFDA[] = {
+     struct flddef listFDA[] = {  /* client field layout for list */
           { CVTFLD_SHORT,  1,      fldoff(scorelist,count), NULL },
           { CVTFLD_STRUCT, NUMPAY, fldoff(scorelist,line),  lineFDA },
           { CVTFLD_END,    0,      0,                       NULL }
@@ -269,13 +275,14 @@ VOID FW_FTGam::prize_list()
      rsp2read(NULL,reply->count*sizeof(struct scoreline)+sizeof(SHORT),rsptmp,NULL);
 }
 
+/* Prepare the client settings. */
 VOID FW_FTGam::setup()
 {
-     struct flddef setupFDA[] = {
+     struct flddef setupFDA[] = {  /* client field layout for setup */
           { CVTFLD_SHORT, 5, fldoff(setupmsg,play), NULL },
           { CVTFLD_END,   0, 0,                     NULL }
      };
-     struct setupmsg *reply=(struct setupmsg *)rsptmp;
+     struct setupmsg *reply=(struct setupmsg *)rsptmp;  /* client response */
 
      reply->play=haskey(keys.play) ? VBTRUE : 0;
      reply->edit=haskey(keys.edit) ? VBTRUE : 0;
@@ -285,9 +292,10 @@ VOID FW_FTGam::setup()
      rsp2read(NULL,sizeof(struct setupmsg),rsptmp,setupFDA);
 }
 
+/* Return product and version information. */
 VOID FW_FTGam::about()
 {
-     struct aboutmsg *reply=(struct aboutmsg *)rsptmp;
+     struct aboutmsg *reply=(struct aboutmsg *)rsptmp;  /* client response */
 
      stzcpy(reply->product,PRODUCT,sizeof(reply->product));
      stzcpy(reply->vendor,"Farwest BBS",sizeof(reply->vendor));
@@ -302,14 +310,15 @@ VOID FW_FTGam::about()
      rsp2read(NULL,sizeof(struct aboutmsg),rsptmp,NULL);
 }
 
+/* Get the score. */
 VOID FW_FTGam::get_score()
 {
-     struct flddef scoreFDA[] = {
+     struct flddef scoreFDA[] = {  /* client field layout for score */
           { CVTFLD_LONG, 3, fldoff(scoremsg,session), NULL },
           { CVTFLD_END,  0, 0,                        NULL }
      };
-     struct scoremsg *reply=(struct scoremsg *)rsptmp;
-     struct ftscore *row;
+     struct scoremsg *reply=(struct scoremsg *)rsptmp;  /* client response */
+     struct ftscore *row;  /* screen row */
 
      if ((row=scores->find(usaptr->userid)) != NULL) {
           reply->session=rounds[usrnum].score;
@@ -324,11 +333,12 @@ VOID FW_FTGam::get_score()
      rsp2read(NULL,sizeof(struct scoremsg),rsptmp,scoreFDA);
 }
 
+/* List the players for the client. */
 VOID FW_FTGam::user_list()
 {
      INT n=0;
      INT i;
-     struct userlist *reply=(struct userlist *)rsptmp;
+     struct userlist *reply=(struct userlist *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct userlist));
      for (i=0 ; i < nterms ; i++) {
@@ -343,13 +353,13 @@ VOID FW_FTGam::user_list()
           }
      }
      reply->count=n;
-     struct flddef lineFDA[] = {
+     struct flddef lineFDA[] = {  /* client field layout for line */
           { CVTFLD_SHORT, 3,      fldoff(userline,forgot), NULL },
           { CVTFLD_LONG,  1,      fldoff(userline,score),  NULL },
           { CVTFLD_CHAR,  UIDSIZ, fldoff(userline,userid), NULL },
           { CVTFLD_END,   0,      0,                       NULL }
      };
-     struct flddef listFDA[] = {
+     struct flddef listFDA[] = {  /* client field layout for list */
           { CVTFLD_SHORT,  1,      fldoff(userlist,count), NULL },
           { CVTFLD_STRUCT, nterms, fldoff(userlist,line),  lineFDA },
           { CVTFLD_END,    0,      0,                      NULL }
@@ -360,9 +370,10 @@ VOID FW_FTGam::user_list()
      rsp2read(NULL,reply->count*sizeof(struct userline)+sizeof(struct userlist),rsptmp,NULL);
 }
 
+/* Retrieve the active question. */
 VOID FW_FTGam::current_q()
 {
-     struct question *reply=(struct question *)rsptmp;
+     struct question *reply=(struct question *)rsptmp;  /* client response */
 
      *reply=current;
      stzcpy(reply->answer,hint,sizeof(reply->answer));
@@ -372,6 +383,7 @@ VOID FW_FTGam::current_q()
      rsp2read(NULL,sizeof(struct question),rsptmp,questionFDA);
 }
 
+/* Send the question. */
 VOID FW_FTGam::send_question()
 {
      INT i;
@@ -393,10 +405,11 @@ VOID FW_FTGam::send_question()
      }
 }
 
+/* Send the hint. */
 VOID FW_FTGam::send_hint(CHAR *text)
 {
      INT i;
-     CHAR msg[QANSSIZ];
+     CHAR msg[QANSSIZ];  /* queued message text */
 
      for (i=0 ; i < nterms ; i++) {
           if ((users[i]->status&GTCACTIVE) && (usroff(i)->flags&ISGCSU)
@@ -407,11 +420,13 @@ VOID FW_FTGam::send_hint(CHAR *text)
      }
 }
 
+/* Check the answer. */
 GBOOL FW_FTGam::check_answer(const CHAR *text)
 {
      return(!finished && sameas(text,current.answer));
 }
 
+/* Apply the result of a correct answer. */
 VOID FW_FTGam::winner()
 {
      add_score();
@@ -428,9 +443,10 @@ VOID FW_FTGam::winner()
      clear_votes();
 }
 
+/* Compare the player reply with the accepted answers. */
 GBOOL FW_FTGam::try_answer(const CHAR *text)
 {
-     GBOOL right=FALSE;
+     GBOOL right=FALSE;  /* answer accepted flag */
 
      if (!(usrptr->flags&INVISB)) {
           if (check_answer(text)) {
@@ -457,18 +473,19 @@ GBOOL FW_FTGam::try_answer(const CHAR *text)
      return(right);
 }
 
+/* Check the proposed answer against the question. */
 VOID FW_FTGam::chkans(UINT length,CHAR *value)
 {
-     struct flddef answerFDA[] = {
+     struct flddef answerFDA[] = {  /* client field layout for answer */
           { CVTFLD_SHORT, 1,      fldoff(answermsg,right),   NULL },
           { CVTFLD_LONG,  3,      fldoff(answermsg,session), NULL },
           { CVTFLD_SHORT, 1,      fldoff(answermsg,wrong),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(answermsg,text),    NULL },
           { CVTFLD_END,   0,      0,                         NULL }
      };
-     struct answermsg *reply=(struct answermsg *)rsptmp;
-     struct ftscore *row;
-     CHAR text[QANSSIZ];
+     struct answermsg *reply=(struct answermsg *)rsptmp;  /* client response */
+     struct ftscore *row;  /* screen row */
+     CHAR text[QANSSIZ];  /* message text */
 
      memset(reply,0,sizeof(struct answermsg));
      b2ccpy(text,value,length+1);
@@ -494,10 +511,11 @@ VOID FW_FTGam::chkans(UINT length,CHAR *value)
      rsp2write(TRUE,sizeof(struct answermsg),rsptmp,answerFDA);
 }
 
+/* Send the text to the client. */
 INT FW_FTGam::sndtxt(UINT length,CHAR *value)
 {
-     INT answer=0;
-     CHAR text[QANSSIZ];
+     INT answer=0;  /* answer text */
+     CHAR text[QANSSIZ];  /* message text */
 
      if (length >= sizeof(text)) {
           length=sizeof(text)-1;
@@ -510,14 +528,15 @@ INT FW_FTGam::sndtxt(UINT length,CHAR *value)
      return(answer);
 }
 
+/* Process a request to skip this question. */
 VOID FW_FTGam::req_next()
 {
-     struct flddef nextFDA[] = {
+     struct flddef nextFDA[] = {  /* client field layout for next */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      if (!(usrptr->flags&INVISB)) {
@@ -542,9 +561,10 @@ VOID FW_FTGam::req_next()
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,nextFDA);
 }
 
+/* Handle the operator command for next. */
 VOID FW_FTGam::sys_next()
 {
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      reply->ok=VBTRUE;
@@ -553,9 +573,10 @@ VOID FW_FTGam::sys_next()
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Handle the operator command for clear. */
 VOID FW_FTGam::sys_clear()
 {
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      reply->ok=VBTRUE;
@@ -564,9 +585,10 @@ VOID FW_FTGam::sys_clear()
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Retrieve the preceding question. */
 VOID FW_FTGam::prev_q()
 {
-     struct question *reply=(struct question *)rsptmp;
+     struct question *reply=(struct question *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct question));
      FW_qserv_get_question(reply,previous_question);
@@ -574,14 +596,15 @@ VOID FW_FTGam::prev_q()
      rsp2read(NULL,sizeof(struct question),rsptmp,questionFDA);
 }
 
+/* Handle the operator command for answers. */
 VOID FW_FTGam::sys_ans()
 {
-     struct flddef ansFDA[] = {
+     struct flddef ansFDA[] = {  /* client field layout for ans */
           { CVTFLD_SHORT, 1,       fldoff(ansmsg,ok),   NULL },
           { CVTFLD_CHAR,  QANSSIZ, fldoff(ansmsg,text), NULL },
           { CVTFLD_END,   0,       0,                   NULL }
      };
-     struct ansmsg *reply=(struct ansmsg *)rsptmp;
+     struct ansmsg *reply=(struct ansmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct ansmsg));
      shocst("FW: Trivia: Sys Answer","Farwest Trivia: %s: Sysop Answer command used!",uacoff(usrnum)->userid);
@@ -590,14 +613,15 @@ VOID FW_FTGam::sys_ans()
      rsp2read(NULL,sizeof(struct ansmsg),rsptmp,ansFDA);
 }
 
+/* Handle the operator command for configuration. */
 VOID FW_FTGam::sys_cfg()
 {
-     struct flddef cfgFDA[] = {
+     struct flddef cfgFDA[] = {  /* client field layout for cfg */
           { CVTFLD_SHORT, 1,    fldoff(cfgmsg,ok),   NULL },
           { CVTFLD_CHAR,  3072, fldoff(cfgmsg,text), NULL },
           { CVTFLD_END,   0,    0,                   NULL }
      };
-     struct cfgmsg *reply=(struct cfgmsg *)rsptmp;
+     struct cfgmsg *reply=(struct cfgmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct cfgmsg));
      reply->ok=VBTRUE;
@@ -608,14 +632,15 @@ VOID FW_FTGam::sys_cfg()
      rsp2read(NULL,sizeof(struct cfgmsg),rsptmp,cfgFDA);
 }
 
+/* Handle the operator command for stats. */
 VOID FW_FTGam::sys_stats()
 {
-     struct flddef stsFDA[] = {
+     struct flddef stsFDA[] = {  /* client field layout for sts */
           { CVTFLD_SHORT, 1,    fldoff(stsmsg,ok),   NULL },
           { CVTFLD_CHAR,  2048, fldoff(stsmsg,text), NULL },
           { CVTFLD_END,   0,    0,                   NULL }
      };
-     struct stsmsg *reply=(struct stsmsg *)rsptmp;
+     struct stsmsg *reply=(struct stsmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct stsmsg));
      reply->ok=VBTRUE;
@@ -626,9 +651,10 @@ VOID FW_FTGam::sys_stats()
      rsp2read(NULL,sizeof(struct stsmsg),rsptmp,stsFDA);
 }
 
+/* List the available question categories. */
 VOID FW_FTGam::cat_list()
 {
-     struct catlist *reply=(struct catlist *)rsptmp;
+     struct catlist *reply=(struct catlist *)rsptmp;  /* client response */
      INT i,j;
 
      memset(reply,0,sizeof(struct catlist));
@@ -648,7 +674,7 @@ VOID FW_FTGam::cat_list()
           }
           c2bcvt(reply->name[i],NAMELEN);
      }
-     struct flddef listFDA[] = {
+     struct flddef listFDA[] = {  /* client field layout for list */
           { CVTFLD_SHORT, 1,              fldoff(catlist,count),   NULL },
           { CVTFLD_CHAR,  NAMELEN,        fldoff(catlist,current), NULL },
           { CVTFLD_CHAR,  MAXCAT*NAMELEN, fldoff(catlist,name),    NULL },
@@ -660,10 +686,11 @@ VOID FW_FTGam::cat_list()
      rsp2read(NULL,reply->count*NAMELEN+(NAMELEN+2*sizeof(SHORT)),rsptmp,NULL);
 }
 
+/* Select another question category. */
 VOID FW_FTGam::change_cat(CHAR *value)
 {
-     struct okmsg *reply=(struct okmsg *)rsptmp;
-     CHAR category[NAMELEN];
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
+     CHAR category[NAMELEN];  /* question category */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccpy(category,value,sizeof(category));
@@ -681,10 +708,11 @@ VOID FW_FTGam::change_cat(CHAR *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Handle the operator command for score. */
 VOID FW_FTGam::sys_score(CHAR *value)
 {
-     struct okmsg *reply=(struct okmsg *)rsptmp;
-     CHAR userid[UIDSIZ];
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
+     CHAR userid[UIDSIZ];  /* BBS account name */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccpy(userid,value,sizeof(userid));
@@ -703,6 +731,7 @@ VOID FW_FTGam::sys_score(CHAR *value)
 }
 
 #line 1 "\wgdev\fw_ftriv\fw_ftgam.cpp"
+/* Mail the question report to the configured recipient. */
 VOID FW_FTGam::mail_error_report(LONG id,const CHAR *text)
 {
      struct question q;
@@ -736,10 +765,11 @@ VOID FW_FTGam::mail_error_report(LONG id,const CHAR *text)
      }
 }
 
+/* Report a problem with the question. */
 VOID FW_FTGam::q_error(UINT length,VOID *value)
 {
-     struct errormsg report;
-     struct okmsg *reply;
+     struct errormsg report;  /* question error report */
+     struct okmsg *reply;  /* client response */
 
      report.id=((struct errormsg *)value)->id;
      b2ccpy(report.text,((struct errormsg *)value)->text,length-sizeof(LONG)+1);
@@ -751,9 +781,10 @@ VOID FW_FTGam::q_error(UINT length,VOID *value)
      rsp2write(TRUE,sizeof(struct okmsg),rsptmp,okmsgFDA);
 }
 
+/* Get the question number. */
 VOID FW_FTGam::get_qnum(LONG *id)
 {
-     struct question *reply=(struct question *)rsptmp;
+     struct question *reply=(struct question *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct question));
      FW_qserv_get_question(reply,*id);
@@ -761,9 +792,10 @@ VOID FW_FTGam::get_qnum(LONG *id)
      rsp2write(TRUE,sizeof(struct question),rsptmp,questionFDA);
 }
 
+/* Serve a client data request for the game. */
 INT FW_FTGam::read(INT reqid,struct saunam *dpk)
 {
-     INT handled=1;
+     INT handled=1;  /* request handled flag */
 
      if (reqid == 0) {
           if (sameas(dpk->suffix,"CURRENT_Q")) {
@@ -815,9 +847,10 @@ INT FW_FTGam::read(INT reqid,struct saunam *dpk)
      return(handled);
 }
 
+/* Dispatch incoming client data to the game. */
 INT FW_FTGam::write(struct saunam *dpk,UINT length,VOID *value)
 {
-     INT handled=1;
+     INT handled=1;  /* request handled flag */
 
      if (sameas(dpk->suffix,"CHKANS")) {
           chkans(length,(CHAR *)value);
@@ -852,6 +885,7 @@ INT FW_FTGam::write(struct saunam *dpk,UINT length,VOID *value)
      return(handled);
 }
 
+/* Send a message to the participating players. */
 VOID FW_FTGam::tell_players()
 {
      INT i;
@@ -864,6 +898,7 @@ VOID FW_FTGam::tell_players()
      clrmlt();
 }
 
+/* Clear the votes. */
 VOID FW_FTGam::clear_votes()
 {
      INT i;
@@ -873,6 +908,7 @@ VOID FW_FTGam::clear_votes()
      }
 }
 
+/* Get the question. */
 VOID FW_FTGam::get_question()
 {
      if (FW_qserv_active()) {
@@ -894,6 +930,7 @@ VOID FW_FTGam::get_question()
      }
 }
 
+/* Choose a fresh question for the room. */
 VOID FW_FTGam::new_question()
 {
      INT i;
@@ -922,9 +959,10 @@ VOID FW_FTGam::new_question()
      clear_votes();
 }
 
+/* Give the hint. */
 VOID FW_FTGam::give_hint()
 {
-     INT i,pos;
+     INT i,pos;  /* scan index and position */
 
      setmbk(msgbank);
      if (hint_count == 3) {
@@ -976,6 +1014,7 @@ VOID FW_FTGam::give_hint()
      }
 }
 
+/* Advance the game clock and pending round events. */
 VOID FW_FTGam::tick()
 {
      if (!restart) {
@@ -1010,9 +1049,10 @@ VOID FW_FTGam::tick()
      }
 }
 
+/* Display the personal best standings. */
 VOID FW_FTGam::show_best()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT i;
 
      prfmlt(FTATOP,PLACES);
@@ -1042,9 +1082,10 @@ VOID FW_FTGam::show_best()
      prfmlt(FTATPEND);
 }
 
+/* Display the high-score standings. */
 VOID FW_FTGam::show_high()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT i;
 
      if ((row=scores->get_first(2)) != NULL) {
@@ -1080,6 +1121,7 @@ VOID FW_FTGam::show_high()
      prfmlt(FTTOPEND,PLACES);
 }
 
+/* Count the connected players in the room. */
 INT FW_FTGam::count_players()
 {
      INT n=0;
@@ -1093,10 +1135,11 @@ INT FW_FTGam::count_players()
      return(n);
 }
 
+/* Scan the available entries. */
 VOID FW_FTGam::scan()
 {
      INT i;
-     CHAR doing[50];
+     CHAR doing[50];  /* doing text */
 
      prfmlt(FTSCNHDR);
      for (i=0 ; i < nterms ; i++) {
@@ -1127,6 +1170,7 @@ VOID FW_FTGam::scan()
      }
 }
 
+/* Display the available game commands. */
 VOID FW_FTGam::help()
 {
      prfmlt(FTHELP1);
@@ -1152,10 +1196,11 @@ VOID FW_FTGam::help()
      }
 }
 
+/* Show the game statistics. */
 VOID FW_FTGam::show_stats()
 {
      INT i;
-     CHAR num[10][12];
+     CHAR num[10][12];  /* entry number */
 
      for (i=0 ; i <= 9 ; i++) {
           stzcpy(num[i],l2as(((LONG *)stats)[i]),sizeof(num[i]));
@@ -1167,6 +1212,7 @@ VOID FW_FTGam::show_stats()
           l2as((mdstats[modnum].seconds+1800)/3600),l2as(mdstats[modnum].creds));
 }
 
+/* End the current question and advance the round. */
 VOID FW_FTGam::force_next()
 {
      hint_count=0;
@@ -1178,6 +1224,7 @@ VOID FW_FTGam::force_next()
      shocst("FW: Trivia: Sys Next","Farwest Trivia: %s: Sysop Next command used!",uacoff(usrnum)->userid);
 }
 
+/* Reset the stored state for the next use. */
 VOID FW_FTGam::clear()
 {
      INT i;
@@ -1193,9 +1240,10 @@ VOID FW_FTGam::clear()
      prfmlt(FTHGHCLR);
 }
 
+/* Show the configuration. */
 VOID FW_FTGam::show_config()
 {
-     CHAR *text;
+     CHAR *text;  /* message text */
 
      prfmlt(FT2SYSCF,keys.actcode,keys.crdrat,keys.agent,keys.enter,keys.talk,
           keys.play,keys.score,keys.edit,keys.error,keys.trivop,keys.sysop,
@@ -1221,6 +1269,7 @@ VOID FW_FTGam::show_config()
      prfmlt(FTCFG3);
 }
 
+/* Credit points for a correct reply. */
 VOID FW_FTGam::add_score()
 {
      if (count_players() >= options.numusr && haskey(keys.score)
@@ -1231,6 +1280,7 @@ VOID FW_FTGam::add_score()
      }
 }
 
+/* Count a vote to skip the current question. */
 VOID FW_FTGam::vote_next()
 {
      INT i;
@@ -1263,9 +1313,10 @@ VOID FW_FTGam::vote_next()
      out->tell_room();
 }
 
+/* Show the score. */
 VOID FW_FTGam::show_score(const CHAR *userid)
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
 
      if ((row=scores->find(userid)) != NULL) {
           if (onsysn(userid,TRUE)) {
@@ -1286,9 +1337,10 @@ VOID FW_FTGam::show_score(const CHAR *userid)
      }
 }
 
+/* Show the prizes. */
 VOID FW_FTGam::show_prizes()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT n=0;
 
      prfmlt(FTPAYHDR);
@@ -1303,10 +1355,11 @@ VOID FW_FTGam::show_prizes()
      prfmlt(FTPAYTLR);
 }
 
+/* Handle the score command. */
 VOID FW_FTGam::score_command()
 {
      INT i;
-     CHAR name[INPSIZ];
+     CHAR name[INPSIZ];  /* display name */
 
      memset(name,0,sizeof(name));
      for (i=2 ; i < margc ; i++) {
@@ -1323,11 +1376,12 @@ VOID FW_FTGam::score_command()
      }
 }
 
+/* Handle the category command. */
 VOID FW_FTGam::category_command()
 {
      INT i;
-     CHAR category[NAMELEN];
-     CHAR name[INPSIZ];
+     CHAR category[NAMELEN];  /* question category */
+     CHAR name[INPSIZ];  /* display name */
 
      memset(name,0,sizeof(name));
      for (i=2 ; i < margc ; i++) {
@@ -1352,6 +1406,7 @@ VOID FW_FTGam::category_command()
      }
 }
 
+/* Collect a report about a faulty question. */
 VOID FW_FTGam::error_report(LONG question,LONG detail)
 {
      struct question q;
@@ -1380,6 +1435,7 @@ VOID FW_FTGam::error_report(LONG question,LONG detail)
      }
 }
 
+/* Display question numbers. */
 VOID FW_FTGam::show_numbers()
 {
      prfmlt(FTAQNUMS,
@@ -1389,6 +1445,7 @@ VOID FW_FTGam::show_numbers()
           current.id == 0 ? "N/A" : current.category);
 }
 
+/* Process entry into the game. */
 VOID FW_FTGam::entry()
 {
      if (options.nxtavl) {
@@ -1403,9 +1460,10 @@ VOID FW_FTGam::entry()
      }
 }
 
+/* Continue the suspended game. */
 INT FW_FTGam::resume()
 {
-     INT handled=1;
+     INT handled=1;  /* request handled flag */
      struct question q;
 
      switch (usrptr->substt) {
@@ -1423,9 +1481,10 @@ INT FW_FTGam::resume()
      return(handled);
 }
 
+/* Dispatch a trivia command. */
 INT FW_FTGam::command()
 {
-     INT handled=1;
+     INT handled=1;  /* request handled flag */
      INT i;
 
      rstrin();
@@ -1685,11 +1744,12 @@ INT FW_FTGam::command()
      return(handled);
 }
 
+/* Dispatch the incoming client message by state. */
 INT FW_FTGam::mstate()
 {
-     INT handled=1;
+     INT handled=1;  /* request handled flag */
      struct question q;
-     struct question before;
+     struct question before;  /* prior value */
 
      switch (usrptr->substt) {
      case FTERRMSG:
@@ -1759,6 +1819,7 @@ INT FW_FTGam::mstate()
      return(handled);
 }
 
+/* Process departure from the game. */
 VOID FW_FTGam::exit()
 {
      if (checker->check(keys.actcode)) {
@@ -1774,6 +1835,7 @@ VOID FW_FTGam::exit()
      clrmlt();
 }
 
+/* Initialize the newly connected terminal. */
 INT FW_FTGam::logon()
 {
      setmbk(msgbank);
@@ -1784,16 +1846,18 @@ INT FW_FTGam::logon()
      return(0);
 }
 
+/* Handle a dropped connection. */
 VOID FW_FTGam::hangup()
 {
      rounds[usrnum].score=0;
 }
 
+/* Award host credits for a prize place. */
 VOID FW_FTGam::pay_credits()
 {
-     struct ftscore *row;
+     struct ftscore *row;  /* screen row */
      INT i;
-     INT savusn;
+     INT savusn;  /* terminal number to restore */
 
      if (options.payout && (row=scores->get_first(1)) != NULL) {
           savusn=usrnum;
@@ -1818,13 +1882,14 @@ VOID FW_FTGam::pay_credits()
 #define HGHTXT "FW_FTHGH.TXT"       /* scores of the previous periods      */
 #define HGHOLD "FW_FTHGH.T-T"       /* its old version                     */
 
+/* Write the high scores. */
 VOID FW_FTGam::write_high_scores()
 {
-     FILE *fp;
-     FILE *old;
-     struct ftscore *row;
+     FILE *fp;  /* open stream */
+     FILE *old;  /* previous value */
+     struct ftscore *row;  /* screen row */
      INT i;
-     CHAR line[256];
+     CHAR line[256];  /* text buffer */
 
      if (rename(HGHTXT,HGHOLD) == -1) {
           write_log(PRODUCT,VERSION,"FW_FTGam::write_high_scores(): Could not rename \"%s\" to \"%s\"!",HGHTXT,HGHOLD);
@@ -1893,9 +1958,10 @@ VOID FW_FTGam::write_high_scores()
      }
 }
 
+/* Run the daily maintenance callback. */
 VOID FW_FTGam::midnight()
 {
-     INT date=today();
+     INT date=today();  /* calendar date */
 
      usrnum=-2;
      if (options.veraud) {
@@ -1948,12 +2014,14 @@ VOID FW_FTGam::midnight()
      shocst("FW: " PRODUCT ": High Clear!","FW: " PRODUCT ": High scores cleared!");
 }
 
+/* Delete the account from the game records. */
 VOID FW_FTGam::drop(const CHAR *userid)
 {
      if (!scores->drop(userid)) {
      }
 }
 
+/* Release the trivia round state. */
 FW_FTGam::~FW_FTGam()
 {
      if (options.veraud) {

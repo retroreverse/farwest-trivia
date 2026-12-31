@@ -1,3 +1,4 @@
+/* Farwest Trivia DOS and NT module and terminal routines. */
 #ifdef GCWINNT
 /* FW_FTRIV.CPP: the module: a teleconference around the trivia game. */
 #include <windows.h>
@@ -51,7 +52,7 @@
 struct infmsg {                     /* reply: may enter, and a text        */
      SHORT ok;                      /*   VBTRUE when they may              */
      SHORT show;                    /*   VBTRUE when there is a text       */
-     CHAR text[INFLEN];
+     CHAR text[INFLEN];  /* message text */
 };
 #else
 /* Results of findUser() */
@@ -69,38 +70,38 @@ struct setmsg {                     /* reply: settings                     */
 };
 #else
 /* Answers to the client ----------------------------------------------------------------------- */
-struct Entry { int ok; int message; char text[PREFLEN]; };
-struct General { int actions, nextAllowed, payPrizes; };
-struct Sent { int right; long now, score, best; int message; char text[256]; };
-struct Messages { char enter[PREFLEN], exit[PREFLEN], hangup[PREFLEN]; };
-struct Reply { int ok; char text[256]; };
-struct Profile { int ok; char text[512]; };
+struct Entry { int ok; int message; char text[PREFLEN]; };  /* entry permission and optional notice */
+struct General { int actions, nextAllowed, payPrizes; };  /* action words, skip permission and prize setting */
+struct Sent { int right; long now, score, best; int message; char text[256]; };  /* answer result, point totals and response text */
+struct Messages { char enter[PREFLEN], exit[PREFLEN], hangup[PREFLEN]; };  /* arrival, departure and disconnect announcements */
+struct Reply { int ok; char text[256]; };  /* status and response text */
+struct Profile { int ok; char text[512]; };  /* status and profile text */
 #endif
 
 #ifdef GCWINNT
 struct sndmsg {                     /* reply: something said               */
      SHORT right;                   /*   as the reply to an answer         */
-     LONG session;
-     LONG score;
-     LONG best;
+     LONG session;  /* current terminal state */
+     LONG score;  /* points earned */
+     LONG best;  /* personal best score */
      SHORT failed;                  /*   VBTRUE when it was not sent       */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct prfmsg {                     /* the preferences of the user         */
-     CHAR entry[PRFSIZ];
-     CHAR exit[PRFSIZ];
-     CHAR hangup[PRFSIZ];
+     CHAR entry[PRFSIZ];  /* arrival message */
+     CHAR exit[PRFSIZ];  /* departure message */
+     CHAR hangup[PRFSIZ];  /* lost carrier message */
 };
 
 struct okmsg {                      /* reply: worked, or a text            */
      SHORT ok;                      /*   VBTRUE when it worked             */
-     CHAR text[TXTLEN];
+     CHAR text[TXTLEN];  /* message text */
 };
 
 struct sysmsg {                     /* reply: somebody's preferences       */
-     SHORT ok;
-     CHAR text[PRFLEN];
+     SHORT ok;  /* success flag */
+     CHAR text[PRFLEN];  /* message text */
 };
 
 GBOOL ftrivlon(VOID);
@@ -158,6 +159,7 @@ struct agent ftrivagt={             /* interface to the client             */
      FTRIV_abort
 };
 
+/* Remove the disconnected player from the room. */
 VOID lost_carrier(VOID)
 {
      ftrivhup();
@@ -176,13 +178,14 @@ void EXPORT INIT__FW_FTRIV();
 }
 
 #ifdef GCWINNT
+/* Find the player. */
 INT find_player(INT *arg)
 {
      INT i;
-     INT who;
-     INT count;
-     INT result=0;
-     CHAR name[INPSIZ];
+     INT who;  /* player identification text */
+     INT count;  /* number of entries */
+     INT result=0;  /* operation status */
+     CHAR name[INPSIZ];  /* display name */
 #else
 GBOOL logonUser();
 GBOOL mainInput();
@@ -257,17 +260,18 @@ struct module trivia = {
     "", logonUser, mainInput, statusInput, injected, logoffUser, hangupUser, cleanup,
     deleteAccount, finish
 };
-GTCInfo **users;
-FW_Out   *out;
-FW_FTGam *game;
-FW_TPref *prefs;
-FW_ACode *acode;
-HMCVFILE mcv;
-Level3 keys;
-Level4 config;
-Score *scoreTable;
-static struct agent agent = { "FW_FTRIV", agentRead, agentWrite, agentDone, agentAbort };
+GTCInfo **users;  /* terminal records */
+FW_Out   *out;  /* room output service */
+FW_FTGam *game;  /* active game object */
+FW_TPref *prefs;  /* player preferences */
+FW_ACode *acode;  /* registration checker */
+HMCVFILE mcv;  /* module message catalog */
+Level3 keys;  /* module access settings */
+Level4 config;  /* game configuration */
+Score *scoreTable;  /* player high scores */
+static struct agent agent = { "FW_FTRIV", agentRead, agentWrite, agentDone, agentAbort };  /* client data callbacks */
 
+/* Run hangup processing for the disconnected user. */
 static void disconnected()
 {
     hangupUser();
@@ -275,19 +279,21 @@ static void disconnected()
 }
 
 #ifdef GCWINNT
+/* Set the forgotten flag for this user. */
 INT forget(VOID)
 #else
 /* The user named by the words from *where on; the name may have more words than one. */
+/* Find the user. */
 int findUser(int *where)
 #endif
 {
 #ifdef GCWINNT
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 #else
-    int found, matches, result, i;
-    char name[256];
+    int found, matches, result, i;  /* player lookup and match count */
+    char name[256];  /* display name */
 #endif
 
 #ifdef GCWINNT
@@ -358,17 +364,19 @@ int findUser(int *where)
 }
 
 #ifdef GCWINNT
+/* Clear the forgotten flag for this user. */
 INT remember(VOID)
 #else
+/* Mark the selected participant as forgotten. */
 int forgetUser()
 #endif
 {
 #ifdef GCWINNT
-     INT done=0;
-     INT arg=1;
-     INT who=find_player(&arg);
+     INT done=0;  /* completion flag */
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
 #else
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 #endif
 
 #ifdef GCWINNT
@@ -415,17 +423,19 @@ int forgetUser()
 }
 
 #ifdef GCWINNT
+/* Set the ignore flag for this user. */
 INT ignore(VOID)
 #else
+/* Remove the forgotten flag for the selected participant. */
 int rememberUser()
 #endif
 {
 #ifdef GCWINNT
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 #else
-    int done = 0, where = 1, other;
+    int done = 0, where = 1, other;  /* completion flag */
 #endif
 
 #ifdef GCWINNT
@@ -473,17 +483,19 @@ int rememberUser()
 }
 
 #ifdef GCWINNT
+/* Clear the ignore flag for this user. */
 INT notice(VOID)
 #else
+/* Suppress messages from the selected participant. */
 int ignoreUser()
 #endif
 {
 #ifdef GCWINNT
-     INT arg=1;
-     INT who=find_player(&arg);
-     INT done=0;
+     INT arg=1;  /* command argument */
+     INT who=find_player(&arg);  /* player identification text */
+     INT done=0;  /* completion flag */
 #else
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 #endif
 
 #ifdef GCWINNT
@@ -532,20 +544,22 @@ int ignoreUser()
 }
 
 #ifdef GCWINNT
+/* Handle the enter request. */
 VOID enter_request(VOID)
 #else
+/* Resume messages from the selected participant. */
 int noticeUser()
 #endif
 {
 #ifdef GCWINNT
-     struct flddef infmsgFDA[] = {
+     struct flddef infmsgFDA[] = {  /* client field layout for infmsg */
           { CVTFLD_SHORT, 2,      fldoff(infmsg,ok),   NULL },
           { CVTFLD_CHAR,  INFLEN, fldoff(infmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct infmsg *reply=(struct infmsg *)rsptmp;
+     struct infmsg *reply=(struct infmsg *)rsptmp;  /* client response */
 #else
-    int where = 1, other, done;
+    int where = 1, other, done;  /* input word position */
 #endif
 
 #ifdef GCWINNT
@@ -614,22 +628,24 @@ int noticeUser()
 }
 
 #ifdef GCWINNT
+/* Handle the exit request. */
 VOID exit_request(VOID)
 #else
 /* Client/server requests ---------------------------------------------------------------------- */
+/* Send the entry response to the client. */
 static void sendEntry()
 #endif
 {
 #ifdef GCWINNT
-     struct flddef infmsgFDA[] = {
+     struct flddef infmsgFDA[] = {  /* client field layout for infmsg */
           { CVTFLD_SHORT, 2,      fldoff(infmsg,ok),   NULL },
           { CVTFLD_CHAR,  INFLEN, fldoff(infmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct infmsg *reply=(struct infmsg *)rsptmp;
+     struct infmsg *reply=(struct infmsg *)rsptmp;  /* client response */
 #else
-    Entry *reply;
-    struct flddef fields[] = {
+    Entry *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 2, 0, NULL }, { CVTFLD_CHAR, PREFLEN, 4, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -706,20 +722,22 @@ static void sendEntry()
 }
 
 #ifdef GCWINNT
+/* Handle the settings request. */
 VOID settings_request(VOID)
 #else
+/* Send the exit response to the client. */
 static void sendExit()
 #endif
 {
 #ifdef GCWINNT
-     struct flddef setmsgFDA[] = {
+     struct flddef setmsgFDA[] = {  /* client field layout for setmsg */
           { CVTFLD_SHORT, 3, fldoff(setmsg,actions), NULL },
           { CVTFLD_END,   0, 0,                      NULL }
      };
-     struct setmsg *reply=(struct setmsg *)rsptmp;
+     struct setmsg *reply=(struct setmsg *)rsptmp;  /* client response */
 #else
-    Entry *reply;
-    struct flddef fields[] = {
+    Entry *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 2, 0, NULL }, { CVTFLD_CHAR, PREFLEN, 4, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -763,25 +781,27 @@ static void sendExit()
 }
 
 #ifdef GCWINNT
+/* Send a message to the selected recipients. */
 VOID say_request(CHAR *value)
 #else
+/* Send the general room settings. */
 static void sendGeneral()
 #endif
 {
 #ifdef GCWINNT
-     struct flddef sndmsgFDA[] = {
+     struct flddef sndmsgFDA[] = {  /* client field layout for sndmsg */
           { CVTFLD_SHORT, 1,      fldoff(sndmsg,right),   NULL },
           { CVTFLD_LONG,  3,      fldoff(sndmsg,session), NULL },
           { CVTFLD_SHORT, 1,      fldoff(sndmsg,failed),  NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(sndmsg,text),    NULL },
           { CVTFLD_END,   0,      0,                      NULL }
      };
-     INT arg;
-     CHAR *action;
-     struct sndmsg reply;
+     INT arg;  /* command argument */
+     CHAR *action;  /* action word */
+     struct sndmsg reply;  /* client response */
 #else
-    General *reply;
-    struct flddef fields[] = {
+    General *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 3, 0, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -836,18 +856,20 @@ static void sendGeneral()
 }
 
 #ifdef GCWINNT
+/* Get the messages. */
 VOID get_messages(VOID)
 #else
+/* Process the client talk request. */
 static void clientTalk(char *value)
 #endif
 {
 #ifdef GCWINNT
-     struct prfmsg *reply=(struct prfmsg *)rsptmp;
+     struct prfmsg *reply=(struct prfmsg *)rsptmp;  /* client response */
 #else
-    int where;
-    char *action;
-    Sent reply;
-    struct flddef fields[] = {
+    int where;  /* input word position */
+    char *action;  /* action word */
+    Sent reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_LONG, 3, 2, NULL }, { CVTFLD_SHORT, 1, 14, NULL },
         { CVTFLD_CHAR, 256, 16, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
@@ -898,8 +920,10 @@ static void clientTalk(char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the client read callback. */
 VOID FTRIV_read(INT reqid,struct saunam *dpknam)
 #else
+/* Send the messages. */
 static void sendMessages()
 #endif
 {
@@ -936,7 +960,7 @@ static void sendMessages()
      }
      rstmbk();
 #else
-    Messages *reply;
+    Messages *reply;  /* client response */
 
     reply = (Messages *)rsptmp;
     memset(reply, 0, sizeof(Messages));
@@ -951,18 +975,20 @@ static void sendMessages()
 }
 
 #ifdef GCWINNT
+/* Handle the forget request. */
 VOID forget_request(UINT length,CHAR *value)
 #else
+/* Handle the client read callback. */
 void agentRead(int direction, struct saunam *dpk)
 #endif
 {
 #ifdef GCWINNT
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 
      memset(reply,0,sizeof(struct okmsg));
      b2ccvt(value,length+1);
@@ -1011,21 +1037,23 @@ void agentRead(int direction, struct saunam *dpk)
 }
 
 #ifdef GCWINNT
+/* Handle the remember request. */
 VOID remember_request(UINT length,CHAR *value)
 #else
+/* Process the client forget request. */
 static void clientForget(USHORT length, char *value)
 #endif
 {
 #ifdef GCWINNT
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 #else
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -1061,21 +1089,23 @@ static void clientForget(USHORT length, char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the ignore request. */
 VOID ignore_request(UINT length,CHAR *value)
 #else
+/* Process the client remember request. */
 static void clientRemember(USHORT length, char *value)
 #endif
 {
 #ifdef GCWINNT
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 #else
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -1111,21 +1141,23 @@ static void clientRemember(USHORT length, char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the notice request. */
 VOID notice_request(UINT length,CHAR *value)
 #else
+/* Process the client ignore request. */
 static void clientIgnore(USHORT length, char *value)
 #endif
 {
 #ifdef GCWINNT
-     struct flddef okmsgFDA[] = {
+     struct flddef okmsgFDA[] = {  /* client field layout for okmsg */
           { CVTFLD_SHORT, 1,      fldoff(okmsg,ok),   NULL },
           { CVTFLD_CHAR,  TXTLEN, fldoff(okmsg,text), NULL },
           { CVTFLD_END,   0,      0,                  NULL }
      };
-     struct okmsg *reply=(struct okmsg *)rsptmp;
+     struct okmsg *reply=(struct okmsg *)rsptmp;  /* client response */
 #else
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 #endif
@@ -1161,8 +1193,10 @@ static void clientIgnore(USHORT length, char *value)
 }
 
 #ifdef GCWINNT
+/* Set the messages. */
 VOID set_messages(struct prfmsg *value)
 #else
+/* Process the client notice request. */
 static void clientNotice(USHORT length, char *value)
 #endif
 {
@@ -1178,8 +1212,8 @@ static void clientNotice(USHORT length, char *value)
      prefs->set_hangup(usaptr->userid,value->hangup);
      rsp2write(TRUE,0,NULL,NULL);
 #else
-    Reply *reply;
-    struct flddef fields[] = {
+    Reply *reply;  /* client response */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 256, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -1200,21 +1234,23 @@ static void clientNotice(USHORT length, char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the profile request. */
 VOID profile_request(CHAR *value)
 #else
+/* Set the messages. */
 static void setMessages(char *value)
 #endif
 {
 #ifdef GCWINNT
-     struct flddef sysmsgFDA[] = {
+     struct flddef sysmsgFDA[] = {  /* client field layout for sysmsg */
           { CVTFLD_SHORT, 1,      fldoff(sysmsg,ok),   NULL },
           { CVTFLD_CHAR,  PRFLEN, fldoff(sysmsg,text), NULL },
           { CVTFLD_END,   0,      0,                   NULL }
      };
-     struct sysmsg *reply=(struct sysmsg *)rsptmp;
-     CHAR userid[UIDSIZ];
+     struct sysmsg *reply=(struct sysmsg *)rsptmp;  /* client response */
+     CHAR userid[UIDSIZ];  /* BBS account name */
 #else
-    Messages *messages;
+    Messages *messages;  /* player announcement settings */
 #endif
 
 #ifdef GCWINNT
@@ -1254,8 +1290,10 @@ static void setMessages(char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the client write callback. */
 VOID FTRIV_write(struct saunam *dpknam,USHORT length,VOID *value)
 #else
+/* Process the client profile request. */
 static void clientProfile(char *value)
 #endif
 {
@@ -1305,9 +1343,9 @@ static void clientProfile(char *value)
      }
      rstmbk();
 #else
-    Profile *reply;
-    char userid[UIDSIZ];
-    struct flddef fields[] = {
+    Profile *reply;  /* client response */
+    char userid[UIDSIZ];  /* BBS account name */
+    struct flddef fields[] = {  /* fields table */
         { CVTFLD_SHORT, 1, 0, NULL }, { CVTFLD_CHAR, 512, 2, NULL }, { CVTFLD_END, 0, 0, NULL }
     };
 
@@ -1335,8 +1373,10 @@ static void clientProfile(char *value)
 }
 
 #ifdef GCWINNT
+/* Handle the client done callback. */
 VOID FTRIV_done(VOID)
 #else
+/* Handle the client write callback. */
 void agentWrite(struct saunam *dpk, USHORT length, void *value)
 {
     setmbk(mcv);
@@ -1385,23 +1425,28 @@ void agentWrite(struct saunam *dpk, USHORT length, void *value)
     rstmbk();
 }
 
+/* Handle the client done callback. */
 void agentDone()
 #endif
 {
 }
 
 #ifdef GCWINNT
+/* Handle the client abort callback. */
 VOID FTRIV_abort(VOID)
 #else
+/* Handle the client abort callback. */
 void agentAbort()
 #endif
 {
 }
 
 #ifdef GCWINNT
+/* Reload the trivia configuration. */
 extern "C" VOID EXPORT reload__fw_ftriv(VOID)
 #else
 /* Calls for other modules --------------------------------------------------------------------- */
+/* Reload the trivia configuration. */
 void EXPORT RELOAD__FW_FTRIV()
 #endif
 {
@@ -1423,8 +1468,10 @@ void EXPORT RELOAD__FW_FTRIV()
 }
 
 #ifdef GCWINNT
+/* Handle the FORGET teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_forget(INT unum,INT other)
 #else
+/* Handle the FORGET teleconference callback. */
 void EXPORT FW_FTRIV_FORGET(int chan, int other)
 #endif
 {
@@ -1436,8 +1483,10 @@ void EXPORT FW_FTRIV_FORGET(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Handle the REMEMBER teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_remember(INT unum,INT other)
 #else
+/* Handle the REMEMBER teleconference callback. */
 void EXPORT FW_FTRIV_REMEMBER(int chan, int other)
 #endif
 {
@@ -1449,8 +1498,10 @@ void EXPORT FW_FTRIV_REMEMBER(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Handle the FORGOTTEN teleconference callback. */
 extern "C" INT EXPORT FW_ftriv_forgotten(INT unum,INT other)
 #else
+/* Handle the FORGOTTEN teleconference callback. */
 int EXPORT FW_FTRIV_FORGOTTEN(int chan, int other)
 #endif
 {
@@ -1462,8 +1513,10 @@ int EXPORT FW_FTRIV_FORGOTTEN(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Handle the IGNORE teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_ignore(INT unum,INT other)
 #else
+/* Handle the IGNORE teleconference callback. */
 void EXPORT FW_FTRIV_IGNORE(int chan, int other)
 #endif
 {
@@ -1475,8 +1528,10 @@ void EXPORT FW_FTRIV_IGNORE(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Handle the NOTICE teleconference callback. */
 extern "C" VOID EXPORT FW_ftriv_notice(INT unum,INT other)
 #else
+/* Handle the NOTICE teleconference callback. */
 void EXPORT FW_FTRIV_NOTICE(int chan, int other)
 #endif
 {
@@ -1488,8 +1543,10 @@ void EXPORT FW_FTRIV_NOTICE(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Handle the IGNORED teleconference callback. */
 extern "C" INT EXPORT FW_ftriv_ignored(INT unum,INT other)
 #else
+/* Handle the IGNORED teleconference callback. */
 int EXPORT FW_FTRIV_IGNORED(int chan, int other)
 #endif
 {
@@ -1501,9 +1558,11 @@ int EXPORT FW_FTRIV_IGNORED(int chan, int other)
 }
 
 #ifdef GCWINNT
+/* Advance the game clock and pending round events. */
 VOID tick(VOID)
 #else
 /* Start --------------------------------------------------------------------------------------- */
+/* Advance the round timer and check for scheduled hints. */
 void gameTick()
 #endif
 {
@@ -1515,8 +1574,10 @@ void gameTick()
 }
 
 #ifdef GCWINNT
+/* Finish setup after the host loads the other modules. */
 VOID delayed_init(VOID)
 #else
+/* Finish setup after the host loads the other modules. */
 static void delayedInit()
 #endif
 {
@@ -1559,8 +1620,10 @@ static void delayedInit()
 }
 
 #ifdef GCWINNT
+/* Register the trivia module and prepare the game services. */
 extern "C" VOID EXPORT init__fw_ftriv(VOID)
 #else
+/* Register the trivia module and prepare the game services. */
 void EXPORT INIT__FW_FTRIV()
 #endif
 {
@@ -1620,9 +1683,11 @@ void EXPORT INIT__FW_FTRIV()
 }
 
 #ifdef GCWINNT
+/* Enumerate players visible to the caller. */
 INT visible_players(VOID)
 #else
 /* The talker ---------------------------------------------------------------------------------- */
+/* Count the connected players in the room. */
 int countUsers()
 #endif
 {
@@ -1630,7 +1695,7 @@ int countUsers()
      INT n=0;
      INT i;
 #else
-    int count = 0, i;
+    int count = 0, i;  /* number of entries */
 #endif
 
 #ifdef GCWINNT
@@ -1651,18 +1716,20 @@ int countUsers()
 }
 
 #ifdef GCWINNT
+/* List participants hidden from ordinary users. */
 VOID list_invisible(VOID)
 #else
 /* An invisible user is not among the users counted. */
+/* List hidden players in the room. */
 void whosHereInvisible()
 #endif
 {
 #ifdef GCWINNT
-     INT count;
+     INT count;  /* number of entries */
      INT i;
      INT n;
 #else
-    int total, i, shown;
+    int total, i, shown;  /* player count and entries displayed */
 #endif
 
 #ifdef GCWINNT
@@ -1732,17 +1799,19 @@ void whosHereInvisible()
 }
 
 #ifdef GCWINNT
+/* List participants visible to the caller. */
 VOID list_visible(VOID)
 #else
+/* List visible players in the room. */
 void whosHereVisible()
 #endif
 {
 #ifdef GCWINNT
-     INT count;
+     INT count;  /* number of entries */
      INT i;
      INT n;
 #else
-    int total, i, shown;
+    int total, i, shown;  /* player count and entries displayed */
 #endif
 
 #ifdef GCWINNT
@@ -1811,8 +1880,10 @@ void whosHereVisible()
 }
 
 #ifdef GCWINNT
+/* List the players. */
 VOID list_players(VOID)
 #else
+/* List the players in the room. */
 void whosHere()
 #endif
 {
@@ -1834,8 +1905,10 @@ void whosHere()
 }
 
 #ifdef GCWINNT
+/* Redisplay the active player prompt. */
 VOID prompt_player(VOID)
 #else
+/* Restore the player after returning to the game. */
 void reenter()
 #endif
 {
@@ -1853,21 +1926,23 @@ void reenter()
 }
 
 #ifdef GCWINNT
+/* List the actions. */
 INT list_actions(VOID)
 #else
 /* The next lines of the action word list, three words in a line. */
+/* List the actions. */
 int listActions()
 #endif
 {
 #ifdef GCWINNT
      INT n=0;
-     INT done=0;
-     CHAR *action;
-     CHAR name[3][ACTLEN];
+     INT done=0;  /* completion flag */
+     CHAR *action;  /* action word */
+     CHAR name[3][ACTLEN];  /* display name */
 #else
-    char *word;
+    char *word;  /* current input word */
     int n = 0, done = 0;
-    char words[3][24];
+    char words[3][24];  /* words text */
 #endif
 
 #ifdef GCWINNT
@@ -1930,17 +2005,19 @@ listed:
 }
 
 #ifdef GCWINNT
+/* Display the stored player preferences. */
 VOID view_preferences(VOID)
 #else
+/* Display the selected player profile. */
 void viewProfile()
 #endif
 {
 #ifdef GCWINNT
      INT i;
-     CHAR name[INPSIZ];
+     CHAR name[INPSIZ];  /* display name */
 #else
     int i;
-    char userid[256];
+    char userid[256];  /* BBS account name */
 #endif
 
 #ifdef GCWINNT
@@ -1986,18 +2063,20 @@ void viewProfile()
 }
 
 #ifdef GCWINNT
+/* Send a private message to a player. */
 VOID whisper(INT arg)
 #else
 /* "/user text": only that user sees it. */
+/* Send a private message to a player. */
 void whisper(int where)
 #endif
 {
 #ifdef GCWINNT
-     INT who;
-     CHAR text[INPSIZ];
+     INT who;  /* player identification text */
+     CHAR text[INPSIZ];  /* message text */
 #else
-    int other;
-    char text[256];
+    int other;  /* other participant */
+    char text[256];  /* message text */
 #endif
 
 #ifdef GCWINNT
@@ -2067,19 +2146,21 @@ void whisper(int where)
 }
 
 #ifdef GCWINNT
+/* Address output to a single recipient. */
 VOID direct(VOID)
 #else
 /* ">user text": to that user, but everyone sees it. */
+/* Address output to a single recipient. */
 void direct()
 #endif
 {
 #ifdef GCWINNT
-     INT who;
-     INT arg=0;
-     CHAR text[INPSIZ];
+     INT who;  /* player identification text */
+     INT arg=0;  /* command argument */
+     CHAR text[INPSIZ];  /* message text */
 #else
-    int other, where = 0;
-    char text[256];
+    int other, where = 0;  /* recipient and input cursor */
+    char text[256];  /* message text */
 #endif
 
 #ifdef GCWINNT
@@ -2157,22 +2238,24 @@ void direct()
 }
 
 #ifdef GCWINNT
+/* Expand and deliver an action word. */
 VOID do_action(CHAR *action,INT arg)
 #else
 /* An action word, alone, with a user, or with "all", and maybe text of the user's own. */
+/* Expand and deliver an action word. */
 void doAction(char *action, int where)
 #endif
 {
 #ifdef GCWINNT
-     INT start;
+     INT start;  /* starting position */
      INT n;
-     INT who;
+     INT who;  /* player identification text */
      CHAR *s;
-     CHAR text[INPSIZ];
+     CHAR text[INPSIZ];  /* message text */
 #else
-    int start, other;
-    char *text;
-    char words[256];
+    int start, other;  /* first word and recipient */
+    char *text;  /* message text */
+    char words[256];  /* words text */
 #endif
 
 #ifdef GCWINNT
@@ -2476,8 +2559,10 @@ void doAction(char *action, int where)
 }
 
 #ifdef GCWINNT
+/* Begin a paged list. */
 VOID start_list(VOID)
 #else
+/* Begin a paged list. */
 void startList()
 #endif
 {
@@ -2511,8 +2596,10 @@ void startList()
 }
 
 #ifdef GCWINNT
+/* Prepare a terminal at logon. */
 GBOOL ftrivlon(VOID)
 #else
+/* Initialize the terminal at signon. */
 GBOOL logonUser()
 #endif
 {
@@ -2524,16 +2611,18 @@ GBOOL logonUser()
 }
 
 #ifdef GCWINNT
+/* Route the player message to the room. */
 INT talk(VOID)
 #else
 /* What the user typed goes to the others; 1 if the user was thrown off for the language in it. */
+/* Route the player message to the room. */
 int talk()
 #endif
 {
 #ifdef GCWINNT
-     INT gone=0;
+     INT gone=0;  /* departure indicator */
 #else
-    int off = 0;
+    int off = 0;  /* buffer offset */
 #endif
 
 #ifdef GCWINNT
@@ -2626,8 +2715,10 @@ int talk()
 }
 
 #ifdef GCWINNT
+/* Detach the player from the game. */
 VOID leave(VOID)
 #else
+/* Detach the player from the game. */
 void leave()
 #endif
 {
@@ -2655,17 +2746,19 @@ void leave()
 }
 
 #ifdef GCWINNT
+/* Dispatch terminal input to the game. */
 GBOOL ftrivinp(VOID)
 #else
+/* Dispatch a line of terminal input. */
 GBOOL mainInput()
 #endif
 {
 #ifdef GCWINNT
-     INT arg;
-     CHAR *action;
+     INT arg;  /* command argument */
+     CHAR *action;  /* action word */
 #else
-    char *action;
-    int where;
+    char *action;  /* action word */
+    int where;  /* input word position */
 #endif
 
 #ifdef GCWINNT
@@ -3421,8 +3514,10 @@ GBOOL mainInput()
 }
 
 #ifdef GCWINNT
+/* Process input injected by the host. */
 GBOOL ftrivinj(VOID)
 #else
+/* Handle an injected event. */
 GBOOL injected()
 #endif
 {
@@ -3434,8 +3529,10 @@ GBOOL injected()
 }
 
 #ifdef GCWINNT
+/* Dispatch a host status event to the game. */
 VOID ftrivsts(VOID)
 #else
+/* Dispatch the host status event. */
 void statusInput()
 #endif
 {
@@ -3480,14 +3577,16 @@ void statusInput()
 }
 
 #ifdef GCWINNT
+/* Clean up the terminal after carrier loss. */
 VOID ftrivhup(VOID)
 #else
+/* Clean up after a dropped connection. */
 void hangupUser()
 #endif
 {
 #ifdef GCWINNT
      INT i;
-     GTCInfo *info;
+     GTCInfo *info;  /* terminal information */
 #else
     int i;
 #endif
@@ -3531,13 +3630,15 @@ void hangupUser()
 }
 
 #ifdef GCWINNT
+/* Release player state at logoff. */
 SHORT ftrivlof(VOID)
 #else
+/* Clean up the session at signoff. */
 GBOOL logoffUser()
 #endif
 {
 #ifdef GCWINNT
-     GTCInfo *info=players[usrnum];
+     GTCInfo *info=players[usrnum];  /* terminal information */
 
      memset(info->bits,0,nterms);
      info->status=0;
@@ -3550,8 +3651,10 @@ GBOOL logoffUser()
 }
 
 #ifdef GCWINNT
+/* Perform midnight maintenance. */
 VOID ftrivmcu(VOID)
 #else
+/* Release game resources. */
 void cleanup()
 #endif
 {
@@ -3563,8 +3666,10 @@ void cleanup()
 }
 
 #ifdef GCWINNT
+/* Remove stored data for a deleted account. */
 VOID ftrivdla(CHAR *userid)
 #else
+/* Delete the account. */
 void deleteAccount(char *userid)
 #endif
 {
@@ -3578,8 +3683,10 @@ void deleteAccount(char *userid)
 }
 
 #ifdef GCWINNT
+/* Release the trivia services at shutdown. */
 VOID ftrivfin(VOID)
 #else
+/* Complete the pending operation. */
 void finish()
 #endif
 {

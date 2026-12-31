@@ -6,6 +6,7 @@
 #include "fw.h"
 #endif
 
+/* Initialize the random number source. */
 FW_Rnd::FW_Rnd()
 {
 #ifdef GCWINNT
@@ -16,8 +17,10 @@ FW_Rnd::FW_Rnd()
 }
 
 #ifdef GCWINNT
+/* Initialize the random number source. */
 FW_Rnd::FW_Rnd(USHORT start)
 #else
+/* Initialize the random number source. */
 FW_Rnd::FW_Rnd(int seed)
 #endif
 {
@@ -29,8 +32,10 @@ FW_Rnd::FW_Rnd(int seed)
 }
 
 #ifdef GCWINNT
+/* Return the next pseudorandom value. */
 INT FW_Rnd::next()
 #else
+/* Return the next pseudorandom value. */
 unsigned FW_Rnd::next()
 #endif
 {
@@ -42,9 +47,11 @@ unsigned FW_Rnd::next()
 }
 
 #ifdef GCWINNT
+/* Require no additional cleanup on destruction. */
 FW_Rnd::~FW_Rnd()
 {
 }
 #else
+/* Require no additional cleanup on destruction. */
 FW_Rnd::~FW_Rnd() { }
 #endif

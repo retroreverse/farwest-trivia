@@ -5,10 +5,11 @@
 
 #define NAMSIZ 80                   /* size of the names below             */
 
-static CHAR logname[NAMSIZ]="FW_LOG.LOG";
-static CHAR support[NAMSIZ]="Farwest BBS";
-static INT opened=0;
+static CHAR logname[NAMSIZ]="FW_LOG.LOG";  /* logname text */
+static CHAR support[NAMSIZ]="Farwest BBS";  /* support text */
+static INT opened=0;  /* file open flag */
 
+/* Check for the named file. */
 static INT file_exists(const CHAR *fname)
 {
      if (access(fname,4) == 0) {
@@ -17,11 +18,13 @@ static INT file_exists(const CHAR *fname)
      return(0);
 }
 
+/* Copy the name within the destination limit. */
 static VOID copy_name(CHAR *dst,const CHAR *src,INT size)
 {
      stzcpy(dst,src,size);
 }
 
+/* Open the log. */
 VOID open_log(const CHAR *fname,const CHAR *vendor)
 {
      if (!opened) {
@@ -31,11 +34,12 @@ VOID open_log(const CHAR *fname,const CHAR *vendor)
      opened=1;
 }
 
+/* Append a formatted support log entry. */
 INT write_log(const CHAR *product,const CHAR *version,const CHAR *fmt,...)
 {
-     static CHAR buffer[512];
+     static CHAR buffer[512];  /* working storage */
      va_list ap;
-     FILE *fp;
+     FILE *fp;  /* open stream */
      INT rc;
 
      if (file_exists(logname)) {
@@ -75,6 +79,7 @@ INT write_log(const CHAR *product,const CHAR *version,const CHAR *fmt,...)
      return(rc);
 }
 
+/* Close the log. */
 VOID close_log()
 {
      if (opened) {
