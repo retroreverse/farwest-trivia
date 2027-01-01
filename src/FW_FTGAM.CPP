@@ -3604,13 +3604,14 @@ int FW_FTGam::reply()
 #endif
                     }
                     else {
-#line 1885
 #ifdef GCWINNT
+#line 1885
                          write_log(PRODUCT,VERSION,"%s FW_FTGam::mstate(): line %d: %s is not a valid ID or Forum name.",__FILE__,__LINE__,options.errid);
                          FW_msg_send_mailmsg("Sysop",PRODUCT,"Bad Error Userid",FTBADID,options.errid,NULL);
                          shocst("FW: Trivia: Error Report","%1.18s tried to reported an error to userid: %s",usaptr->userid,options.errid);
                          prfmlt(FTERRUN);
 #else
+#line 1885
                         writeLog(FW_NAME, FW_VERSION, "%s FW_FTGam::mstate(): line %d: %s is not a valid ID or Forum name.", __FILE__, __LINE__, config.errorUser);
                         FW_MSG_SEND_MAILMSG("Sysop", FW_NAME, "Bad Error Userid", FTBADID, config.errorUser, 0);
                         shocst("FW: Trivia: Error Report", "%1.18s tried to reported an error to userid: %s", usaptr->userid, config.errorUser);
